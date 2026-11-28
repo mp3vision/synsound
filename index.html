@@ -57,6 +57,9 @@
             border-color: #38bdf8 !important;
             background: #1e293b !important;
         }
+        select {
+            appearance: auto;
+        }
     </style>
 </head>
 <body class="h-screen w-screen flex flex-col bg-[#090d16] text-white select-none overflow-hidden">
@@ -65,21 +68,21 @@
     <input id="synsoundFileInput" type="file" accept=".synsound,.json,application/json" class="hidden" onchange="handleFileUpload(event)">
 
     <!-- TOP STUDIO BAR: HIGH-CONTRAST UPLOAD, ACOUSTIC CONTROLS & GAME MODES -->
-    <header class="panel-bar z-30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+    <header class="panel-bar shrink-0 z-30 px-4 py-2 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
         <!-- Brand & File Upload -->
         <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center shadow-md">
-                    <span class="text-lg">🎹</span>
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-sky-500 flex items-center justify-center shadow-md">
+                    <span class="text-base">🎹</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <h1 class="font-extrabold text-base tracking-tight text-white">KeyFlow Player</h1>
-                    <span class="mono text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950">.synsound</span>
+                    <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">KeyFlow Player</h1>
+                    <span class="mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950">.synsound</span>
                 </div>
             </div>
 
             <!-- Upload .synsound Button -->
-            <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+            <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs shadow-md transition active:scale-95 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                 </svg>
@@ -88,9 +91,9 @@
         </div>
 
         <!-- Center: Acoustic Grand Piano Voicing & Hand Controls -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
             <!-- Voicing Preset -->
-            <div class="flex items-center gap-2 control-box px-3 py-1.5 rounded-xl">
+            <div class="flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
                 <label for="voicingSelect" class="text-xs text-slate-200 font-bold">Sound:</label>
                 <select id="voicingSelect" onchange="setPianoVoicing(this.value)" class="bg-slate-800 text-xs font-bold text-white px-2 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
                     <option value="concert" class="bg-slate-900 text-white">Concert Grand</option>
@@ -100,13 +103,13 @@
             </div>
 
             <!-- Sustain Pedal Resonance Toggle -->
-            <button id="sustainToggleBtn" onclick="toggleSustainPedal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-400 text-emerald-200 text-xs font-bold transition">
-                <span id="sustainDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <button id="sustainToggleBtn" onclick="toggleSustainPedal()" class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-emerald-950 border border-emerald-400 text-emerald-200 text-xs font-bold transition cursor-pointer">
+                <span id="sustainDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span>Pedal: ON</span>
             </button>
 
             <!-- Hand Filter -->
-            <div class="flex items-center gap-2 control-box px-3 py-1.5 rounded-xl">
+            <div class="flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
                 <label for="handModeSelect" class="text-xs text-slate-200 font-bold">Hands:</label>
                 <select id="handModeSelect" onchange="state.handFilter = this.value" class="bg-slate-800 text-xs font-bold text-white px-2 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
                     <option value="both" class="bg-slate-900 text-white">Both Hands</option>
@@ -117,60 +120,57 @@
         </div>
 
         <!-- Right: 3 Play Modes & Score HUD -->
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
             <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700">
-                <button id="modeWatchBtn" onclick="setPlayMode('watch')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-400 text-slate-950">
+                <button id="modeWatchBtn" onclick="setPlayMode('watch')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-sky-400 text-slate-950 cursor-pointer">
                     Auto-Play
                 </button>
-                <button id="modeWaitBtn" onclick="setPlayMode('wait')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800">
+                <button id="modeWaitBtn" onclick="setPlayMode('wait')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800 cursor-pointer">
                     Practice Wait
                 </button>
-                <button id="modeRhythmBtn" onclick="setPlayMode('rhythm')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800">
+                <button id="modeRhythmBtn" onclick="setPlayMode('rhythm')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800 cursor-pointer">
                     Rhythm Game
                 </button>
             </div>
 
-            <div class="hidden xl:flex items-center gap-3 control-box px-3.5 py-1.5 rounded-xl text-xs">
+            <div class="hidden xl:flex items-center gap-2.5 control-box px-3 py-1 rounded-xl text-xs">
                 <div><span class="text-slate-300 font-bold">SCORE</span> <span id="scoreDisplay" class="mono font-extrabold text-amber-300 ml-1 text-sm">0</span></div>
-                <div class="h-4 w-[1px] bg-slate-600"></div>
+                <div class="h-3.5 w-[1px] bg-slate-600"></div>
                 <div><span class="text-slate-300 font-bold">STREAK</span> <span id="comboDisplay" class="mono font-extrabold text-sky-300 ml-1 text-sm">0x</span></div>
             </div>
         </div>
     </header>
 
-    <!-- PLAYBACK TIMELINE & SLIDERS -->
-    <div class="panel-bar z-20 px-4 py-2 flex flex-wrap items-center gap-3 text-xs">
+    <!-- PLAYBACK TIMELINE & SLIDERS BAR -->
+    <div class="panel-bar shrink-0 z-20 px-4 py-1.5 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
-            <button id="playPauseBtn" onclick="togglePlay()" class="flex items-center justify-center w-9 h-9 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold shadow transition active:scale-95" title="Play / Pause (Spacebar)">
-                <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <button id="playPauseBtn" onclick="togglePlay()" class="flex items-center justify-center w-8 h-8 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold shadow transition active:scale-95 cursor-pointer" title="Play / Pause (Spacebar)">
+                <svg id="playIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                 </svg>
-                <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
                 </svg>
             </button>
-            <button onclick="restartSong()" class="flex items-center justify-center w-9 h-9 rounded-xl control-box hover:bg-slate-700 text-white transition" title="Restart from 0:00">
+            <button onclick="restartSong()" class="flex items-center justify-center w-8 h-8 rounded-xl control-box hover:bg-slate-700 text-white transition cursor-pointer" title="Restart from 0:00">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
             </button>
-            <button onclick="clearPlayerToBlank()" class="px-3 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-500/60 text-rose-200 text-xs font-bold transition" title="Unload current .synsound file">
+            <button onclick="clearPlayerToBlank()" class="px-2.5 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-500/60 text-rose-200 text-xs font-bold transition cursor-pointer" title="Unload current .synsound file">
                 Unload File
             </button>
         </div>
 
-        <!-- Section Jump Pills -->
-        <div id="sectionButtonsContainer" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
-
         <!-- Scrubbing Timeline -->
-        <div class="flex-1 flex items-center gap-2.5 min-w-[180px]">
+        <div class="flex-1 flex items-center gap-2.5 min-w-[200px]">
             <span id="currentTimeLabel" class="mono text-xs font-bold text-sky-300 w-10 text-right">0:00</span>
             <input id="timelineSlider" type="range" min="0" max="100" step="0.05" value="0" class="w-full">
             <span id="totalTimeLabel" class="mono text-xs font-bold text-slate-200 w-10">0:00</span>
         </div>
 
         <!-- Tempo, Hall Reverb, Zoom & Volume -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
             <div class="flex items-center gap-1.5 control-box px-2.5 py-1 rounded-xl">
                 <span class="text-slate-200 font-bold">Speed:</span>
                 <select id="speedSelect" onchange="state.playbackRate = parseFloat(this.value)" class="bg-slate-800 font-bold text-white px-1.5 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
@@ -181,37 +181,43 @@
                 </select>
             </div>
 
-            <div class="hidden sm:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+            <div class="hidden sm:flex items-center gap-1.5 control-box px-2.5 py-1 rounded-xl">
                 <span class="text-slate-200 font-bold">Reverb:</span>
-                <input id="reverbSlider" type="range" min="0" max="0.65" step="0.02" value="0.28" oninput="setReverbMix(this.value)" class="w-16">
+                <input id="reverbSlider" type="range" min="0" max="0.65" step="0.02" value="0.28" oninput="setReverbMix(this.value)" class="w-14">
             </div>
 
-            <div class="hidden md:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+            <div class="hidden md:flex items-center gap-1.5 control-box px-2.5 py-1 rounded-xl">
                 <span class="text-slate-200 font-bold">Zoom:</span>
-                <input id="fallSpeedSlider" type="range" min="140" max="380" value="230" class="w-16">
+                <input id="fallSpeedSlider" type="range" min="140" max="380" value="230" class="w-14">
             </div>
 
-            <div class="hidden lg:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+            <div class="hidden lg:flex items-center gap-1.5 control-box px-2.5 py-1 rounded-xl">
                 <span class="text-slate-200 font-bold">Vol:</span>
-                <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.88" oninput="setMasterVolume(this.value)" class="w-16">
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.88" oninput="setMasterVolume(this.value)" class="w-14">
             </div>
         </div>
-    </header>
+    </div>
 
-    <!-- MAIN SYNTHESIA FALLING NOTES & PIANO STAGE -->
-    <main id="mainStage" class="relative flex-1 w-full overflow-hidden flex flex-col">
+    <!-- DEDICATED SECTION JUMP BAR (Shown only when a file with sections is loaded) -->
+    <div id="sectionBarWrapper" class="hidden panel-bar shrink-0 z-20 px-4 py-1.5 flex items-center gap-2 overflow-x-auto text-xs">
+        <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] shrink-0">Sections:</span>
+        <div id="sectionButtonsContainer" class="flex items-center gap-1.5 overflow-x-auto"></div>
+    </div>
+
+    <!-- MAIN SYNTHESIA FALLING NOTES & PIANO STAGE (Fills 100% of remaining screen) -->
+    <main id="mainStage" class="relative flex-1 w-full min-h-0 overflow-hidden">
 
         <!-- Top-Left Live Metadata & Key Signature Banner -->
-        <div id="metadataBanner" class="hidden absolute top-3 left-3 z-20 flex flex-col gap-2 pointer-events-none max-w-2xl">
-            <div class="bg-slate-900/95 px-4 py-2.5 rounded-2xl flex flex-wrap items-center gap-2.5 border-2 border-slate-600 shadow-2xl">
-                <span id="songTitleBadge" class="font-extrabold text-sm text-white">No File Loaded</span>
-                <span id="songOriginalKeyBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-extrabold mono">
+        <div id="metadataBanner" class="hidden absolute top-3 left-3 z-20 flex flex-col gap-1.5 pointer-events-none max-w-xl">
+            <div class="bg-slate-900/90 backdrop-blur-md px-3.5 py-2 rounded-xl flex flex-wrap items-center gap-2 border border-slate-600 shadow-xl">
+                <span id="songTitleBadge" class="font-extrabold text-xs sm:text-sm text-white">No File Loaded</span>
+                <span id="songOriginalKeyBadge" class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-[11px] font-extrabold mono">
                     Key: --
                 </span>
-                <span id="songBpmBadge" class="px-2.5 py-0.5 rounded-md bg-sky-400 text-slate-950 text-xs font-extrabold mono">
+                <span id="songBpmBadge" class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 text-[11px] font-extrabold mono">
                     -- BPM
                 </span>
-                <span id="currentSectionBadge" class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-xs font-extrabold">
+                <span id="currentSectionBadge" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">
                     READY
                 </span>
                 <span id="activeNoteReadout" class="mono text-xs font-extrabold text-sky-300">
@@ -220,24 +226,24 @@
             </div>
 
             <!-- Musical Performance Note / Composer Info -->
-            <div class="bg-slate-900/95 px-4 py-2 rounded-xl border border-slate-600 text-xs font-semibold text-white shadow-lg">
+            <div class="bg-slate-900/90 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-slate-700 text-xs font-medium text-slate-100 shadow-md">
                 🎼 <span id="performanceNoteText">Upload a .synsound file to begin playback.</span>
             </div>
 
             <!-- Practice Wait Mode Prompt -->
-            <div id="waitPromptBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl border-2 border-white text-xs sm:text-sm font-extrabold shadow-2xl">
+            <div id="waitPromptBanner" class="hidden bg-amber-500 text-slate-950 px-3.5 py-2 rounded-xl border-2 border-white text-xs font-extrabold shadow-2xl">
                 ⏳ Practice Wait — Press Key(s): <span id="waitTargetKeys" class="mono font-black underline ml-1">E5</span>
             </div>
         </div>
 
         <!-- Top-Right Hand Legend Card -->
-        <div class="hidden sm:flex bg-slate-900/95 absolute top-3 right-3 z-20 px-3.5 py-2 rounded-xl border border-slate-600 items-center gap-4 text-xs pointer-events-none shadow-lg">
-            <div class="flex items-center gap-2">
-                <span class="w-3.5 h-3.5 rounded-sm bg-sky-400 inline-block border border-white"></span>
+        <div class="hidden sm:flex bg-slate-900/90 backdrop-blur-md absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl border border-slate-600 items-center gap-3 text-xs pointer-events-none shadow-lg">
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-sky-400 inline-block border border-white"></span>
                 <span class="font-bold text-white">Right Hand</span>
             </div>
-            <div class="flex items-center gap-2">
-                <span class="w-3.5 h-3.5 rounded-sm bg-amber-400 inline-block border border-white"></span>
+            <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-amber-400 inline-block border border-white"></span>
                 <span class="font-bold text-white">Left Hand</span>
             </div>
         </div>
@@ -698,6 +704,7 @@
             document.getElementById('currentTimeLabel').textContent = '0:00';
 
             renderSectionButtons();
+            resizeCanvas();
             resetStats();
             showToast(`Loaded "${state.title}" (${state.notes.length} notes)`);
 
@@ -715,8 +722,10 @@
             state.measureTimes = [];
             state.currentTime = 0;
             document.getElementById('sectionButtonsContainer').innerHTML = '';
+            document.getElementById('sectionBarWrapper').classList.add('hidden');
             document.getElementById('metadataBanner').classList.add('hidden');
             document.getElementById('blankDropzoneOverlay').classList.remove('hidden');
+            resizeCanvas();
             showToast('Unloaded file — Ready for a new .synsound upload.');
         }
 
@@ -776,11 +785,17 @@
         }
 
         function renderSectionButtons() {
+            const wrapper = document.getElementById('sectionBarWrapper');
             const container = document.getElementById('sectionButtonsContainer');
             container.innerHTML = '';
+            if (!state.sections || state.sections.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+            wrapper.classList.remove('hidden');
             state.sections.forEach((sec) => {
                 const btn = document.createElement('button');
-                btn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-400 text-white hover:text-slate-950 border border-slate-600 text-xs font-bold whitespace-nowrap transition';
+                btn.className = 'px-2.5 py-0.5 rounded-lg bg-slate-800 hover:bg-sky-400 text-white hover:text-slate-950 border border-slate-600 text-[11px] font-bold whitespace-nowrap transition cursor-pointer';
                 btn.textContent = sec.label;
                 btn.onclick = () => jumpToTime(sec.time);
                 container.appendChild(btn);
