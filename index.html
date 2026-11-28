@@ -14,8 +14,8 @@
         }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #060913;
-            color: #f8fafc;
+            background-color: #090d16;
+            color: #ffffff;
             overflow: hidden;
             margin: 0;
             padding: 0;
@@ -23,325 +23,265 @@
         .mono {
             font-family: 'JetBrains Mono', monospace;
         }
-        .glass {
-            background: rgba(11, 16, 30, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+        .panel-bar {
+            background: #111827;
+            border-bottom: 1px solid #334155;
         }
-        .glass-pill {
-            background: rgba(20, 29, 51, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.16);
+        .control-box {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
         }
         input[type=range] {
             -webkit-appearance: none;
             background: transparent;
         }
         input[type=range]::-webkit-slider-runnable-track {
-            height: 6px;
+            height: 8px;
             border-radius: 999px;
-            background: #1e293b;
+            background: #334155;
+            border: 1px solid #475569;
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 15px;
-            width: 15px;
+            height: 18px;
+            width: 18px;
             border-radius: 50%;
             background: #38bdf8;
-            margin-top: -4.5px;
+            border: 2px solid #ffffff;
+            margin-top: -6px;
             cursor: pointer;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
-            transition: transform 0.15s ease;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.18);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
         }
         .drop-active {
-            border-color: #34d399 !important;
-            background: rgba(16, 185, 129, 0.12) !important;
+            border-color: #38bdf8 !important;
+            background: #1e293b !important;
         }
     </style>
 </head>
-<body class="h-screen w-screen flex flex-col bg-[#060913] text-slate-100 select-none overflow-hidden">
+<body class="h-screen w-screen flex flex-col bg-[#090d16] text-white select-none overflow-hidden">
 
     <!-- Hidden File Input for .synsound / .synsound.json / .json -->
     <input id="synsoundFileInput" type="file" accept=".synsound,.json,application/json" class="hidden" onchange="handleFileUpload(event)">
 
-    <!-- TOP STUDIO BAR: UPLOAD .SYNSOUND, VAULT DRAWER, ACOUSTIC CONTROLS & GAME MODES -->
-    <header class="glass z-30 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 shadow-xl">
-        <!-- Brand & File Upload / Vault Actions -->
-        <div class="flex flex-wrap items-center gap-2.5">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-                    <span class="text-base">🎹</span>
+    <!-- TOP STUDIO BAR: HIGH-CONTRAST UPLOAD, ACOUSTIC CONTROLS & GAME MODES -->
+    <header class="panel-bar z-30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <!-- Brand & File Upload -->
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center shadow-md">
+                    <span class="text-lg">🎹</span>
                 </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <h1 class="font-black text-sm tracking-tight bg-gradient-to-r from-cyan-300 via-sky-200 to-amber-300 bg-clip-text text-transparent">KeyFlow Studio</h1>
-                        <span class="mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">.synsound</span>
-                    </div>
+                <div class="flex items-center gap-2">
+                    <h1 class="font-extrabold text-base tracking-tight text-white">KeyFlow Player</h1>
+                    <span class="mono text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950">.synsound</span>
                 </div>
             </div>
 
             <!-- Upload .synsound Button -->
-            <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/15 transition active:scale-95">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                 </svg>
-                <span>Upload .synsound File</span>
-            </button>
-
-            <!-- Open Original-Key .synsound Vault Modal -->
-            <button onclick="toggleVaultModal(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill hover:bg-slate-800/90 border border-amber-400/40 text-amber-300 font-bold text-xs shadow transition">
-                <span>🎼 Original-Key .synsound Vault (Download / Load)</span>
-            </button>
-
-            <!-- Export Current Loaded Song as .synsound -->
-            <button id="exportCurrentBtn" onclick="downloadCurrentSynsound()" class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl glass-pill hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition" title="Download currently loaded track as a standalone .synsound file">
-                <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                </svg>
-                <span>Export .synsound</span>
+                <span>Open .synsound File</span>
             </button>
         </div>
 
         <!-- Center: Acoustic Grand Piano Voicing & Hand Controls -->
-        <div class="flex flex-wrap items-center gap-2">
-            <!-- Felt Warmth / Voicing Preset -->
-            <div class="flex items-center gap-1.5 glass-pill px-2.5 py-1 rounded-xl border border-cyan-500/25">
-                <span class="text-[11px] text-cyan-300 font-bold">Voicing:</span>
-                <select id="voicingSelect" onchange="setPianoVoicing(this.value)" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
-                    <option value="concert" class="bg-slate-900 text-cyan-300">Steinway Concert Grand (Balanced)</option>
-                    <option value="felt" class="bg-slate-900 text-amber-300">Intimate Felt Piano (Warm & Soft)</option>
-                    <option value="recital" class="bg-slate-900 text-emerald-300">Bright Recital Hall Grand</option>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Voicing Preset -->
+            <div class="flex items-center gap-2 control-box px-3 py-1.5 rounded-xl">
+                <label for="voicingSelect" class="text-xs text-slate-200 font-bold">Sound:</label>
+                <select id="voicingSelect" onchange="setPianoVoicing(this.value)" class="bg-slate-800 text-xs font-bold text-white px-2 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
+                    <option value="concert" class="bg-slate-900 text-white">Concert Grand</option>
+                    <option value="felt" class="bg-slate-900 text-white">Warm Felt Piano</option>
+                    <option value="recital" class="bg-slate-900 text-white">Bright Recital Grand</option>
                 </select>
             </div>
 
             <!-- Sustain Pedal Resonance Toggle -->
-            <button id="sustainToggleBtn" onclick="toggleSustainPedal()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl glass-pill border border-emerald-400/40 text-emerald-300 text-xs font-bold transition" title="Toggle Concert Damper Sustain Pedal Resonance">
-                <span id="sustainDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                <span>Sustain Pedal: ON</span>
+            <button id="sustainToggleBtn" onclick="toggleSustainPedal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-400 text-emerald-200 text-xs font-bold transition">
+                <span id="sustainDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>Pedal: ON</span>
             </button>
 
             <!-- Hand Filter -->
-            <div class="flex items-center gap-1.5 glass-pill px-2.5 py-1 rounded-xl">
-                <span class="text-[11px] text-slate-400 font-medium">Hands:</span>
-                <select id="handModeSelect" onchange="state.handFilter = this.value" class="bg-transparent text-xs font-bold text-sky-300 focus:outline-none cursor-pointer">
-                    <option value="both" class="bg-slate-900 text-white">🙌 Both Hands</option>
-                    <option value="R" class="bg-slate-900 text-cyan-300">👉 Right Hand (Melody)</option>
-                    <option value="L" class="bg-slate-900 text-amber-300">👈 Left Hand (Bass/Chords)</option>
+            <div class="flex items-center gap-2 control-box px-3 py-1.5 rounded-xl">
+                <label for="handModeSelect" class="text-xs text-slate-200 font-bold">Hands:</label>
+                <select id="handModeSelect" onchange="state.handFilter = this.value" class="bg-slate-800 text-xs font-bold text-white px-2 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
+                    <option value="both" class="bg-slate-900 text-white">Both Hands</option>
+                    <option value="R" class="bg-slate-900 text-white">Right Hand (Cyan)</option>
+                    <option value="L" class="bg-slate-900 text-white">Left Hand (Amber)</option>
                 </select>
             </div>
         </div>
 
         <!-- Right: 3 Play Modes & Score HUD -->
-        <div class="flex items-center gap-2">
-            <div class="flex items-center bg-slate-950/90 p-0.5 rounded-xl border border-slate-800">
-                <button id="modeWatchBtn" onclick="setPlayMode('watch')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-cyan-400 text-slate-950 shadow">
-                    👁️ Concert Auto-Play
+        <div class="flex items-center gap-2.5">
+            <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700">
+                <button id="modeWatchBtn" onclick="setPlayMode('watch')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-400 text-slate-950">
+                    Auto-Play
                 </button>
-                <button id="modeWaitBtn" onclick="setPlayMode('wait')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
-                    ⏳ Practice Wait
+                <button id="modeWaitBtn" onclick="setPlayMode('wait')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800">
+                    Practice Wait
                 </button>
-                <button id="modeRhythmBtn" onclick="setPlayMode('rhythm')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
-                    🎮 Rhythm Game
+                <button id="modeRhythmBtn" onclick="setPlayMode('rhythm')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800">
+                    Rhythm Game
                 </button>
             </div>
 
-            <div class="hidden xl:flex items-center gap-2.5 glass-pill px-3 py-1 rounded-xl text-xs">
-                <div><span class="text-slate-400">SCORE</span> <span id="scoreDisplay" class="mono font-bold text-amber-300 ml-1">0</span></div>
-                <div class="h-3 w-[1px] bg-slate-700"></div>
-                <div><span class="text-slate-400">STREAK</span> <span id="comboDisplay" class="mono font-bold text-cyan-400 ml-1">0x</span></div>
+            <div class="hidden xl:flex items-center gap-3 control-box px-3.5 py-1.5 rounded-xl text-xs">
+                <div><span class="text-slate-300 font-bold">SCORE</span> <span id="scoreDisplay" class="mono font-extrabold text-amber-300 ml-1 text-sm">0</span></div>
+                <div class="h-4 w-[1px] bg-slate-600"></div>
+                <div><span class="text-slate-300 font-bold">STREAK</span> <span id="comboDisplay" class="mono font-extrabold text-sky-300 ml-1 text-sm">0x</span></div>
             </div>
         </div>
     </header>
 
-    <!-- PLAYBACK TIMELINE, SECTION JUMPERS & ACOUSTIC HALL SLIDERS -->
-    <div class="glass z-20 px-4 py-1.5 flex flex-wrap items-center gap-3 border-b border-slate-800/60 text-xs">
-        <div class="flex items-center gap-1.5">
-            <button id="playPauseBtn" onclick="togglePlay()" class="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-bold shadow-md transition active:scale-95" title="Play / Pause (Spacebar)">
-                <svg id="playIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+    <!-- PLAYBACK TIMELINE & SLIDERS -->
+    <div class="panel-bar z-20 px-4 py-2 flex flex-wrap items-center gap-3 text-xs">
+        <div class="flex items-center gap-2">
+            <button id="playPauseBtn" onclick="togglePlay()" class="flex items-center justify-center w-9 h-9 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold shadow transition active:scale-95" title="Play / Pause (Spacebar)">
+                <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                 </svg>
-                <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
                 </svg>
             </button>
-            <button onclick="restartSong()" class="flex items-center justify-center w-8 h-8 rounded-xl glass-pill hover:bg-slate-800 text-slate-300 hover:text-white transition" title="Restart from 0:00">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button onclick="restartSong()" class="flex items-center justify-center w-9 h-9 rounded-xl control-box hover:bg-slate-700 text-white transition" title="Restart from 0:00">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
             </button>
-            <button onclick="clearPlayerToBlank()" class="px-2 py-1 rounded-lg glass-pill hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 text-[11px] font-semibold transition" title="Unload current .synsound file and return to blank player">
-                Unload
+            <button onclick="clearPlayerToBlank()" class="px-3 py-1.5 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-500/60 text-rose-200 text-xs font-bold transition" title="Unload current .synsound file">
+                Unload File
             </button>
         </div>
 
         <!-- Section Jump Pills -->
-        <div id="sectionButtonsContainer" class="flex items-center gap-1 overflow-x-auto py-0.5"></div>
+        <div id="sectionButtonsContainer" class="flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
 
         <!-- Scrubbing Timeline -->
-        <div class="flex-1 flex items-center gap-2 min-w-[150px]">
-            <span id="currentTimeLabel" class="mono text-[11px] text-cyan-300 w-9 text-right">0:00</span>
+        <div class="flex-1 flex items-center gap-2.5 min-w-[180px]">
+            <span id="currentTimeLabel" class="mono text-xs font-bold text-sky-300 w-10 text-right">0:00</span>
             <input id="timelineSlider" type="range" min="0" max="100" step="0.05" value="0" class="w-full">
-            <span id="totalTimeLabel" class="mono text-[11px] text-slate-400 w-9">0:00</span>
+            <span id="totalTimeLabel" class="mono text-xs font-bold text-slate-200 w-10">0:00</span>
         </div>
 
-        <!-- Tempo, Hall Reverb, Felt Warmth & Volume -->
-        <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1 glass-pill px-2 py-1 rounded-lg">
-                <span class="text-slate-400">Tempo:</span>
-                <select id="speedSelect" onchange="state.playbackRate = parseFloat(this.value)" class="bg-transparent font-bold text-cyan-300 focus:outline-none cursor-pointer">
-                    <option value="0.5" class="bg-slate-900">0.5x (Slow Study)</option>
-                    <option value="0.75" class="bg-slate-900">0.75x (Practice)</option>
-                    <option value="1" selected class="bg-slate-900">1.0x (Original Tempo)</option>
-                    <option value="1.25" class="bg-slate-900">1.25x (Brillante)</option>
+        <!-- Tempo, Hall Reverb, Zoom & Volume -->
+        <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5 control-box px-2.5 py-1 rounded-xl">
+                <span class="text-slate-200 font-bold">Speed:</span>
+                <select id="speedSelect" onchange="state.playbackRate = parseFloat(this.value)" class="bg-slate-800 font-bold text-white px-1.5 py-0.5 rounded border border-slate-600 focus:outline-none cursor-pointer">
+                    <option value="0.5" class="bg-slate-900 text-white">0.5x</option>
+                    <option value="0.75" class="bg-slate-900 text-white">0.75x</option>
+                    <option value="1" selected class="bg-slate-900 text-white">1.0x</option>
+                    <option value="1.25" class="bg-slate-900 text-white">1.25x</option>
                 </select>
             </div>
 
-            <div class="hidden sm:flex items-center gap-1.5 glass-pill px-2 py-1 rounded-lg" title="Concert Hall Convolution Reverb Mix">
-                <span class="text-slate-400">Hall Reverb:</span>
-                <input id="reverbSlider" type="range" min="0" max="0.65" step="0.02" value="0.28" oninput="setReverbMix(this.value)" class="w-14">
+            <div class="hidden sm:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+                <span class="text-slate-200 font-bold">Reverb:</span>
+                <input id="reverbSlider" type="range" min="0" max="0.65" step="0.02" value="0.28" oninput="setReverbMix(this.value)" class="w-16">
             </div>
 
-            <div class="hidden md:flex items-center gap-1.5 glass-pill px-2 py-1 rounded-lg" title="Adjust Falling Note Vertical Zoom">
-                <span class="text-slate-400">Note Zoom:</span>
-                <input id="fallSpeedSlider" type="range" min="140" max="380" value="230" class="w-14">
+            <div class="hidden md:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+                <span class="text-slate-200 font-bold">Zoom:</span>
+                <input id="fallSpeedSlider" type="range" min="140" max="380" value="230" class="w-16">
             </div>
 
-            <div class="hidden lg:flex items-center gap-1.5 glass-pill px-2 py-1 rounded-lg">
-                <span class="text-slate-400">Vol:</span>
-                <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.88" oninput="setMasterVolume(this.value)" class="w-14">
+            <div class="hidden lg:flex items-center gap-2 control-box px-2.5 py-1 rounded-xl">
+                <span class="text-slate-200 font-bold">Vol:</span>
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.88" oninput="setMasterVolume(this.value)" class="w-16">
             </div>
         </div>
     </header>
 
-    <!-- MAIN SYNTHESIA FALLING NOTES & 76-KEY FULL-RANGE PIANO STAGE -->
+    <!-- MAIN SYNTHESIA FALLING NOTES & PIANO STAGE -->
     <main id="mainStage" class="relative flex-1 w-full overflow-hidden flex flex-col">
 
-        <!-- Top-Left Live Metadata & Original Key Signature Banner -->
-        <div id="metadataBanner" class="hidden absolute top-3 left-3 z-20 flex flex-col gap-1.5 pointer-events-none">
-            <div class="glass px-3.5 py-2 rounded-2xl flex flex-wrap items-center gap-2.5 border border-slate-700/80 shadow-2xl">
-                <span id="songTitleBadge" class="font-extrabold text-xs text-white tracking-tight">No File Loaded</span>
-                <span id="songOriginalKeyBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-extrabold mono">
-                    Original Key: --
+        <!-- Top-Left Live Metadata & Key Signature Banner -->
+        <div id="metadataBanner" class="hidden absolute top-3 left-3 z-20 flex flex-col gap-2 pointer-events-none max-w-2xl">
+            <div class="bg-slate-900/95 px-4 py-2.5 rounded-2xl flex flex-wrap items-center gap-2.5 border-2 border-slate-600 shadow-2xl">
+                <span id="songTitleBadge" class="font-extrabold text-sm text-white">No File Loaded</span>
+                <span id="songOriginalKeyBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-extrabold mono">
+                    Key: --
                 </span>
-                <span id="songBpmBadge" class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold mono">
+                <span id="songBpmBadge" class="px-2.5 py-0.5 rounded-md bg-sky-400 text-slate-950 text-xs font-extrabold mono">
                     -- BPM
                 </span>
-                <span id="currentSectionBadge" class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-extrabold">
+                <span id="currentSectionBadge" class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-xs font-extrabold">
                     READY
                 </span>
-                <span id="activeNoteReadout" class="mono text-xs font-bold text-sky-300">
-                    Press Play (Space)
+                <span id="activeNoteReadout" class="mono text-xs font-extrabold text-sky-300">
+                    Press Space to Play
                 </span>
             </div>
 
             <!-- Musical Performance Note / Composer Info -->
-            <div class="glass px-3.5 py-1.5 rounded-xl border border-slate-800/90 text-xs font-medium text-slate-300 shadow-lg">
-                🎼 <span id="performanceNoteText">Upload a .synsound file or select an Original-Key score from the Vault.</span>
+            <div class="bg-slate-900/95 px-4 py-2 rounded-xl border border-slate-600 text-xs font-semibold text-white shadow-lg">
+                🎼 <span id="performanceNoteText">Upload a .synsound file to begin playback.</span>
             </div>
 
             <!-- Practice Wait Mode Prompt -->
-            <div id="waitPromptBanner" class="hidden glass px-3.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-amber-100 text-xs font-bold shadow-2xl">
-                ⏳ Practice Wait — Play Highlighted Key(s): <span id="waitTargetKeys" class="mono font-black text-white underline ml-1">E5</span>
+            <div id="waitPromptBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 rounded-xl border-2 border-white text-xs sm:text-sm font-extrabold shadow-2xl">
+                ⏳ Practice Wait — Press Key(s): <span id="waitTargetKeys" class="mono font-black underline ml-1">E5</span>
             </div>
         </div>
 
         <!-- Top-Right Hand Legend Card -->
-        <div class="hidden sm:flex glass absolute top-3 right-3 z-20 px-3 py-2 rounded-2xl border border-slate-800/80 items-center gap-3 text-[11px] pointer-events-none">
-            <div class="flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded-sm bg-gradient-to-b from-cyan-300 to-sky-500 inline-block shadow"></span>
-                <span class="font-bold text-slate-200">Right Hand (Melody / Lead)</span>
+        <div class="hidden sm:flex bg-slate-900/95 absolute top-3 right-3 z-20 px-3.5 py-2 rounded-xl border border-slate-600 items-center gap-4 text-xs pointer-events-none shadow-lg">
+            <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm bg-sky-400 inline-block border border-white"></span>
+                <span class="font-bold text-white">Right Hand</span>
             </div>
-            <div class="flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded-sm bg-gradient-to-b from-amber-300 to-orange-500 inline-block shadow"></span>
-                <span class="font-bold text-slate-200">Left Hand (Accompaniment / Bass)</span>
+            <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm bg-amber-400 inline-block border border-white"></span>
+                <span class="font-bold text-white">Left Hand</span>
             </div>
         </div>
 
-        <!-- BLANK PLAYER WELCOME & .SYNSOUND DROPZONE OVERLAY (Shown when no file is loaded) -->
-        <div id="blankDropzoneOverlay" class="absolute inset-x-0 top-0 bottom-[145px] z-20 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <div id="dropzoneCard" class="glass max-w-2xl w-full rounded-3xl p-6 sm:p-8 border-2 border-dashed border-slate-700/90 text-center shadow-2xl transition-all">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 via-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center mx-auto mb-3 shadow-inner">
-                    <span class="text-2xl">🎹</span>
+        <!-- PURE BLANK .SYNSOUND DROPZONE OVERLAY (No default songs) -->
+        <div id="blankDropzoneOverlay" class="absolute inset-x-0 top-0 bottom-[145px] z-20 flex items-center justify-center p-4 bg-slate-950/80">
+            <div id="dropzoneCard" class="bg-slate-900 max-w-xl w-full rounded-3xl p-8 border-2 border-dashed border-slate-500 text-center shadow-2xl transition-all">
+                <div class="w-16 h-16 rounded-2xl bg-slate-800 border-2 border-sky-400 flex items-center justify-center mx-auto mb-4 shadow-md">
+                    <span class="text-3xl">🎹</span>
                 </div>
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-extrabold mb-2">
-                    <span>MODULAR .SYNSOUND CONCERT PLAYER</span>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-extrabold mb-3">
+                    <span>STANDALONE .SYNSOUND PLAYER</span>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
-                    Drop a <span class="mono text-cyan-300">.synsound</span> File Here to Visualize & Play
+                <h2 class="text-2xl font-black text-white tracking-tight">
+                    Upload or Drag & Drop a <span class="mono text-sky-300">.synsound</span> File
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-lg mx-auto leading-relaxed">
-                    Powered by a 3-unison custom harmonic <strong class="text-amber-300">Concert Grand Piano Engine</strong> with velocity-sensitive felt hammer filtering, sustain pedal decay, and stereo hall reverb.
+                <p class="text-sm text-slate-200 mt-2 max-w-md mx-auto leading-relaxed font-medium">
+                    No default songs are preloaded. Select any <code class="mono text-emerald-300 font-bold">.synsound</code> or <code class="mono text-emerald-300 font-bold">.synsound.json</code> file from your computer to visualize and play it.
                 </p>
 
-                <!-- Primary Upload & Vault Buttons -->
-                <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
-                    <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-cyan-500/20 transition transform hover:-translate-y-0.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <!-- Primary Upload Button -->
+                <div class="flex items-center justify-center mt-6">
+                    <button onclick="document.getElementById('synsoundFileInput').click()" class="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm shadow-xl transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                         </svg>
                         <span>Choose .synsound File from Device</span>
                     </button>
-                    <button onclick="toggleVaultModal(true)" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/50 text-amber-200 font-extrabold text-xs sm:text-sm shadow-lg transition">
-                        <span>🎼 Open Original-Key .synsound Vault (5 Masterworks)</span>
-                    </button>
-                </div>
-
-                <!-- Quick Direct Download / Load Chips -->
-                <div class="mt-6 pt-4 border-t border-slate-800/80">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                        Need a .synsound file right now? Download or load an authentic Original-Key file:
-                    </p>
-                    <div id="quickVaultPills" class="flex flex-wrap items-center justify-center gap-2"></div>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive Falling Notes & 76-Key Piano Canvas -->
+        <!-- Interactive Falling Notes & Piano Canvas -->
         <canvas id="pianoStageCanvas" class="w-full h-full block cursor-pointer"></canvas>
     </main>
 
-    <!-- ORIGINAL-KEY .SYNSOUND VAULT & FILE GENERATOR MODAL -->
-    <div id="vaultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        <div class="glass max-w-3xl w-full rounded-3xl border border-slate-700/90 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-lg">🎼</span>
-                        <h3 class="font-black text-base sm:text-lg text-white">Original-Key <span class="mono text-cyan-300">.synsound</span> File Generator & Vault</h3>
-                    </div>
-                    <p class="text-xs text-slate-400 mt-0.5">
-                        Every file below is scored note-for-note from the Urtext/original piano sheet music in its exact original key signature. Download individual <code class="mono text-emerald-300">.synsound</code> files to your computer or load them directly into the player.
-                    </p>
-                </div>
-                <button onclick="toggleVaultModal(false)" class="w-8 h-8 rounded-xl glass-pill hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">
-                    ✕
-                </button>
-            </div>
-
-            <div id="vaultListContainer" class="p-5 overflow-y-auto space-y-3"></div>
-
-            <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="text-slate-400">Tip: Downloaded <code class="mono text-cyan-300">.synsound</code> files are formatted JSON and can be edited or dragged right back into the blank player!</span>
-                <button onclick="toggleVaultModal(false)" class="px-4 py-1.5 rounded-xl glass-pill hover:bg-slate-800 text-slate-200 font-bold">
-                    Close Vault
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- TOAST NOTIFICATION BANNER -->
-    <div id="toastBanner" class="hidden fixed bottom-44 left-1/2 -translate-x-1/2 z-50 glass px-4 py-2.5 rounded-2xl border border-emerald-400/50 text-emerald-200 text-xs font-bold shadow-2xl">
+    <div id="toastBanner" class="hidden fixed bottom-44 left-1/2 -translate-x-1/2 z-50 bg-slate-900 px-5 py-3 rounded-2xl border-2 border-emerald-400 text-white text-sm font-extrabold shadow-2xl">
         <span id="toastMessage">Loaded .synsound file!</span>
     </div>
 
     <script>
         /********************************************************************
-         * 1. EXACT EQUAL-TEMPERAMENT PITCH & 76-KEY FULL RANGE CONSTANTS
-         *    Range: C1 (MIDI 24) to E7 (MIDI 100) so deep bass octaves
-         *    (Db2, Eb2, F#2, A1) and high cascades (C#6, D6, E6) never clip!
+         * 1. EXACT EQUAL-TEMPERAMENT PITCH & FULL RANGE CONSTANTS
          ********************************************************************/
         const FLAT_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
         const SHARP_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -557,13 +497,13 @@
             const btn = document.getElementById('sustainToggleBtn');
             const dot = document.getElementById('sustainDot');
             if (state.sustainPedal) {
-                btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl glass-pill border border-emerald-400/40 text-emerald-300 text-xs font-bold transition';
-                btn.querySelector('span:last-child').textContent = 'Sustain Pedal: ON';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+                btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-400 text-emerald-200 text-xs font-bold transition';
+                btn.querySelector('span:last-child').textContent = 'Pedal: ON';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
             } else {
-                btn.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-xl glass-pill border border-slate-700 text-slate-400 text-xs font-bold transition';
-                btn.querySelector('span:last-child').textContent = 'Sustain Pedal: OFF';
-                dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+                btn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-300 text-xs font-bold transition';
+                btn.querySelector('span:last-child').textContent = 'Pedal: OFF';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
             }
         }
 
@@ -692,566 +632,9 @@
         }
 
         /********************************************************************
-         * 4. ORIGINAL-KEY .SYNSOUND GENERATOR & VAULT (5 MASTERWORKS)
-         *    Every single work is scored note-for-note in its authentic
-         *    original key signature from the real piano score.
-         ********************************************************************/
-        const SYNSOUND_VAULT_CATALOG = [
-            {
-                id: 'furelise',
-                filename: 'Beethoven_Fur_Elise_Original_A_Minor.synsound',
-                title: 'Für Elise (Bagatelle No. 25, WoO 59)',
-                composer: 'Ludwig van Beethoven',
-                originalKey: 'A Minor (Original Key)',
-                useFlats: false,
-                bpm: 126,
-                timeSignature: '3/8',
-                voicing: 'concert',
-                description: 'Complete Section A (with repeat) + Section B in F Major/C Major/G7 + dramatic E7 arpeggio & trill return in authentic A Minor (E5-D#5-E5-D#5-E5-B4-D5-C5-A4).'
-            },
-            {
-                id: 'canon_in_d',
-                filename: 'Pachelbel_Canon_in_D_Original_D_Major.synsound',
-                title: 'Canon in D Major (Concert Piano Arrangement)',
-                composer: 'Johann Pachelbel',
-                originalKey: 'D Major (2 Sharps: F#, C#)',
-                useFlats: false,
-                bpm: 96,
-                timeSignature: '4/4',
-                voicing: 'concert',
-                description: 'Full 3-Variation Concert Progression in original D Major (D - A - Bm - F#m - G - D - G - A): Variation I Chords, Variation II Counterpoint, and Variation III 16th-Note Cascade.'
-            },
-            {
-                id: 'river_flows_in_you',
-                filename: 'Yiruma_River_Flows_in_You_Original_Fsharp_Minor.synsound',
-                title: 'River Flows in You (First Love)',
-                composer: 'Yiruma',
-                originalKey: 'F# Minor / A Major (3 Sharps: F#, C#, G#)',
-                useFlats: false,
-                bpm: 124,
-                timeSignature: '4/4',
-                voicing: 'felt',
-                description: 'Authentic F#m - D - A - E progression in its original key of F# Minor: Expressive Rubato Intro, Lyric Verse, and the full 16th-note high-octave chorus (A5-G#5-A5-E5-A5-B5-C#6-E5).'
-            },
-            {
-                id: 'clair_de_lune',
-                filename: 'Debussy_Clair_de_Lune_Original_Db_Major.synsound',
-                title: 'Clair de Lune (Suite bergamasque, L. 75)',
-                composer: 'Claude Debussy',
-                originalKey: 'Db Major (5 Flats: Bb, Eb, Ab, Db, Gb)',
-                useFlats: true,
-                bpm: 66,
-                timeSignature: '9/8',
-                voicing: 'felt',
-                description: 'Authentic 9/8 Andante très expressif in original Db Major: luminous parallel thirds (F5/Ab5 -> Db5/F5), gently rolled impressionist chords, and deep Db2-Ab2 bass resonance.'
-            },
-            {
-                id: 'chopin_nocturne_op9_no2',
-                filename: 'Chopin_Nocturne_Op9_No2_Original_Eb_Major.synsound',
-                title: 'Nocturne in Eb Major, Op. 9, No. 2',
-                composer: 'Frédéric Chopin',
-                originalKey: 'Eb Major (3 Flats: Bb, Eb, Ab)',
-                useFlats: true,
-                bpm: 76,
-                timeSignature: '12/8',
-                voicing: 'concert',
-                description: 'Authentic 12/8 Andante in original Eb Major: singing Bel Canto right-hand melody (Bb4 -> G5 -> F5 -> G5 -> F5 -> Eb5) over Chopin’s classic Eb2/Bb3/G4 stride waltz accompaniment.'
-            }
-        ];
-
-        function buildSynsoundData(songId) {
-            const meta = SYNSOUND_VAULT_CATALOG.find(item => item.id === songId);
-            const notes = [];
-            const sections = [];
-            const bpm = meta.bpm;
-            const startOffset = 0.85;
-            const secPerBeat = 60.0 / bpm;
-
-            const addNote = (midi, startBeat, durBeats, hand = 'R', velocity = 0.78, pedal = true) => {
-                notes.push({
-                    midi,
-                    time: Number((startOffset + startBeat * secPerBeat).toFixed(4)),
-                    duration: Number(Math.max(0.12, durBeats * secPerBeat * 0.96).toFixed(4)),
-                    hand,
-                    velocity: Number(velocity.toFixed(3)),
-                    pedal
-                });
-            };
-
-            const addChord = (midis, startBeat, durBeats, hand = 'L', velocity = 0.72, rollBeatStep = 0) => {
-                midis.forEach((m, idx) => {
-                    addNote(m, startBeat + idx * rollBeatStep, Math.max(0.2, durBeats - idx * rollBeatStep), hand, velocity, true);
-                });
-            };
-
-            const addSection = (beat, label, noteText) => {
-                sections.push({
-                    time: Number(Math.max(0, startOffset + beat * secPerBeat - 0.05).toFixed(3)),
-                    label,
-                    noteText
-                });
-            };
-
-            if (songId === 'furelise') {
-                /************************************************************
-                 * 1. BEETHOVEN — FÜR ELISE (ORIGINAL KEY: A MINOR)
-                 * 1 beat = 1 eighth note in 3/8 meter (126 eighth-notes/min)
-                 ************************************************************/
-                addSection(0, 'SECTION A (POCO MOTO)', 'Original Key: A Minor — Iconic E5-D#5 chromatic motif over broken A Minor & E Major arpeggios');
-
-                const addFurEliseThemeA = (b0, endingType = 1) => {
-                    // Pickup: E5 - D#5
-                    addNote(76, b0 + 0.0, 0.5, 'R', 0.68); // E5
-                    addNote(75, b0 + 0.5, 0.5, 'R', 0.66); // D#5
-                    // Bar 1: E5 - D#5 - E5 - B4 - D5 - C5
-                    addNote(76, b0 + 1.0, 0.5, 'R', 0.72); // E5
-                    addNote(75, b0 + 1.5, 0.5, 'R', 0.68); // D#5
-                    addNote(76, b0 + 2.0, 0.5, 'R', 0.74); // E5
-                    addNote(71, b0 + 2.5, 0.5, 'R', 0.70); // B4
-                    addNote(74, b0 + 3.0, 0.5, 'R', 0.74); // D5
-                    addNote(72, b0 + 3.5, 0.5, 'R', 0.72); // C5
-                    // Bar 2 (A Minor): A4 (RH) + A2 - E3 - A3 (LH) + C4 - E4 - A4 (RH)
-                    addNote(69, b0 + 4.0, 1.5, 'R', 0.76); // A4
-                    addNote(45, b0 + 4.0, 1.0, 'L', 0.66); // A2
-                    addNote(52, b0 + 4.5, 1.0, 'L', 0.64); // E3
-                    addNote(57, b0 + 5.0, 1.0, 'L', 0.66); // A3
-                    addNote(60, b0 + 5.5, 0.5, 'R', 0.68); // C4
-                    addNote(64, b0 + 6.0, 0.5, 'R', 0.72); // E4
-                    addNote(69, b0 + 6.5, 0.5, 'R', 0.75); // A4
-                    // Bar 3 (E Major): B4 (RH) + E2 - E3 - G#3 (LH) + E4 - G#4 - B4 (RH)
-                    addNote(71, b0 + 7.0, 1.5, 'R', 0.78); // B4
-                    addNote(40, b0 + 7.0, 1.0, 'L', 0.68); // E2
-                    addNote(52, b0 + 7.5, 1.0, 'L', 0.64); // E3
-                    addNote(56, b0 + 8.0, 1.0, 'L', 0.66); // G#3
-                    if (endingType === 1) {
-                        addNote(64, b0 + 8.5, 0.5, 'R', 0.68); // E4
-                        addNote(68, b0 + 9.0, 0.5, 'R', 0.72); // G#4
-                        addNote(71, b0 + 9.5, 0.5, 'R', 0.75); // B4
-                        // Bar 4: C5 (RH) + A2 - E3 - A3 (LH) + E4 (RH)
-                        addNote(72, b0 + 10.0, 1.5, 'R', 0.80); // C5
-                        addNote(45, b0 + 10.0, 1.0, 'L', 0.68); // A2
-                        addNote(52, b0 + 10.5, 1.0, 'L', 0.64); // E3
-                        addNote(57, b0 + 11.0, 1.0, 'L', 0.66); // A3
-                        addNote(64, b0 + 11.5, 0.5, 'R', 0.70); // E4
-                    } else {
-                        // Second ending: C4 - C5 - B4 -> A4 cadence
-                        addNote(60, b0 + 8.5, 0.5, 'R', 0.70); // C4
-                        addNote(72, b0 + 9.0, 0.5, 'R', 0.78); // C5
-                        addNote(71, b0 + 9.5, 0.5, 'R', 0.75); // B4
-                        addNote(69, b0 + 10.0, 2.0, 'R', 0.82); // A4
-                        addNote(45, b0 + 10.0, 1.0, 'L', 0.70); // A2
-                        addNote(52, b0 + 10.5, 1.0, 'L', 0.66); // E3
-                        addNote(57, b0 + 11.0, 1.0, 'L', 0.68); // A3
-                    }
-                };
-
-                // Statement 1 & Repeat of Main A Period (Beats 0..48)
-                addFurEliseThemeA(0, 1);
-                addFurEliseThemeA(12, 2);
-                addFurEliseThemeA(24, 1);
-                addFurEliseThemeA(36, 2);
-
-                // Section A2: Relative C Major / G7 / A Minor Episode (Beats 48..72)
-                addSection(48, 'EPISODE IN C MAJOR / G7', 'Pickup B4-C5-D5 into lyrical C Major & G7 cadence');
-                addNote(71, 46.5, 0.5, 'R', 0.74); // B4
-                addNote(72, 47.0, 0.5, 'R', 0.76); // C5
-                addNote(74, 47.5, 0.5, 'R', 0.78); // D5
-
-                // C Major bar: E5 (dotted) - G4 - F5 - E5
-                addNote(76, 48.0, 1.5, 'R', 0.84); // E5
-                addNote(48, 48.0, 1.0, 'L', 0.72); // C3
-                addNote(55, 48.5, 1.0, 'L', 0.68); // G3
-                addNote(60, 49.0, 1.0, 'L', 0.70); // C4
-                addNote(67, 49.5, 0.5, 'R', 0.72); // G4
-                addNote(77, 50.0, 0.5, 'R', 0.84); // F5
-                addNote(76, 50.5, 0.5, 'R', 0.82); // E5
-
-                // G Major bar: D5 (dotted) - F4 - E5 - D5
-                addNote(74, 51.0, 1.5, 'R', 0.82); // D5
-                addNote(43, 51.0, 1.0, 'L', 0.72); // G2
-                addNote(55, 51.5, 1.0, 'L', 0.68); // G3
-                addNote(59, 52.0, 1.0, 'L', 0.70); // B3
-                addNote(65, 52.5, 0.5, 'R', 0.72); // F4
-                addNote(76, 53.0, 0.5, 'R', 0.82); // E5
-                addNote(74, 53.5, 0.5, 'R', 0.80); // D5
-
-                // A Minor bar: C5 (dotted) - E4 - D5 - C5
-                addNote(72, 54.0, 1.5, 'R', 0.80); // C5
-                addNote(45, 54.0, 1.0, 'L', 0.72); // A2
-                addNote(52, 54.5, 1.0, 'L', 0.68); // E3
-                addNote(57, 55.0, 1.0, 'L', 0.70); // A3
-                addNote(64, 55.5, 0.5, 'R', 0.72); // E4
-                addNote(74, 56.0, 0.5, 'R', 0.80); // D5
-                addNote(72, 56.5, 0.5, 'R', 0.78); // C5
-
-                // E Major Octave Echo Transition (B4 -> E4-E5 -> E5-E6 -> D#5-E5)
-                addNote(71, 57.0, 1.5, 'R', 0.78); // B4
-                addNote(40, 57.0, 1.0, 'L', 0.70); // E2
-                addNote(52, 57.5, 1.0, 'L', 0.65); // E3
-                addNote(64, 58.0, 0.5, 'L', 0.68); // E4
-                addNote(64, 58.5, 0.5, 'R', 0.70); // E4
-                addNote(76, 59.0, 0.5, 'R', 0.74); // E5
-                addNote(64, 59.5, 0.5, 'L', 0.70); // E4
-                addNote(76, 60.0, 0.5, 'R', 0.78); // E5
-                addNote(88, 60.5, 0.5, 'R', 0.82); // E6
-                addNote(75, 61.0, 0.5, 'R', 0.74); // D#5
-                addNote(76, 61.5, 0.5, 'R', 0.76); // E5
-
-                // Reprise of Theme A (Beats 62..86)
-                addSection(62, 'REPRISE THEME A', 'Return of the A Minor Rondo theme with final A Minor chord');
-                addFurEliseThemeA(62, 1);
-                addFurEliseThemeA(74, 2);
-
-                // Final A Minor Cadence Chord
-                addChord([45, 52, 57], 86.0, 4.0, 'L', 0.78);
-                addChord([60, 64, 69], 86.0, 4.0, 'R', 0.82);
-
-            } else if (songId === 'canon_in_d') {
-                /************************************************************
-                 * 2. PACHELBEL — CANON IN D (ORIGINAL KEY: D MAJOR)
-                 * Authentic 8-chord ground bass progression in D Major (F#, C#):
-                 * D - A - Bm - F#m - G - D - G - A
-                 ************************************************************/
-                const canonChords = [
-                    { name: 'D',   lh: [38, 45, 50, 54], rhTriad: [66, 69, 74] }, // D2-A2-D3-F#3
-                    { name: 'A',   lh: [33, 40, 45, 49], rhTriad: [64, 69, 73] }, // A1-E2-A2-C#3
-                    { name: 'Bm',  lh: [35, 42, 47, 50], rhTriad: [62, 66, 71] }, // B1-F#2-B2-D3
-                    { name: 'F#m', lh: [30, 37, 42, 45], rhTriad: [61, 66, 69] }, // F#1-C#2-F#2-A2
-                    { name: 'G',   lh: [31, 38, 43, 47], rhTriad: [59, 62, 67] }, // G1-D2-G2-B2
-                    { name: 'D',   lh: [38, 45, 50, 54], rhTriad: [57, 62, 66] }, // D2-A2-D3-F#3
-                    { name: 'G',   lh: [31, 38, 43, 47], rhTriad: [59, 62, 67] }, // G1-D2-G2-B2
-                    { name: 'A',   lh: [33, 40, 45, 49], rhTriad: [61, 64, 69] }  // A1-E2-A2-C#3
-                ];
-
-                const addCanonLeftHandCycle = (b0) => {
-                    canonChords.forEach((c, idx) => {
-                        const cb = b0 + idx * 2.0;
-                        addNote(c.lh[0], cb + 0.0, 0.5, 'L', 0.74);
-                        addNote(c.lh[1], cb + 0.5, 0.5, 'L', 0.68);
-                        addNote(c.lh[2], cb + 1.0, 0.5, 'L', 0.70);
-                        addNote(c.lh[3], cb + 1.5, 0.5, 'L', 0.68);
-                    });
-                };
-
-                // VARIATION I (Beats 0..16): Stately Half-Note Theme (F#5 - E5 - D5 - C#5 - B4 - A4 - B4 - C#5)
-                addSection(0, 'VARIATION I (LARGO)', 'Original Key: D Major — Famous descending lyrical theme (F#5 - E5 - D5 - C#5 - B4 - A4 - B4 - C#5)');
-                addCanonLeftHandCycle(0);
-                const var1Melody = [78, 76, 74, 73, 71, 69, 71, 73];
-                const var1Harm   = [69, 69, 66, 66, 62, 62, 67, 64];
-                var1Melody.forEach((m, idx) => {
-                    addChord([var1Harm[idx], m], idx * 2.0, 1.95, 'R', 0.78, 0.04);
-                });
-
-                // VARIATION II (Beats 16..32): Flowing Quarter-Note Counterpoint
-                addSection(16, 'VARIATION II (DOLCE)', 'Quarter-note counterpoint weaving through D - A - Bm - F#m - G - D - G - A');
-                addCanonLeftHandCycle(16);
-                const var2Notes = [
-                    74, 73, 71, 69, // D5, C#5, B4, A4
-                    67, 66, 67, 64, // G4, F#4, G4, E4
-                    62, 66, 69, 67, // D4, F#4, A4, G4
-                    66, 62, 66, 64  // F#4, D4, F#4, E4
-                ];
-                var2Notes.forEach((m, idx) => {
-                    addNote(m, 16.0 + idx * 1.0, 0.95, 'R', 0.80);
-                });
-
-                // VARIATION III (Beats 32..64): Iconic 16th-Note / 8th-Note Virtuoso Cascade in D Major
-                addSection(32, 'VARIATION III (CASCADING)', 'The signature Canon in D sparkling melody (D5-C#5-D5-F#4-A4-G4-F#4-G4...)');
-                addCanonLeftHandCycle(32);
-                const var3Cascade = [
-                    // D Major & A Major
-                    74, 73, 74, 66, 69, 67, 66, 67, 69, 73, 76, 74, 73, 71, 69, 67,
-                    // Bm & F#m
-                    66, 69, 74, 73, 71, 74, 71, 69, 66, 69, 67, 66, 64, 69, 66, 64,
-                    // G Major & D Major
-                    62, 67, 71, 74, 73, 71, 69, 67, 66, 69, 74, 73, 74, 76, 78, 69,
-                    // G Major & A Major
-                    71, 67, 69, 71, 74, 73, 71, 69, 73, 69, 73, 74, 76, 73, 74, 76
-                ];
-                var3Cascade.forEach((m, idx) => {
-                    addNote(m, 32.0 + idx * 0.25, 0.24, 'R', 0.78 + (idx % 4 === 0 ? 0.08 : 0));
-                });
-
-                // VARIATION IV (Beats 48..64): High-Octave Soaring Finale (F#5 - E5 - D5 - C#5 with octave chords)
-                addSection(48, 'GRAND FINALE IN D MAJOR', 'Soaring octave melody over resonant D Major arpeggios');
-                addCanonLeftHandCycle(48);
-                const finaleMel = [
-                    { m: [66, 74, 78], b: 48.0, d: 2.0 }, // F#5
-                    { m: [64, 73, 76], b: 50.0, d: 2.0 }, // E5
-                    { m: [62, 71, 74], b: 52.0, d: 2.0 }, // D5
-                    { m: [61, 69, 73], b: 54.0, d: 2.0 }, // C#5
-                    { m: [59, 67, 71], b: 56.0, d: 2.0 }, // B4
-                    { m: [57, 66, 69], b: 58.0, d: 2.0 }, // A4
-                    { m: [59, 67, 71], b: 60.0, d: 2.0 }, // B4
-                    { m: [61, 69, 73], b: 62.0, d: 2.0 }  // C#5
-                ];
-                finaleMel.forEach(item => {
-                    addChord(item.m, item.b, item.d, 'R', 0.86, 0.03);
-                });
-
-                // Final Rolled D Major Tonic Chord (D2-A2-D3-F#3-A3-D4-F#4-A4-D5)
-                addChord([38, 45, 50, 54], 64.0, 4.5, 'L', 0.84, 0.06);
-                addChord([62, 66, 69, 74], 64.24, 4.2, 'R', 0.88, 0.06);
-
-            } else if (songId === 'river_flows_in_you') {
-                /************************************************************
-                 * 3. YIRUMA — RIVER FLOWS IN YOU (ORIGINAL KEY: F# MINOR / A MAJOR)
-                 * Authentic 3-sharp signature (F#, C#, G#):
-                 * Left Hand arpeggiated progression:
-                 *   F#m (F#2 - C#3 - F#3) -> D (D2 - A2 - D3) -> A (A2 - E3 - A3) -> E (E2 - B2 - E3)
-                 ************************************************************/
-                const addYirumaLHBar = (b0) => {
-                    // Beat 0..2: F#m (F#2=42, C#3=49, F#3=54)
-                    addNote(42, b0 + 0.0, 0.5, 'L', 0.72);
-                    addNote(49, b0 + 0.5, 0.5, 'L', 0.66);
-                    addNote(54, b0 + 1.0, 1.0, 'L', 0.68);
-                    // Beat 2..4: D Major (D2=38, A2=45, D3=50)
-                    addNote(38, b0 + 2.0, 0.5, 'L', 0.72);
-                    addNote(45, b0 + 2.5, 0.5, 'L', 0.66);
-                    addNote(50, b0 + 3.0, 1.0, 'L', 0.68);
-                    // Beat 4..6: A Major (A2=45, E3=52, A3=57)
-                    addNote(45, b0 + 4.0, 0.5, 'L', 0.74);
-                    addNote(52, b0 + 4.5, 0.5, 'L', 0.66);
-                    addNote(57, b0 + 5.0, 1.0, 'L', 0.68);
-                    // Beat 6..8: E Major (E2=40, B2=47, G#3=56)
-                    addNote(40, b0 + 6.0, 0.5, 'L', 0.72);
-                    addNote(47, b0 + 6.5, 0.5, 'L', 0.66);
-                    addNote(56, b0 + 7.0, 1.0, 'L', 0.68);
-                };
-
-                // SECTION 1: INTRO & VERSE (Beats 0..16)
-                addSection(0, 'INTRO & VERSE (F# MINOR)', 'Original Key: F# Minor — Intimate A4-G#4-A4-G#4-A4-E4-A4-D4 motif over F#m - D - A - E');
-                addYirumaLHBar(0);
-                // Phrase 1 (Beats 0..8): A4 - G#4 - A4 - G#4 - A4 - E4 - A4 - D4
-                addNote(69, 0.0, 0.5, 'R', 0.74);  // A4
-                addNote(68, 0.5, 0.5, 'R', 0.70);  // G#4
-                addNote(69, 1.0, 0.5, 'R', 0.76);  // A4
-                addNote(68, 1.5, 0.5, 'R', 0.72);  // G#4
-                addNote(69, 2.0, 0.5, 'R', 0.76);  // A4
-                addNote(64, 2.5, 0.5, 'R', 0.72);  // E4
-                addNote(69, 3.0, 0.5, 'R', 0.78);  // A4
-                addNote(62, 3.5, 1.5, 'R', 0.75);  // D4
-                // Answering pickup: C#4 - D4 - E4 - C#4 - B3
-                addNote(61, 5.0, 0.5, 'R', 0.68);  // C#4
-                addNote(62, 5.5, 0.5, 'R', 0.70);  // D4
-                addNote(64, 6.0, 0.5, 'R', 0.74);  // E4
-                addNote(61, 6.5, 0.5, 'R', 0.70);  // C#4
-                addNote(59, 7.0, 1.0, 'R', 0.72);  // B3
-
-                // Phrase 2 (Beats 8..16): Enriched Verse with grace-note shimmer
-                addYirumaLHBar(8);
-                addChord([61, 69], 8.0, 0.5, 'R', 0.78, 0.03); // C#4+A4
-                addNote(68, 8.5, 0.5, 'R', 0.74);              // G#4
-                addNote(69, 9.0, 0.5, 'R', 0.78);              // A4
-                addNote(68, 9.5, 0.5, 'R', 0.74);              // G#4
-                addNote(69, 10.0, 0.5, 'R', 0.80);             // A4
-                addNote(64, 10.5, 0.5, 'R', 0.74);             // E4
-                addNote(69, 11.0, 0.5, 'R', 0.80);             // A4
-                addNote(62, 11.5, 1.5, 'R', 0.78);             // D4
-                // Build to Chorus: A4 - B4 - C#5 - D5 - E5 - C#5 - B4
-                addNote(69, 13.0, 0.5, 'R', 0.76);             // A4
-                addNote(71, 13.5, 0.5, 'R', 0.78);             // B4
-                addNote(73, 14.0, 0.75, 'R', 0.82);            // C#5
-                addNote(74, 14.75, 0.25, 'R', 0.78);           // D5
-                addNote(76, 15.0, 0.5, 'R', 0.84);             // E5
-                addNote(71, 15.5, 0.5, 'R', 0.78);             // B4
-
-                // SECTION 2: ICONIC CASCADING CHORUS (Beats 16..32)
-                // Exact 16th-note cascade in F# Minor: A5-G#5-A5-E5-A5-B5-C#6-E5...
-                addSection(16, 'CHORUS CASCADE (F#m - D - A - E)', 'Famous 16th-note high-octave cascade: A5-G#5-A5-E5-A5-B5-C#6-E5...');
-
-                const buildRiverChorusCycle = (b0) => {
-                    addYirumaLHBar(b0);
-                    // Over F#m (Beats 0..2): A5 - G#5 - A5 - E5 - A5 - B5 - C#6 - E5
-                    const fSharpRun = [81, 80, 81, 76, 81, 83, 85, 76];
-                    fSharpRun.forEach((m, i) => addNote(m, b0 + i * 0.25, 0.24, 'R', 0.82 + (i === 6 ? 0.08 : 0)));
-
-                    // Over D Major (Beats 2..4): D6 - C#6 - D6 - E5 - C#6 - B5 - A5 - E5
-                    const dMajRun = [86, 85, 86, 76, 85, 83, 81, 76];
-                    dMajRun.forEach((m, i) => addNote(m, b0 + 2.0 + i * 0.25, 0.24, 'R', 0.84));
-
-                    // Over A Major (Beats 4..6): A5 - G#5 - A5 - E5 - A5 - B5 - C#6 - D6
-                    const aMajRun = [81, 80, 81, 76, 81, 83, 85, 86];
-                    aMajRun.forEach((m, i) => addNote(m, b0 + 4.0 + i * 0.25, 0.24, 'R', 0.84));
-
-                    // Over E Major (Beats 6..8): E6 - D6 - C#6 - B5 - A5 - G#5 - E5 - G#5
-                    const eMajRun = [88, 86, 85, 83, 81, 80, 76, 80];
-                    eMajRun.forEach((m, i) => addNote(m, b0 + 6.0 + i * 0.25, 0.24, 'R', 0.85));
-                };
-
-                buildRiverChorusCycle(16);
-                buildRiverChorusCycle(24);
-
-                // Final F# Minor Intimate Resolution (Beat 32)
-                addSection(32, 'CODA RESOLUTION', 'Gentle F# Minor rolled final cadence');
-                addChord([42, 49, 54, 57], 32.0, 4.5, 'L', 0.76, 0.08); // F#2-C#3-F#3-A3
-                addChord([66, 69, 73, 81], 32.35, 4.2, 'R', 0.80, 0.08); // F#4-A4-C#5-A5
-
-            } else if (songId === 'clair_de_lune') {
-                /************************************************************
-                 * 4. DEBUSSY — CLAIR DE LUNE (ORIGINAL KEY: Db MAJOR)
-                 * 5 Flats: Bb, Eb, Ab, Db, Gb. 9/8 Meter (3 dotted-quarter beats per bar)
-                 * Every single pitch is in authentic Db Major!
-                 ************************************************************/
-                addSection(0, 'ANDANTE TRÈS EXPRESSIF (Db MAJOR)', 'Original Key: Db Major (5 Flats) — Ethereal impressionist parallel thirds & rolled chords');
-
-                // Bar 1 (Beats 0..3): LH F4+Ab4 (65, 68) -> RH F5+Ab5 (77, 80) -> Db5+F5 (73, 77)
-                addChord([65, 68], 0.0, 3.0, 'L', 0.62, 0.04);      // F4 + Ab4
-                addChord([77, 80], 1.0, 1.0, 'R', 0.70, 0.03);      // F5 + Ab5
-                addChord([73, 77], 2.0, 1.5, 'R', 0.68, 0.03);      // Db5 + F5
-
-                // Bar 2 (Beats 3..6): LH Gb4+Bb4 (66, 70) -> RH C5+Eb5 -> Db5+F5 -> C5+Eb5
-                addChord([66, 70], 3.0, 3.0, 'L', 0.64, 0.04);      // Gb4 + Bb4
-                addChord([72, 75], 3.5, 0.5, 'R', 0.66);            // C5 + Eb5
-                addChord([73, 77], 4.0, 0.5, 'R', 0.68);            // Db5 + F5
-                addChord([72, 75], 4.5, 1.5, 'R', 0.64);            // C5 + Eb5
-
-                // Bar 3 (Beats 6..9): LH F4+Ab4 (65, 68) -> RH Bb4+Db5 (70, 73) -> C5+Eb5 -> Bb4+Db5 -> Ab4
-                addChord([65, 68], 6.0, 3.0, 'L', 0.64, 0.04);      // F4 + Ab4
-                addChord([70, 73], 6.5, 1.0, 'R', 0.68);            // Bb4 + Db5
-                addChord([72, 75], 7.5, 0.5, 'R', 0.66);            // C5 + Eb5
-                addChord([70, 73], 8.0, 0.5, 'R', 0.66);            // Bb4 + Db5
-                addNote(68, 8.5, 0.5, 'R', 0.64);                   // Ab4
-
-                // Bar 4 (Beats 9..12): LH Eb4+Gb4 (63, 66) -> RH Ab4+C5 (68, 72) -> Gb4+Bb4 (66, 70) -> F4
-                addChord([63, 66], 9.0, 1.5, 'L', 0.62);            // Eb4 + Gb4
-                addChord([68, 72], 9.5, 0.5, 'R', 0.66);            // Ab4 + C5
-                addChord([66, 70], 10.0, 1.0, 'R', 0.65);           // Gb4 + Bb4
-                addChord([61, 64], 10.5, 1.5, 'L', 0.60);           // Db4 + Fb4
-                addNote(65, 11.0, 1.0, 'R', 0.64);                  // F4
-
-                // Bar 5-8 (Beats 12..24): Deep Db2 Bass Entrance & Expressive Restatement
-                addSection(12, 'DEEP Db BASS RESONANCE', 'Low Db2 & Ab2 bass octaves beneath floating Db Major seventh harmonies');
-                addChord([37, 44, 49], 12.0, 3.0, 'L', 0.68, 0.06); // Db2 - Ab2 - Db3
-                addChord([65, 68, 77, 80], 13.0, 1.0, 'R', 0.74, 0.04); // F4-Ab4-F5-Ab5
-                addChord([61, 65, 73, 77], 14.0, 1.5, 'R', 0.72, 0.04); // Db4-F4-Db5-F5
-
-                // Bar 6: Gb Major 7 over Db pedal (Db2 - Ab2 - Gb3 - Bb3)
-                addChord([37, 44, 54, 58], 15.0, 3.0, 'L', 0.68, 0.06);
-                addChord([63, 72, 75], 15.5, 0.5, 'R', 0.70);       // Eb4-C5-Eb5
-                addChord([65, 73, 77], 16.0, 0.5, 'R', 0.72);       // F4-Db5-F5
-                addChord([63, 72, 75], 16.5, 1.5, 'R', 0.68);       // Eb4-C5-Eb5
-
-                // Bar 7: Eb Minor 7 / Ab7 cadence
-                addChord([39, 46, 54, 58], 18.0, 3.0, 'L', 0.68, 0.06); // Eb2-Bb2-Gb3-Bb3
-                addChord([61, 70, 73], 18.5, 1.0, 'R', 0.72);       // Db4-Bb4-Db5
-                addChord([63, 72, 75], 19.5, 0.5, 'R', 0.70);       // Eb4-C5-Eb5
-                addChord([61, 70, 73], 20.0, 0.5, 'R', 0.68);       // Db4-Bb4-Db5
-                addChord([60, 68, 72], 20.5, 0.5, 'R', 0.66);       // C4-Ab4-C5
-
-                // Bar 8: Ab9 -> Db Major Luminous Arpeggio Resolution
-                addChord([32, 44, 51, 54], 21.0, 3.0, 'L', 0.68, 0.06); // Ab1-Ab2-Eb3-Gb3
-                addChord([58, 66, 70], 21.5, 1.0, 'R', 0.68);       // Bb3-Gb4-Bb4
-                addChord([56, 65, 68], 22.5, 1.5, 'R', 0.66);       // Ab3-F4-Ab4
-
-                // Final Impressionist Db Major Harp Roll (Db2 - Ab2 - Db3 - F3 - Ab3 - Db4 - F4 - Ab4 - Db5 - F5)
-                addChord([37, 44, 49, 53, 56], 24.0, 4.5, 'L', 0.72, 0.09);
-                addChord([61, 65, 68, 73, 77], 24.45, 4.1, 'R', 0.76, 0.09);
-
-            } else if (songId === 'chopin_nocturne_op9_no2') {
-                /************************************************************
-                 * 5. CHOPIN — NOCTURNE IN Eb MAJOR, OP. 9 NO. 2 (ORIGINAL KEY: Eb MAJOR)
-                 * 3 Flats: Bb, Eb, Ab. 12/8 Meter (4 dotted-quarter beats per bar)
-                 ************************************************************/
-                addSection(0, 'ANDANTE (ORIGINAL KEY: Eb MAJOR)', 'Original Key: Eb Major (3 Flats) — Bel Canto melody over Chopin’s 12/8 stride bass');
-
-                // Helper for 1 dotted-quarter beat (3 eighth triplets) of Chopin LH accompaniment
-                const addChopinLHBeat = (beatStart, bassMidi, chordMidis) => {
-                    addNote(bassMidi, beatStart + 0.0, 0.9, 'L', 0.70);
-                    addChord(chordMidis, beatStart + 0.33, 0.32, 'L', 0.58);
-                    addChord(chordMidis, beatStart + 0.66, 0.32, 'L', 0.56);
-                };
-
-                // Pickup Beat: Bb4 (70)
-                addNote(70, 0.66, 0.34, 'R', 0.72); // Bb4 pickup
-
-                // Bar 1 (Beats 1..5): Eb Major -> Fm7/Eb -> Eb Major
-                // Melody: G5 (long) -> F5 -> G5 -> F5 -> Eb5 -> Bb4
-                addChopinLHBeat(1.0, 39, [55, 58, 63]); // Eb2 -> (G3, Bb3, Eb4)
-                addChopinLHBeat(2.0, 39, [56, 60, 62]); // Eb2 -> (Ab3, C4, D4)
-                addChopinLHBeat(3.0, 39, [55, 58, 63]); // Eb2 -> (G3, Bb3, Eb4)
-                addChopinLHBeat(4.0, 34, [55, 58, 63]); // Bb1 -> (G3, Bb3, Eb4)
-
-                addNote(79, 1.0, 1.66, 'R', 0.84);  // G5 (singing leap!)
-                addNote(77, 2.66, 0.34, 'R', 0.76); // F5
-                addNote(79, 3.0, 0.66, 'R', 0.80);  // G5
-                addNote(77, 3.66, 0.34, 'R', 0.76); // F5
-                addNote(75, 4.0, 0.66, 'R', 0.78);  // Eb5
-                addNote(70, 4.66, 0.34, 'R', 0.72); // Bb4
-
-                // Bar 2 (Beats 5..9): Cm -> G7/D -> Cm -> Ab7 -> G7
-                // Melody: G5 -> C5 -> C6 -> B5 -> C6 -> D6 -> C6 -> Bb5 -> Ab5 -> G5
-                addChopinLHBeat(5.0, 36, [55, 60, 63]); // C2 -> (G3, C4, Eb4)
-                addChopinLHBeat(6.0, 38, [55, 59, 65]); // D2 -> (G3, B3, F4)
-                addChopinLHBeat(7.0, 36, [55, 60, 63]); // C2 -> (G3, C4, Eb4)
-                addChopinLHBeat(8.0, 41, [56, 60, 63]); // F2 -> (Ab3, C4, Eb4)
-
-                addNote(79, 5.0, 0.66, 'R', 0.82);  // G5
-                addNote(72, 5.66, 0.34, 'R', 0.74); // C5
-                addNote(84, 6.0, 0.66, 'R', 0.86);  // C6
-                addNote(83, 6.66, 0.34, 'R', 0.80); // B5
-                addNote(84, 7.0, 0.33, 'R', 0.82);  // C6
-                addNote(86, 7.33, 0.33, 'R', 0.84); // D6
-                addNote(84, 7.66, 0.34, 'R', 0.80); // C6
-                addNote(82, 8.0, 0.66, 'R', 0.80);  // Bb5
-                addNote(80, 8.66, 0.34, 'R', 0.76); // Ab5
-
-                // Bar 3 (Beats 9..13): Bb7 -> Eb Major -> Bb7/F -> Bb7
-                // Melody: G5 -> F5 -> G5 -> D5 -> Eb5 -> C5 -> Bb4
-                addChopinLHBeat(9.0, 34, [56, 58, 65]); // Bb1 -> (Ab3, Bb3, F4)
-                addChopinLHBeat(10.0, 39, [55, 58, 63]);// Eb2 -> (G3, Bb3, Eb4)
-                addChopinLHBeat(11.0, 41, [53, 58, 62]);// F2  -> (F3, Bb3, D4)
-                addChopinLHBeat(12.0, 34, [56, 58, 62]);// Bb1 -> (Ab3, Bb3, D4)
-
-                addNote(79, 9.0, 0.66, 'R', 0.82);  // G5
-                addNote(77, 9.66, 0.34, 'R', 0.78); // F5
-                addNote(79, 10.0, 0.66, 'R', 0.80); // G5
-                addNote(74, 10.66, 0.34, 'R', 0.74);// D5
-                addNote(75, 11.0, 0.66, 'R', 0.78); // Eb5
-                addNote(72, 11.66, 0.34, 'R', 0.74);// C5
-                addNote(70, 12.0, 0.66, 'R', 0.76); // Bb4
-                addNote(70, 12.66, 0.34, 'R', 0.74);// Bb4 pickup into ornate repeat
-
-                // Bar 4 (Beats 13..18): Chopin Ornamental Turn & Eb Major Cadence
-                addSection(13, 'ORNAMENTAL TURN & CADENCE', 'Chopin fioritura turn (G5-Ab5-G5-F#5-G5-Bb5-Eb5) resolving to Eb Major');
-                addChopinLHBeat(13.0, 39, [55, 58, 63]); // Eb2
-                addChopinLHBeat(14.0, 44, [56, 60, 63]); // Ab2
-                addChopinLHBeat(15.0, 34, [56, 58, 65]); // Bb1
-
-                addNote(79, 13.0, 0.5, 'R', 0.84);  // G5
-                addNote(80, 13.5, 0.25, 'R', 0.80); // Ab5
-                addNote(79, 13.75, 0.25, 'R', 0.80);// G5
-                addNote(78, 14.0, 0.25, 'R', 0.78); // F#5
-                addNote(79, 14.25, 0.25, 'R', 0.82);// G5
-                addNote(82, 14.5, 0.5, 'R', 0.85);  // Bb5
-                addNote(77, 15.0, 0.66, 'R', 0.80); // F5
-                addNote(74, 15.66, 0.34, 'R', 0.76);// D5
-
-                // Final Rolled Eb Major Tonic Chord (Eb2-Bb2-Eb3-G3-Bb3-Eb4-G4-Bb4-Eb5)
-                addChord([39, 46, 51, 55], 16.0, 4.0, 'L', 0.78, 0.07);
-                addChord([58, 63, 67, 70, 75], 16.28, 3.7, 'R', 0.82, 0.07);
-            }
-
-            notes.sort((a, b) => a.time - b.time);
-
-            return {
-                format: 'KeyFlow.synsound',
-                version: '2.0',
-                title: meta.title,
-                composer: meta.composer,
-                originalKey: meta.originalKey,
-                useFlats: meta.useFlats,
-                bpm: meta.bpm,
-                timeSignature: meta.timeSignature,
-                voicing: meta.voicing,
-                description: meta.description,
-                sections,
-                notes
-            };
-        }
-
-        /********************************************************************
-         * 5. .SYNSOUND FILE LOADER, UPLOADER, DRAG-AND-DROP & EXPORTER
+         * 4. .SYNSOUND FILE LOADER, UPLOADER & DRAG-AND-DROP
+         *    (Supports both SYNSOUND_V2 and KeyFlow.synsound schemas;
+         *     Zero built-in default songs)
          ********************************************************************/
         function loadSynsoundObject(synsoundObj, autoStart = true) {
             if (!synsoundObj || !Array.isArray(synsoundObj.notes)) {
@@ -1264,9 +647,9 @@
             state.hasLoadedFile = true;
 
             state.title = synsoundObj.title || 'Untitled .synsound Score';
-            state.composer = synsoundObj.composer || 'Custom .synsound';
-            state.originalKey = synsoundObj.originalKey || 'Original Key';
-            state.useFlats = Boolean(synsoundObj.useFlats);
+            state.composer = synsoundObj.composer || 'Unknown Artist';
+            state.originalKey = synsoundObj.originalKey || synsoundObj.key || 'Original Key';
+            state.useFlats = Boolean(synsoundObj.useFlats || (state.originalKey && state.originalKey.includes('b')));
             state.bpm = Number(synsoundObj.bpm) || 120;
             state.timeSignature = synsoundObj.timeSignature || '4/4';
 
@@ -1306,17 +689,17 @@
             // Update UI Metadata Badges
             document.getElementById('blankDropzoneOverlay').classList.add('hidden');
             document.getElementById('metadataBanner').classList.remove('hidden');
-            document.getElementById('songTitleBadge').textContent = `${state.title} (${state.composer})`;
+            document.getElementById('songTitleBadge').textContent = `${state.title} — ${state.composer}`;
             document.getElementById('songOriginalKeyBadge').textContent = `Key: ${state.originalKey}`;
             document.getElementById('songBpmBadge').textContent = `${state.bpm} BPM • ${state.timeSignature}`;
             document.getElementById('performanceNoteText').textContent =
-                synsoundObj.description || `${state.notes.length} notes loaded in ${state.originalKey}`;
+                synsoundObj.description || `${state.notes.length} notes loaded • ${state.originalKey}`;
             document.getElementById('totalTimeLabel').textContent = formatTime(state.duration);
             document.getElementById('currentTimeLabel').textContent = '0:00';
 
             renderSectionButtons();
             resetStats();
-            showToast(`Loaded "${state.title}" in ${state.originalKey} (${state.notes.length} notes)`);
+            showToast(`Loaded "${state.title}" (${state.notes.length} notes)`);
 
             if (autoStart) {
                 togglePlay();
@@ -1357,106 +740,6 @@
             reader.readAsText(file);
         }
 
-        function downloadSynsoundFromVault(songId) {
-            const data = buildSynsoundData(songId);
-            const meta = SYNSOUND_VAULT_CATALOG.find(item => item.id === songId);
-            const filename = meta ? meta.filename : `${songId}.synsound`;
-            triggerSynsoundDownload(data, filename);
-            showToast(`Downloaded "${filename}" (${data.originalKey})`);
-        }
-
-        function loadSynsoundFromVault(songId) {
-            const data = buildSynsoundData(songId);
-            toggleVaultModal(false);
-            loadSynsoundObject(data, true);
-        }
-
-        function downloadCurrentSynsound() {
-            if (!state.currentSynsoundObj) {
-                toggleVaultModal(true);
-                return;
-            }
-            const safeName = (state.title || 'Custom_Score').replace(/[^a-zA-Z0-9_-]+/g, '_');
-            triggerSynsoundDownload(state.currentSynsoundObj, `${safeName}.synsound`);
-            showToast(`Exported "${safeName}.synsound"`);
-        }
-
-        function triggerSynsoundDownload(obj, filename) {
-            const jsonStr = JSON.stringify(obj, null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }
-
-        function toggleVaultModal(show) {
-            const modal = document.getElementById('vaultModal');
-            if (show) {
-                modal.classList.remove('hidden');
-            } else {
-                modal.classList.add('hidden');
-            }
-        }
-
-        function populateVaultUI() {
-            const listContainer = document.getElementById('vaultListContainer');
-            const quickPills = document.getElementById('quickVaultPills');
-            listContainer.innerHTML = '';
-            quickPills.innerHTML = '';
-
-            SYNSOUND_VAULT_CATALOG.forEach((item) => {
-                // 1. Vault Modal Row
-                const card = document.createElement('div');
-                card.className = 'glass-pill rounded-2xl p-4 border border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-cyan-400/50 transition';
-                card.innerHTML = `
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-black text-sm text-white">${item.title}</span>
-                            <span class="text-xs font-semibold text-slate-400">— ${item.composer}</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                ${item.originalKey}
-                            </span>
-                            <span class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300">
-                                ${item.bpm} BPM • ${item.timeSignature}
-                            </span>
-                            <span class="mono text-[11px] text-slate-400">${item.filename}</span>
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed pt-0.5">${item.description}</p>
-                    </div>
-                    <div class="flex sm:flex-col items-center gap-2 shrink-0 w-full sm:w-auto">
-                        <button onclick="downloadSynsoundFromVault('${item.id}')" class="flex-1 sm:w-44 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs transition">
-                            <span>⬇ Download .synsound</span>
-                        </button>
-                        <button onclick="loadSynsoundFromVault('${item.id}')" class="flex-1 sm:w-44 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-black text-xs shadow transition">
-                            <span>▶ Load into Player</span>
-                        </button>
-                    </div>
-                `;
-                listContainer.appendChild(card);
-
-                // 2. Quick Dropzone Chip (Download + Load)
-                const chip = document.createElement('div');
-                chip.className = 'inline-flex items-center rounded-xl glass-pill border border-slate-700/80 overflow-hidden text-xs';
-                chip.innerHTML = `
-                    <button onclick="loadSynsoundFromVault('${item.id}')" class="px-2.5 py-1.5 hover:bg-cyan-400/15 text-slate-200 hover:text-cyan-200 font-bold transition flex items-center gap-1" title="Load ${item.title} (${item.originalKey}) into Player">
-                        <span>▶ ${item.title.split('(')[0].trim()}</span>
-                        <span class="mono text-[10px] text-emerald-300">(${item.originalKey.split('(')[0].trim()})</span>
-                    </button>
-                    <button onclick="downloadSynsoundFromVault('${item.id}')" class="px-2 py-1.5 bg-slate-900/90 hover:bg-emerald-500/25 text-emerald-300 border-l border-slate-700/80 font-extrabold transition" title="Download ${item.filename}">
-                        ⬇ .synsound
-                    </button>
-                `;
-                quickPills.appendChild(chip);
-            });
-        }
-
         // Drag-and-Drop Support across Entire Window
         window.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -1484,9 +767,9 @@
             const banner = document.getElementById('toastBanner');
             const text = document.getElementById('toastMessage');
             text.textContent = msg;
-            banner.className = `fixed bottom-44 left-1/2 -translate-x-1/2 z-50 glass px-4 py-2.5 rounded-2xl border ${
-                isError ? 'border-rose-400/60 text-rose-200' : 'border-emerald-400/50 text-emerald-200'
-            } text-xs font-bold shadow-2xl`;
+            banner.className = `fixed bottom-44 left-1/2 -translate-x-1/2 z-50 bg-slate-900 px-5 py-3 rounded-2xl border-2 ${
+                isError ? 'border-rose-500 text-rose-200' : 'border-emerald-400 text-white'
+            } text-sm font-extrabold shadow-2xl`;
             banner.classList.remove('hidden');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => banner.classList.add('hidden'), 3400);
@@ -1497,7 +780,7 @@
             container.innerHTML = '';
             state.sections.forEach((sec) => {
                 const btn = document.createElement('button');
-                btn.className = 'px-2 py-0.5 rounded-lg glass-pill hover:bg-cyan-400/20 hover:border-cyan-400/50 text-[10px] font-bold text-cyan-200 whitespace-nowrap transition';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-400 text-white hover:text-slate-950 border border-slate-600 text-xs font-bold whitespace-nowrap transition';
                 btn.textContent = sec.label;
                 btn.onclick = () => jumpToTime(sec.time);
                 container.appendChild(btn);
@@ -2155,7 +1438,7 @@
         function togglePlay() {
             initAudioEngine();
             if (!state.hasLoadedFile) {
-                toggleVaultModal(true);
+                document.getElementById('synsoundFileInput').click();
                 return;
             }
             state.isPlaying = !state.isPlaying;
@@ -2182,15 +1465,15 @@
             const rhythmBtn = document.getElementById('modeRhythmBtn');
 
             [watchBtn, waitBtn, rhythmBtn].forEach(b => {
-                b.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+                b.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-white hover:bg-slate-800';
             });
 
             if (mode === 'watch') {
-                watchBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-cyan-400 text-slate-950 shadow';
+                watchBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-sky-400 text-slate-950';
             } else if (mode === 'wait') {
-                waitBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-emerald-400 text-slate-950 shadow';
+                waitBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-400 text-slate-950';
             } else if (mode === 'rhythm') {
-                rhythmBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-amber-400 text-slate-950 shadow';
+                rhythmBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-400 text-slate-950';
             }
             resetStats();
         }
@@ -2242,7 +1525,6 @@
 
         window.onload = function () {
             resizeCanvas();
-            populateVaultUI();
             requestAnimationFrame(gameLoop);
         };
     </script>
