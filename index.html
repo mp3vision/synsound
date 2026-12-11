@@ -205,6 +205,45 @@
       color: #ffffff;
     }
 
+    .col-tab {
+      border-bottom: 2px solid transparent;
+      color: #94a3b8;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .col-tab:hover {
+      color: #f4f6f8;
+    }
+
+    .col-tab.active-tricks {
+      color: #ffffff;
+      border-bottom-color: #f05423;
+    }
+
+    .col-tab.active-impacts {
+      color: #ffffff;
+      border-bottom-color: #f43f5e;
+    }
+
+    .keybind-btn {
+      background: rgba(10, 15, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      color: #f8fafc;
+      transition: all 0.12s ease;
+    }
+
+    .keybind-btn:hover {
+      border-color: #f05423;
+      color: #ffffff;
+    }
+
+    .keybind-btn.listening {
+      background: rgba(240, 84, 35, 0.25);
+      border-color: #f05423;
+      color: #ff9e7d;
+    }
+
     .trail-scroll {
       touch-action: pan-y;
       scrollbar-width: thin;
@@ -279,26 +318,26 @@
 
       <!-- Right: Crisp Square SVG Utility Bar -->
       <div class="flex flex-wrap justify-end gap-1.5 pointer-events-auto max-w-[190px] sm:max-w-none">
-        <button id="btn-lighting" title="Conditions (L)" class="hud-icon-btn h-9 px-2.5 text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-lighting" title="Conditions" class="hud-icon-btn h-9 px-2.5 text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1.5 cursor-pointer">
           <svg id="icon-sun" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg id="icon-moon" class="w-4 h-4 shrink-0 hidden text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <span id="lighting-label" class="hidden md:inline">GOLDEN</span>
         </button>
-        <button id="btn-camera" title="Camera Mode (C)" class="hud-icon-btn h-9 px-2.5 text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-camera" title="Camera Mode" class="hud-icon-btn h-9 px-2.5 text-[11px] font-semibold tracking-wider uppercase flex items-center gap-1.5 cursor-pointer">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
           <span id="camera-label" class="hidden md:inline">CHASE</span>
         </button>
-        <button id="btn-mute" title="Toggle Audio" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
+        <button id="btn-mute" title="Audio" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
           <svg id="icon-vol-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <svg id="icon-vol-off" class="w-4 h-4 hidden text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
         </button>
-        <button id="btn-help" title="Controls" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 9h.01"/><path d="M10 9h.01"/><path d="M14 9h.01"/><path d="M18 9h.01"/><path d="M8 13h8"/></svg>
+        <button id="btn-settings" title="Settings" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-        <button id="btn-home" title="Home Menu (Esc)" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
+        <button id="btn-home" title="Home" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </button>
-        <button id="btn-reset" title="Restart Run (R)" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer text-[#f05423]">
+        <button id="btn-reset" title="Restart Run" class="hud-icon-btn w-9 h-9 flex items-center justify-center cursor-pointer text-[#f05423]">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
@@ -311,7 +350,7 @@
           <span id="tut-step-num" class="text-[10px] font-mono-num font-bold uppercase tracking-widest text-[#f05423]">STEP 1/6</span>
           <span id="tut-step-title" class="font-display italic font-extrabold text-base tracking-wide uppercase text-white">CARVE TURNS</span>
         </div>
-        <div id="tut-step-desc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Steer left and right smoothly (Stick or A/D) to carve across the slope.</div>
+        <div id="tut-step-desc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Steer left and right to carve across the slope.</div>
       </div>
       <div id="tut-check-badge" class="w-8 h-8 rounded-[3px] border border-white/15 flex items-center justify-center shrink-0 text-slate-500 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -381,25 +420,25 @@
 
   <!-- Asymmetric Swiss-Alpine Home Page -->
   <div id="title-overlay" class="fixed inset-0 z-30 home-vignette flex items-center transition-opacity duration-400">
-    <div class="w-full max-w-xl px-6 sm:px-14 py-6 flex flex-col justify-between h-full max-h-[680px]">
+    <div class="w-full max-w-xl px-6 sm:px-14 py-6 flex flex-col justify-between h-full max-h-[690px]">
       <!-- Top Elevation Badge -->
       <div class="flex items-center gap-2.5 text-[11px] font-mono-num tracking-[0.2em] text-slate-300 uppercase">
         <span class="inline-block w-2 h-2 bg-[#f05423]"></span>
         <span>ALT 3,240M // VAL D'APEX</span>
       </div>
 
-      <!-- Main Title & Three Game Modes -->
-      <div class="my-auto py-4">
+      <!-- Main Title & Menu Grid -->
+      <div class="my-auto py-3">
         <h1 class="font-display italic font-black text-5xl sm:text-7xl tracking-tight leading-[0.88] text-white uppercase">
           APEX<br />FREESTYLE
         </h1>
-        <div class="w-16 h-[2px] bg-[#f05423] my-3.5"></div>
+        <div class="w-16 h-[2px] bg-[#f05423] my-3"></div>
         <p class="text-xs sm:text-sm text-slate-300 font-normal tracking-wide">
           Alpine Freeride &amp; Park Simulator
         </p>
 
-        <!-- Mode Selector Stack -->
-        <div class="mt-5 flex flex-col gap-2.5 max-w-sm">
+        <!-- Mode & Menu Grid -->
+        <div class="mt-4 flex flex-col gap-2.5 max-w-sm">
           <!-- Primary: ALL TRAILS -->
           <button id="btn-mode-trails" class="w-full px-5 py-3 bg-[#f05423] hover:bg-[#ff6433] active:scale-[0.99] transition text-left rounded-[3px] cursor-pointer flex items-center justify-between">
             <div>
@@ -409,40 +448,35 @@
             <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
 
-          <!-- Secondary Row: BASE CAMP & FREESTYLE -->
+          <!-- Equal-Sized 2x2 Grid: BASE CAMP, FREESTYLE, COLLECTION, SETTINGS -->
           <div class="grid grid-cols-2 gap-2.5">
             <button id="btn-mode-basecamp" class="px-4 py-2.5 telemetry-panel hover:border-[#f05423] active:scale-[0.99] transition text-left cursor-pointer">
               <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">BASE CAMP</div>
-              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">INTERACTIVE TUTORIAL</div>
+              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">TUTORIAL RUN</div>
             </button>
             <button id="btn-mode-freestyle" class="px-4 py-2.5 telemetry-panel hover:border-white/40 active:scale-[0.99] transition text-left cursor-pointer">
               <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">FREESTYLE</div>
-              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">ENDLESS FREEPLAY RUN</div>
+              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">ENDLESS RUN</div>
+            </button>
+            <button id="btn-home-collection" class="px-4 py-2.5 telemetry-panel hover:border-[#f05423] active:scale-[0.99] transition text-left cursor-pointer">
+              <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">COLLECTION</div>
+              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">TRICKS &amp; IMPACTS</div>
+            </button>
+            <button id="btn-home-settings" class="px-4 py-2.5 telemetry-panel hover:border-white/40 active:scale-[0.99] transition text-left cursor-pointer">
+              <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">SETTINGS</div>
+              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">CONTROLS &amp; KEYS</div>
             </button>
           </div>
         </div>
 
-        <!-- Conditions & Menu Pages Row -->
-        <div class="mt-5 flex flex-wrap items-end justify-between gap-3 max-w-lg">
-          <div>
-            <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-slate-400 mb-1.5">CONDITIONS</div>
-            <div class="inline-flex flex-wrap gap-1.5" id="home-conditions">
-              <button data-preset="0" class="cond-btn active px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">GOLDEN</button>
-              <button data-preset="1" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">MORNING</button>
-              <button data-preset="2" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">DUSK</button>
-              <button data-preset="3" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">NIGHT</button>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btn-home-tricks" class="px-3 py-1.5 telemetry-panel hover:border-[#f05423] transition text-slate-200 text-[11px] font-semibold tracking-[0.14em] uppercase cursor-pointer">
-              TRICKS
-            </button>
-            <button id="btn-home-impacts" class="px-3 py-1.5 telemetry-panel hover:border-rose-400 transition text-slate-200 text-[11px] font-semibold tracking-[0.14em] uppercase cursor-pointer">
-              IMPACTS
-            </button>
-            <button id="btn-home-controls" class="px-3 py-1.5 telemetry-panel hover:border-white/35 transition text-slate-200 text-[11px] font-semibold tracking-[0.14em] uppercase cursor-pointer">
-              CONTROLS
-            </button>
+        <!-- Conditions Selector -->
+        <div class="mt-4">
+          <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-slate-400 mb-1.5">CONDITIONS</div>
+          <div class="inline-flex flex-wrap gap-1.5" id="home-conditions">
+            <button data-preset="0" class="cond-btn active px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">GOLDEN</button>
+            <button data-preset="1" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">MORNING</button>
+            <button data-preset="2" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">DUSK</button>
+            <button data-preset="3" class="cond-btn px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase cursor-pointer">NIGHT</button>
           </div>
         </div>
       </div>
@@ -533,77 +567,99 @@
     </div>
   </div>
 
-  <!-- Dedicated TRICKS Page Modal -->
-  <div id="tricks-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-[#0a0e14]/88">
+  <!-- COLLECTION Modal (Tricks & Impacts Tabs) -->
+  <div id="collection-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-[#0a0e14]/88">
     <div class="telemetry-panel w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
-      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
-        <div>
-          <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#f05423]">FREESTYLE ARCHIVE // DISCOVERY LOG</div>
-          <h2 class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wider uppercase leading-none mt-0.5">TRICKS BOOK</h2>
-        </div>
-        <div class="flex items-center gap-3">
-          <div id="tricks-modal-count" class="text-xs font-mono-num text-emerald-300 font-bold">0 / 16 DISCOVERED</div>
-          <button id="btn-close-tricks" class="w-9 h-9 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
+      <div class="px-5 pt-4 pb-0 border-b border-white/10 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#f05423]">VAL D'APEX // LOGBOOK</div>
+            <h2 class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wider uppercase leading-none mt-0.5">COLLECTION</h2>
+          </div>
+          <button id="btn-close-collection" class="w-9 h-9 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
-      </div>
-      <div id="tricks-grid" class="trail-scroll overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </div>
-  </div>
 
-  <!-- Dedicated IMPACTS Page Modal -->
-  <div id="impacts-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-[#0a0e14]/88">
-    <div class="telemetry-panel w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden" style="border-top: 2px solid #f43f5e;">
-      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
-        <div>
-          <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-rose-400">SKI PATROL // INCIDENT LOG</div>
-          <h2 class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wider uppercase leading-none mt-0.5">IMPACTS &amp; WIPEOUTS</h2>
-        </div>
-        <div class="flex items-center gap-3">
-          <div id="impacts-modal-count" class="text-xs font-mono-num text-rose-300 font-bold">0 / 10 DISCOVERED</div>
-          <button id="btn-close-impacts" class="w-9 h-9 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <!-- Tabs: Tricks vs Impacts -->
+        <div class="flex items-center gap-6">
+          <button id="tab-col-tricks" class="col-tab active-tricks pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
+            TRICKS <span id="tab-tricks-count" class="text-slate-400 ml-1">0/16</span>
+          </button>
+          <button id="tab-col-impacts" class="col-tab pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
+            IMPACTS <span id="tab-impacts-count" class="text-slate-400 ml-1">0/10</span>
           </button>
         </div>
       </div>
-      <div id="impacts-grid" class="trail-scroll overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <div id="collection-tricks-view" class="trail-scroll overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="collection-impacts-view" class="trail-scroll hidden overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </div>
   </div>
 
-  <!-- Controls Guide Modal -->
-  <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0a0e14]/82">
-    <div class="telemetry-panel p-6 max-w-md w-full flex flex-col gap-4" style="border-top: 2px solid #f05423;">
-      <div class="flex items-center justify-between">
-        <h2 class="font-display italic font-extrabold text-2xl tracking-wider uppercase">CONTROLS &amp; TECHNIQUE</h2>
-        <button id="btn-close-help" class="w-8 h-8 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
+  <!-- SETTINGS & KEYBINDS Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#0a0e14]/88">
+    <div class="telemetry-panel w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#f05423]">SYSTEM &amp; INPUT</div>
+          <h2 class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wider uppercase leading-none mt-0.5">SETTINGS</h2>
+        </div>
+        <button id="btn-close-settings" class="w-9 h-9 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="grid grid-cols-2 gap-3 text-xs text-slate-300">
-        <div class="bg-white/[0.03] border border-white/10 p-3 rounded-[3px]">
-          <div class="font-mono-num text-[10px] uppercase tracking-widest text-[#f05423] mb-1.5">TOUCH</div>
-          <div class="space-y-1">
-            <div><strong class="text-white">Stick</strong> &mdash; Carve / Flip &amp; Spin</div>
-            <div><strong class="text-white">Jump</strong> &mdash; Hold Tuck, Release Pop</div>
-            <div><strong class="text-white">Grab / Cork</strong> &mdash; Mid-air Tricks</div>
-            <div><strong class="text-white">Carve</strong> &mdash; Hard Edge Brake</div>
+
+      <div class="trail-scroll overflow-y-auto p-4 sm:p-5 flex flex-col gap-4">
+        <!-- Quick Preferences -->
+        <div>
+          <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-slate-400 mb-2">PREFERENCES</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="set-toggle-audio" class="telemetry-panel px-3 py-2 text-left hover:border-white/35 transition cursor-pointer">
+              <div class="text-[9px] font-mono-num text-slate-400 uppercase">AUDIO</div>
+              <div id="set-audio-val" class="font-mono-num text-xs font-bold text-white mt-0.5">ON</div>
+            </button>
+            <button id="set-cycle-cam" class="telemetry-panel px-3 py-2 text-left hover:border-white/35 transition cursor-pointer">
+              <div class="text-[9px] font-mono-num text-slate-400 uppercase">CAMERA</div>
+              <div id="set-cam-val" class="font-mono-num text-xs font-bold text-white mt-0.5">CHASE</div>
+            </button>
+            <button id="set-cycle-light" class="telemetry-panel px-3 py-2 text-left hover:border-white/35 transition cursor-pointer">
+              <div class="text-[9px] font-mono-num text-slate-400 uppercase">LIGHTING</div>
+              <div id="set-light-val" class="font-mono-num text-xs font-bold text-white mt-0.5">GOLDEN</div>
+            </button>
           </div>
         </div>
-        <div class="bg-white/[0.03] border border-white/10 p-3 rounded-[3px]">
-          <div class="font-mono-num text-[10px] uppercase tracking-widest text-[#f05423] mb-1.5">KEYBOARD</div>
-          <div class="space-y-1">
-            <div><strong class="text-white">WASD / Arrows</strong> &mdash; Steer &amp; Flip</div>
-            <div><strong class="text-white">Space</strong> &mdash; Hold Tuck / Release Pop</div>
-            <div><strong class="text-white">Shift</strong> &mdash; Carve &middot; <strong class="text-white">Q/E</strong> &mdash; Grab</div>
-            <div><strong class="text-white">F</strong> &mdash; Cork &middot; <strong class="text-white">C</strong> Cam &middot; <strong class="text-white">L</strong> Light</div>
+
+        <!-- Keybindings -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-slate-400">KEYBINDS (CLICK TO REBIND)</span>
+            <span class="text-[10px] font-mono-num text-slate-500">ARROWS ALSO ACTIVE</span>
+          </div>
+          <div id="keybinds-list" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- Touch Layout Summary -->
+        <div class="bg-white/[0.02] border border-white/10 rounded-[3px] p-3">
+          <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-slate-400 mb-2">TOUCH CONTROLS</div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] font-mono-num text-slate-300">
+            <div><span class="text-white font-bold">STICK</span> STEER / FLIP</div>
+            <div><span class="text-white font-bold">JUMP</span> TUCK / POP</div>
+            <div><span class="text-white font-bold">GRAB</span> AIR GRAB</div>
+            <div><span class="text-white font-bold">CORK</span> OFF-AXIS ROLL</div>
+            <div><span class="text-white font-bold">CARVE</span> EDGE BRAKE</div>
           </div>
         </div>
       </div>
-      <div class="text-xs text-slate-400 leading-relaxed">
-        Skis conform flush to the terrain slope with alpine knee suspension. Your <strong class="text-white">RECORD RUN SCORE</strong> is saved per trail &mdash; failed runs still count. Press <strong class="text-white">L</strong> anytime to switch between Golden, Morning, Dusk, and <strong class="text-white">Night</strong> floodlight skiing.
+
+      <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+        <button id="btn-restore-keys" class="px-3.5 py-2 telemetry-panel hover:border-amber-400 text-[11px] font-mono-num font-bold uppercase tracking-wider text-amber-300 cursor-pointer">
+          RESTORE DEFAULTS
+        </button>
+        <button id="btn-done-settings" class="px-5 py-2 bg-[#f05423] hover:bg-[#ff6433] font-display italic font-bold text-base tracking-widest uppercase rounded-[3px] cursor-pointer">
+          DONE
+        </button>
       </div>
-      <button id="btn-close-help-2" class="w-full py-2.5 bg-[#f05423] hover:bg-[#ff6433] font-display italic font-bold text-base tracking-widest uppercase rounded-[3px] cursor-pointer">CLOSE</button>
     </div>
   </div>
 
@@ -612,7 +668,7 @@
     'use strict';
 
     // =========================================================================
-    // 1. 20 PROGRESSIVE ALPINE TRAILS & PERSISTENT STORAGE
+    // 1. 20 PROGRESSIVE ALPINE TRAILS, KEYBINDS & PERSISTENT STORAGE
     // =========================================================================
     const TRAILS = [
       { id: 1,  name: 'Meadow Ribbon',     diff: 'BEGINNER',     dist: 700,  cps: 3, preset: 1, grade: 0.20,  curve: 10, width: 25,   kickerSp: 120, kickerH: 2.5, railFreq: 0.55, obsDens: 14, targetScore: 1500 },
@@ -648,45 +704,96 @@
     };
 
     const TUTORIAL_STEPS = [
-      { title: 'CARVE TURNS',     desc: 'Steer left and right smoothly (Stick or A/D) to carve across the slope.' },
-      { title: 'JUMP & POP',      desc: 'Hold JUMP (Space) approaching a kicker and release at the lip to launch.' },
-      { title: 'AIRBORNE TRICK',  desc: 'Perform a Spin (360+) or Flip while airborne and stomp the landing.' },
-      { title: 'MID-AIR GRAB',    desc: 'Hold GRAB (or Q/E) while airborne to execute a Mute/Tail/Indy grab.' },
-      { title: 'PARK RAIL GRIND', desc: 'Jump onto a yellow steel grind rail to lock into a 50-50 Grind or Boardslide.' },
-      { title: 'FINISH RUN',      desc: 'Cross the Base Camp Finish Archway ahead to graduate!' }
+      { title: 'CARVE TURNS',     desc: 'Steer left and right to carve turns down the slope.' },
+      { title: 'JUMP & POP',      desc: 'Hold JUMP approaching a kicker and release at the lip.' },
+      { title: 'AIRBORNE TRICK',  desc: 'Spin 360+ or flip in mid-air and stomp the landing.' },
+      { title: 'MID-AIR GRAB',    desc: 'Hold GRAB while airborne to lock a ski grab.' },
+      { title: 'PARK RAIL GRIND', desc: 'Jump onto a yellow steel rail to grind across.' },
+      { title: 'FINISH RUN',      desc: 'Cross the Finish Archway ahead to complete Base Camp.' }
     ];
 
     const TRICK_CATALOG = [
-      { id: 'SPIN_180',       name: '180 SPIN',        cat: 'SPIN',    desc: 'Rotate half a revolution in mid-air and stomp the landing.' },
-      { id: 'SPIN_360',       name: '360 SPIN',        cat: 'SPIN',    desc: 'Complete a full 360-degree aerial spin.' },
-      { id: 'SPIN_540',       name: '540 SPIN',        cat: 'SPIN',    desc: 'Spin one and a half revolutions off a kicker.' },
-      { id: 'SPIN_720',       name: '720 SPIN',        cat: 'SPIN',    desc: 'Hold JUMP/TUCK in mid-air to whip a double 360.' },
-      { id: 'SPIN_900',       name: '900+ SPIN',       cat: 'SPIN',    desc: 'Launch huge and hold TUCK for 900 degrees or more.' },
-      { id: 'BACKFLIP',       name: 'BACKFLIP',        cat: 'FLIP',    desc: 'Pull back on the stick (or S/Down) while airborne.' },
-      { id: 'FRONTFLIP',      name: 'FRONTFLIP',       cat: 'FLIP',    desc: 'Push forward on the stick (or W/Up) while airborne.' },
-      { id: 'DOUBLE_FLIP',    name: 'DOUBLE FLIP',     cat: 'FLIP',    desc: 'Tuck hard off a big-air kicker for 2+ full flips.' },
-      { id: 'CORK_RODEO',     name: 'CORK / RODEO',    cat: 'OFF-AXIS',desc: 'Hold CORK (or F) while spinning in mid-air.' },
-      { id: 'MUTE_GRAB',      name: 'MUTE GRAB',       cat: 'GRAB',    desc: 'Hold GRAB (or Q/E) while airborne to tweak a Mute Grab.' },
-      { id: 'TAIL_GRAB',      name: 'TAIL GRAB',       cat: 'GRAB',    desc: 'Hold GRAB (or Q/E) in mid-air to lock a Tail Grab.' },
-      { id: 'INDY_GRAB',      name: 'INDY GRAB',       cat: 'GRAB',    desc: 'Hold GRAB (or Q/E) in mid-air to lock an Indy Grab.' },
-      { id: 'GRIND_5050',     name: '50-50 GRIND',     cat: 'RAIL',    desc: 'Jump straight onto a yellow steel park rail.' },
-      { id: 'BOARDSLIDE',     name: 'BOARDSLIDE',      cat: 'RAIL',    desc: 'Steer sideways while jumping onto a yellow park rail.' },
-      { id: 'STOMPED_LANDING',name: 'STOMPED LANDING', cat: 'STYLE',   desc: 'Land any aerial trick with near-perfect slope alignment.' },
-      { id: 'MEGA_COMBO',     name: 'MEGA COMBO (x3+)',cat: 'STYLE',   desc: 'Chain three or more stomped tricks to reach a x3+ multiplier.' }
+      { id: 'SPIN_180',       name: '180 SPIN',        cat: 'SPIN',    desc: 'Half-rotation aerial spin landed clean.' },
+      { id: 'SPIN_360',       name: '360 SPIN',        cat: 'SPIN',    desc: 'Full 360-degree aerial rotation.' },
+      { id: 'SPIN_540',       name: '540 SPIN',        cat: 'SPIN',    desc: 'One-and-a-half aerial spin.' },
+      { id: 'SPIN_720',       name: '720 SPIN',        cat: 'SPIN',    desc: 'Two full 360 rotations in one jump.' },
+      { id: 'SPIN_900',       name: '900+ SPIN',       cat: 'SPIN',    desc: 'Two-and-a-half or more rotations.' },
+      { id: 'BACKFLIP',       name: 'BACKFLIP',        cat: 'FLIP',    desc: 'Backward somersault off a kicker.' },
+      { id: 'FRONTFLIP',      name: 'FRONTFLIP',       cat: 'FLIP',    desc: 'Forward somersault off a kicker.' },
+      { id: 'DOUBLE_FLIP',    name: 'DOUBLE FLIP',     cat: 'FLIP',    desc: 'Two or more flips in a single jump.' },
+      { id: 'CORK_RODEO',     name: 'CORK / RODEO',    cat: 'OFF-AXIS',desc: 'Off-axis roll combined with a spin.' },
+      { id: 'MUTE_GRAB',      name: 'MUTE GRAB',       cat: 'GRAB',    desc: 'Left-leaning mid-air ski grab.' },
+      { id: 'TAIL_GRAB',      name: 'TAIL GRAB',       cat: 'GRAB',    desc: 'Neutral mid-air ski tail grab.' },
+      { id: 'INDY_GRAB',      name: 'INDY GRAB',       cat: 'GRAB',    desc: 'Right-leaning mid-air ski grab.' },
+      { id: 'GRIND_5050',     name: '50-50 GRIND',     cat: 'RAIL',    desc: 'Straight ski grind along a steel rail.' },
+      { id: 'BOARDSLIDE',     name: 'BOARDSLIDE',      cat: 'RAIL',    desc: 'Sideways ski slide along a steel rail.' },
+      { id: 'STOMPED_LANDING',name: 'STOMPED LANDING', cat: 'STYLE',   desc: 'Clean slope-aligned landing.' },
+      { id: 'MEGA_COMBO',     name: 'MEGA COMBO (x3+)',cat: 'STYLE',   desc: 'Chain 3 or more clean tricks in a row.' }
     ];
 
     const IMPACT_CATALOG = [
-      { id: 'TREE',           name: 'TREE IMPACT',            cat: 'OBSTACLE', desc: 'High-speed collision with an alpine pine tree.' },
-      { id: 'BOULDER',        name: 'BOULDER IMPACT',         cat: 'OBSTACLE', desc: 'Slammed into a snow-capped granite boulder.' },
-      { id: 'CHALET',         name: 'CHALET IMPACT',          cat: 'STRUCTURE',desc: 'Crashed into a timber Swiss chalet wall.' },
-      { id: 'RAIL',           name: 'RAIL SLAM',              cat: 'PARK',     desc: 'Clipped the steel legs or underside of a park rail.' },
-      { id: 'LIFT_PYLON',     name: 'LIFT PYLON IMPACT',      cat: 'STRUCTURE',desc: 'Collided with a steel ski lift tower pylon.' },
-      { id: 'LIGHT_POLE',     name: 'FLOODLIGHT POLE IMPACT', cat: 'STRUCTURE',desc: 'Struck a trailside night-skiing floodlight pole.' },
-      { id: 'GATE_POST',      name: 'GATE POST IMPACT',       cat: 'STRUCTURE',desc: 'Clipped a resort banner, checkpoint, or finish post.' },
-      { id: 'HARD_LANDING',   name: 'HARD LANDING',           cat: 'AERIAL',   desc: 'Heavy vertical impact from an awkward big-air drop.' },
-      { id: 'BAD_ANGLE',      name: 'BAD ANGLE WIPEOUT',      cat: 'AERIAL',   desc: 'Caught an edge landing off-axis from the slope.' },
-      { id: 'INVERTED',       name: 'INVERTED WIPEOUT',       cat: 'AERIAL',   desc: 'Landed upside-down mid-flip on the snow.' }
+      { id: 'TREE',           name: 'TREE IMPACT',            cat: 'OBSTACLE', desc: 'Collided with a pine tree.' },
+      { id: 'BOULDER',        name: 'BOULDER IMPACT',         cat: 'OBSTACLE', desc: 'Hit a granite boulder.' },
+      { id: 'CHALET',         name: 'CHALET IMPACT',          cat: 'STRUCTURE',desc: 'Crashed into a timber chalet.' },
+      { id: 'RAIL',           name: 'RAIL SLAM',              cat: 'PARK',     desc: 'Hit the side or legs of a steel rail.' },
+      { id: 'LIFT_PYLON',     name: 'LIFT PYLON IMPACT',      cat: 'STRUCTURE',desc: 'Struck a ski lift tower pylon.' },
+      { id: 'LIGHT_POLE',     name: 'FLOODLIGHT POLE IMPACT', cat: 'STRUCTURE',desc: 'Hit a trailside floodlight pole.' },
+      { id: 'GATE_POST',      name: 'GATE POST IMPACT',       cat: 'STRUCTURE',desc: 'Clipped an archway support post.' },
+      { id: 'HARD_LANDING',   name: 'HARD LANDING',           cat: 'AERIAL',   desc: 'Heavy impact from high drop.' },
+      { id: 'BAD_ANGLE',      name: 'BAD ANGLE WIPEOUT',      cat: 'AERIAL',   desc: 'Caught an edge landing off-angle.' },
+      { id: 'INVERTED',       name: 'INVERTED WIPEOUT',       cat: 'AERIAL',   desc: 'Landed upside down mid-flip.' }
     ];
+
+    const DEFAULT_KEYBINDS = {
+      steerLeft:  'KeyA',
+      steerRight: 'KeyD',
+      pitchUp:    'KeyW',
+      pitchDown:  'KeyS',
+      jump:       'Space',
+      carve:      'ShiftLeft',
+      grab:       'KeyQ',
+      cork:       'KeyF',
+      camera:     'KeyC',
+      lighting:   'KeyL',
+      restart:    'KeyR'
+    };
+
+    const KEYBIND_LABELS = [
+      { action: 'steerLeft',  label: 'STEER LEFT' },
+      { action: 'steerRight', label: 'STEER RIGHT' },
+      { action: 'pitchUp',    label: 'FRONTFLIP / TUCK' },
+      { action: 'pitchDown',  label: 'BACKFLIP / LEAN' },
+      { action: 'jump',       label: 'JUMP / AIR TUCK' },
+      { action: 'carve',      label: 'CARVE / BRAKE' },
+      { action: 'grab',       label: 'GRAB' },
+      { action: 'cork',       label: 'CORK / ROLL' },
+      { action: 'camera',     label: 'CAMERA VIEW' },
+      { action: 'lighting',   label: 'LIGHTING' },
+      { action: 'restart',    label: 'RESTART RUN' }
+    ];
+
+    function formatKeyCode(code) {
+      if (!code) return 'NONE';
+      if (code.startsWith('Key')) return code.slice(3);
+      if (code.startsWith('Digit')) return code.slice(5);
+      const map = {
+        Space: 'SPACE',
+        ShiftLeft: 'L-SHIFT',
+        ShiftRight: 'R-SHIFT',
+        ControlLeft: 'L-CTRL',
+        ControlRight: 'R-CTRL',
+        AltLeft: 'L-ALT',
+        AltRight: 'R-ALT',
+        ArrowUp: 'UP',
+        ArrowDown: 'DOWN',
+        ArrowLeft: 'LEFT',
+        ArrowRight: 'RIGHT',
+        Enter: 'ENTER',
+        Tab: 'TAB',
+        Backquote: '`'
+      };
+      return map[code] || code.toUpperCase();
+    }
 
     function loadJSON(key, fallback) {
       try {
@@ -699,6 +806,9 @@
     function saveJSON(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
+
+    let keybinds = Object.assign({}, DEFAULT_KEYBINDS, loadJSON('apexKeybinds', {}));
+    let listeningAction = null;
 
     let trailStars = loadJSON('trailStars', {});
     let trailRecords = loadJSON('trailRecords', {});
@@ -834,7 +944,6 @@
           const data = noiseBuf.getChannelData(0);
           for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
 
-          // Carve snow hiss
           const carveSrc = this.ctx.createBufferSource();
           carveSrc.buffer = noiseBuf;
           carveSrc.loop = true;
@@ -847,7 +956,6 @@
           carveSrc.connect(this.carveFilter).connect(this.carveGain).connect(this.ctx.destination);
           carveSrc.start();
 
-          // Wind rush
           const windSrc = this.ctx.createBufferSource();
           windSrc.buffer = noiseBuf;
           windSrc.loop = true;
@@ -859,7 +967,6 @@
           windSrc.connect(this.windFilter).connect(this.windGain).connect(this.ctx.destination);
           windSrc.start();
 
-          // Metallic grind scrape
           const grindSrc = this.ctx.createBufferSource();
           grindSrc.buffer = noiseBuf;
           grindSrc.loop = true;
@@ -962,7 +1069,6 @@
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.25, 1600);
 
-    // Custom GLSL Atmospheric Sky Dome with Night Stars & Lunar Halo
     const skyUniforms = {
       topColor:    { value: new THREE.Color(0x3a2449) },
       midColor:    { value: new THREE.Color(0xd06d6e) },
@@ -1051,7 +1157,6 @@
     const floodGroundPatches = [];
     const gondolaNightLights = [];
 
-    // 6-light real-time PointLight pool for nearest slope floodlights at night
     const FLOOD_POOL_SIZE = 6;
     const floodPointLights = [];
     for (let i = 0; i < FLOOD_POOL_SIZE; i++) {
@@ -1096,7 +1201,7 @@
       }
     ];
 
-    let currentPresetIdx = 0; // Default: Golden Hour
+    let currentPresetIdx = 0;
     let headlampSpot = null;
     let headlampTarget = null;
     let headlampLensMat = null;
@@ -1134,6 +1239,8 @@
       if (headlampLensMat) headlampLensMat.emissiveIntensity = isNight ? 4.5 : 0.1;
 
       document.getElementById('lighting-label').textContent = p.name;
+      const setLightVal = document.getElementById('set-light-val');
+      if (setLightVal) setLightVal.textContent = p.name;
       document.getElementById('icon-sun').classList.toggle('hidden', isNight);
       document.getElementById('icon-moon').classList.toggle('hidden', !isNight);
       document.querySelectorAll('#home-conditions .cond-btn').forEach((btn) => {
@@ -1152,12 +1259,10 @@
       ctxC.fillStyle = '#f3f7fc';
       ctxC.fillRect(0, 0, size, size);
 
-      // Subtle groomed corduroy stripes along Z
       for (let x = 0; x < size; x += 8) {
         ctxC.fillStyle = (x % 16 === 0) ? 'rgba(210,224,242,0.34)' : 'rgba(255,255,255,0.28)';
         ctxC.fillRect(x, 0, 4, size);
       }
-      // Fine crystalline sparkle
       for (let i = 0; i < 4200; i++) {
         const px = Math.random() * size;
         const py = Math.random() * size;
@@ -1218,20 +1323,17 @@
       const ctx = c.getContext('2d');
       ctx.fillStyle = bodyHex;
       ctx.fillRect(0, 0, 512, 256);
-      // Horizontal racing stripe
       ctx.fillStyle = accentHex;
       ctx.fillRect(0, 18, 512, 26);
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 212, 512, 44);
 
-      // Swiss Cross emblem
       ctx.fillStyle = '#dc2626';
       ctx.fillRect(34, 78, 72, 72);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(62, 90, 16, 48);
       ctx.fillRect(46, 106, 48, 16);
 
-      // Brand + Cabin Number
       ctx.fillStyle = '#ffffff';
       ctx.font = 'italic 900 58px "Barlow Condensed", Impact, sans-serif';
       ctx.textAlign = 'left';
@@ -1263,7 +1365,6 @@
       metalness: 0.04
     });
 
-    // Shared Scenery Materials
     const matBark = new THREE.MeshStandardMaterial({ color: 0x4b3324, roughness: 0.92 });
     const matPineDark = new THREE.MeshStandardMaterial({ color: 0x1d4b37, roughness: 0.85, flatShading: true });
     const matPineMid = new THREE.MeshStandardMaterial({ color: 0x265e44, roughness: 0.85, flatShading: true });
@@ -1298,7 +1399,7 @@
       const kIdx = Math.round(-wz / sp);
       if (kIdx < 1) return 0;
       const kz = -kIdx * sp;
-      const dz = wz - kz; // positive before lip, 0 at lip, negative past lip
+      const dz = wz - kz;
       if (dz < -5.5 || dz > 17.5) return 0;
 
       const cx = getTrailCenterX(kz);
@@ -1310,11 +1411,9 @@
       const latFactor = dx <= halfW ? 1.0 : Math.max(0, 1 - (dx - halfW) / 2.5);
       let longFactor = 0;
       if (dz >= 0) {
-        // Smooth concave upward ramp from dz=17.5 -> dz=0
         const u = 1 - dz / 17.5;
         longFactor = u * u * (3 - 2 * u);
       } else {
-        // Steep drop-off behind the lip
         const u = 1 + dz / 5.5;
         longFactor = Math.max(0, u * u);
       }
@@ -1322,16 +1421,13 @@
     }
 
     function getTerrainHeight(wx, wz) {
-      // Constant downhill slope along -Z
       const baseSlope = wz * activeConfig.grade;
       const cx = getTrailCenterX(wz);
       const dx = Math.abs(wx - cx);
       const halfRoad = activeConfig.width * 0.5;
 
-      // Gentle groomed rolling undulations
       const roll = Math.sin(wz * 0.028) * 1.1 + Math.cos(wx * 0.045 + wz * 0.018) * 0.45;
 
-      // Valley walls outside the groomed trail
       let valleyWall = 0;
       if (dx > halfRoad) {
         const over = dx - halfRoad;
@@ -1406,7 +1502,6 @@
     const CHUNK_SEG_Z = 32;
     let nextRailId = 1;
 
-    // Seeded pseudo-random for deterministic chunk placement
     function mulberry32(seed) {
       let a = seed >>> 0;
       return function() {
@@ -1437,7 +1532,6 @@
         cone.receiveShadow = true;
         g.add(cone);
 
-        // Snow flocking cap on upper tiers
         if (i >= 2) {
           const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.72, h * 0.46, 7), matSnowCap);
           cap.position.y = y + h * 0.28;
@@ -1492,21 +1586,18 @@
       g.position.set(wx, floorY, wz);
       g.rotation.y = faceSign > 0 ? -Math.PI * 0.5 : Math.PI * 0.5;
 
-      // Deep stone-masonry plinth so never floating or buried
       const plinth = new THREE.Mesh(new THREE.BoxGeometry(8.6, plinthH, 10.2), matStone);
       plinth.position.y = -plinthH * 0.5;
       plinth.castShadow = true;
       plinth.receiveShadow = true;
       g.add(plinth);
 
-      // Timber main body
       const body = new THREE.Mesh(new THREE.BoxGeometry(8.2, 4.4, 9.8), matWood);
       body.position.y = 2.2;
       body.castShadow = true;
       body.receiveShadow = true;
       g.add(body);
 
-      // Balcony deck & railing
       const balc = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.25, 8.8), matWoodDark);
       balc.position.set(4.5, 2.2, 0);
       g.add(balc);
@@ -1514,7 +1605,6 @@
       rail.position.set(5.18, 2.75, 0);
       g.add(rail);
 
-      // Glowing alpine windows (front & sides)
       for (let wzOff = -3.0; wzOff <= 3.0; wzOff += 3.0) {
         const win1 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.15, 1.35), matChaletGlow);
         win1.position.set(4.12, 1.3, wzOff);
@@ -1524,7 +1614,6 @@
         g.add(win2);
       }
 
-      // Snow-covered pitched gable roof
       const roofGeo = new THREE.ConeGeometry(7.2, 3.5, 4);
       const roof = new THREE.Mesh(roofGeo, matRoof);
       roof.position.y = 6.0;
@@ -1539,12 +1628,10 @@
       roofSnow.scale.set(1.0, 1.0, 1.16);
       g.add(roofSnow);
 
-      // Stone chimney
       const chim = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.6, 1.1), matStone);
       chim.position.set(-1.6, 6.9, -2.0);
       g.add(chim);
 
-      // Register chimney world pos for rising smoke puffs
       const smokePos = new THREE.Vector3(-1.6, 8.4, -2.0).applyAxisAngle(new THREE.Vector3(0, 1, 0), g.rotation.y).add(g.position);
       chunkData.chimneys.push(smokePos);
 
@@ -1575,13 +1662,11 @@
       postR.castShadow = true;
       g.add(postR);
 
-      // Top timber crossbar
       const beam = new THREE.Mesh(new THREE.BoxGeometry(width + 1.6, 0.52, 0.52), postMat);
       beam.position.set(cx, beamY + 0.72, wz);
       beam.castShadow = true;
       g.add(beam);
 
-      // Front & back high-res CanvasTexture banner
       const tex = createBannerTexture(text, bgHex, accentHex, subText);
       const bannerMat = new THREE.MeshStandardMaterial({
         map: tex,
@@ -1598,7 +1683,6 @@
       banner.castShadow = true;
       g.add(banner);
 
-      // Night beacon lamps on top of arch posts
       if (isCheckpoint || isFinish) {
         const beaconCol = isFinish ? 0xf05423 : 0x10b981;
         const bMat = new THREE.MeshStandardMaterial({
@@ -1620,14 +1704,12 @@
       return g;
     }
 
-    // Exact Inward-Facing Night Floodlight Tower
     function createFloodlightTower(px, pz, roadCenterX, chunkData) {
       const g = new THREE.Group();
       const baseY = getTerrainHeight(px, pz);
       const poleH = 11.2;
-      const sideSign = px < roadCenterX ? 1 : -1; // +1 = left edge aiming +X, -1 = right edge aiming -X
+      const sideSign = px < roadCenterX ? 1 : -1;
 
-      // Concrete footing + galvanized steel pole
       const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 2.2, 8), matStone);
       foot.position.set(px, baseY - 0.6, pz);
       g.add(foot);
@@ -1637,24 +1719,21 @@
       pole.castShadow = true;
       g.add(pole);
 
-      // Inward cantilever arm (1.5m toward road)
       const topY = baseY + poleH - 0.5;
       const armLen = 1.6;
       const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 0.14, 0.16), matGalvanized);
       arm.position.set(px + sideSign * (armLen * 0.5), topY, pz);
       g.add(arm);
 
-      // Head pivot positioned at tip of cantilever arm, strictly aimed at road center!
       const headX = px + sideSign * armLen;
       const roadY = getTerrainHeight(roadCenterX, pz);
       const targetPos = new THREE.Vector3(roadCenterX, roadY, pz);
 
       const headPivot = new THREE.Group();
       headPivot.position.set(headX, topY, pz);
-      headPivot.lookAt(targetPos); // Local +Z now points directly at the groomed ski road!
+      headPivot.lookAt(targetPos);
       g.add(headPivot);
 
-      // Dual LED Floodlight Housing
       const housing = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.52, 0.36), matSteel);
       headPivot.add(housing);
 
@@ -1673,10 +1752,8 @@
       lensR.position.set(0.34, 0, 0.19);
       headPivot.add(lensL, lensR);
 
-      // Soft Fresnel-Faded GLSL Volumetric Beam Cone flaring along local +Z
       const beamLen = headPivot.position.distanceTo(targetPos) * 1.05;
       const coneGeo = new THREE.ConeGeometry(6.8, beamLen, 24, 1, true);
-      // Tip at origin, flaring along +Z
       coneGeo.translate(0, -beamLen * 0.5, 0);
       coneGeo.rotateX(-Math.PI / 2);
 
@@ -1706,7 +1783,7 @@
           varying vec3 vNormal;
           varying vec3 vViewDir;
           void main() {
-            float along = vUv.y; // 1 at lamp tip, 0 at snow
+            float along = vUv.y;
             float fadeEnds = smoothstep(0.0, 0.32, along) * smoothstep(1.0, 0.85, along);
             float fresnel = pow(abs(dot(normalize(vNormal), normalize(vViewDir))), 1.7);
             float alpha = fadeEnds * fresnel * 0.24;
@@ -1721,7 +1798,6 @@
       floodBeamMeshes.push(beamMesh);
       chunkData.localBeams.push(beamMesh);
 
-      // Soft snow light pool patch on the groomed road
       const patchCanvas = document.createElement('canvas');
       patchCanvas.width = 128; patchCanvas.height = 128;
       const pCtx = patchCanvas.getContext('2d');
@@ -1745,13 +1821,11 @@
       floodGroundPatches.push(patchMesh);
       chunkData.localPatches.push(patchMesh);
 
-      // Register real-time light anchor 5m inward over the snow
       chunkData.floodAnchors.push(new THREE.Vector3(px + sideSign * 6.5, roadY + 6.5, pz));
       chunkData.colliders.push({ x: px, z: pz, r: 0.42, type: 'LIGHT POLE' });
       return g;
     }
 
-    // Exact Terrain-Sampled Grind Rail
     function createGrindRail(x0, z0, x1, z1, chunkData) {
       const g = new THREE.Group();
       const y0 = getTerrainHeight(x0, z0) + 1.15;
@@ -1767,7 +1841,6 @@
       bar.castShadow = true;
       g.add(bar);
 
-      // 3 vertical black steel legs with flange collars anchored into snow
       [0.08, 0.5, 0.92].forEach((t) => {
         const pt = new THREE.Vector3().lerpVectors(p0, p1, t);
         const groundY = getTerrainHeight(pt.x, pt.z);
@@ -1791,7 +1864,6 @@
       return g;
     }
 
-    // Terrain-Hugging Orange Safety Fence
     function createSafetyFence(xStart, zStart, count, spacing, sideSign) {
       const g = new THREE.Group();
       const posts = [];
@@ -1824,7 +1896,6 @@
       return g;
     }
 
-    // Museum-Grade Doppelmayr / CWA Omega V Lift Tower & Rotating 8-Wheel Sheaves
     const rotatingSheaves = [];
     const GONDOLA_LIVERIES = [
       { body: '#c81e1e', accent: '#ffffff' },
@@ -1847,7 +1918,6 @@
       const topY = baseY + 14.8;
       const h = 16.5;
 
-      // Concrete foundation + heavy H-pylon column
       const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.8, 2.4), matStone);
       base.position.set(lx, baseY - 0.6, wz);
       g.add(base);
@@ -1857,7 +1927,6 @@
       pylon.castShadow = true;
       g.add(pylon);
 
-      // Service ladder & yellow maintenance catwalk
       const ladder = new THREE.Mesh(new THREE.BoxGeometry(0.32, h - 2.5, 0.08), matGalvanized);
       ladder.position.set(lx - 0.62, baseY + h * 0.5 - 1.5, wz);
       g.add(ladder);
@@ -1871,7 +1940,6 @@
       catwalk.position.set(lx, topY + 0.42, wz);
       g.add(catwalk);
 
-      // Left & Right 8-wheel rotating sheave batteries
       [-3.8, 3.8].forEach((ox) => {
         const beam = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 4.4), matGalvanized);
         beam.position.set(lx + ox, topY - 0.45, wz);
@@ -1892,7 +1960,6 @@
       return g;
     }
 
-    // Museum-Grade Doppelmayr / CWA Omega V 10-Passenger Gondola Cabin
     function createOmegaVGondola(cabinIndex) {
       const root = new THREE.Group();
       const swayGroup = new THREE.Group();
@@ -1910,7 +1977,6 @@
       });
       gondolaNightLights.push(interiorGlow);
 
-      // 1. Detachable cable grip + yellow indicator rollers
       const grip = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.95), matSteel);
       grip.position.set(0, 0, 0);
       swayGroup.add(grip);
@@ -1921,7 +1987,6 @@
       roller2.position.set(0, 0.1, -0.32);
       swayGroup.add(roller1, roller2);
 
-      // 2. Swan-neck steel hanger arm with gusset plate
       const hangerTop = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.2, 8), matGalvanized);
       hangerTop.position.set(0, -1.1, 0);
       swayGroup.add(hangerTop);
@@ -1930,7 +1995,6 @@
       hangerBracket.position.set(0, -2.2, 0);
       swayGroup.add(hangerBracket);
 
-      // 3. Chamfered roof shell with vents & marker LEDs
       const roof = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.28, 3.05), solidBodyMat);
       roof.position.set(0, -2.42, 0);
       roof.castShadow = true;
@@ -1940,12 +2004,10 @@
       roofCap.position.set(0, -2.26, 0);
       swayGroup.add(roofCap);
 
-      // Warm interior ceiling LED strip
       const ceilingLight = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 1.6), interiorGlow);
       ceilingLight.position.set(0, -2.60, 0);
       swayGroup.add(ceilingLight);
 
-      // 4. Lower cabin hull with high-res APEX 3S + Swiss Cross livery
       const lowerHull = new THREE.Mesh(new THREE.BoxGeometry(2.42, 1.02, 3.12), bodyMat);
       lowerHull.position.set(0, -4.35, 0);
       lowerHull.castShadow = true;
@@ -1955,7 +2017,6 @@
       floorPan.position.set(0, -4.92, 0);
       swayGroup.add(floorPan);
 
-      // 5. Panoramic tinted glass enclosure + structural mullions
       const glassBox = new THREE.Mesh(new THREE.BoxGeometry(2.34, 1.32, 3.02), glassMat);
       glassBox.position.set(0, -3.20, 0);
       swayGroup.add(glassBox);
@@ -1970,7 +2031,6 @@
         swayGroup.add(mullion);
       });
 
-      // 6. Interior benches & 3 seated skiers visible through panoramic glass
       const benchMat = new THREE.MeshStandardMaterial({ color: 0x8c5a36, roughness: 0.78 });
       const benchL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 2.5), benchMat);
       benchL.position.set(-0.78, -4.05, 0);
@@ -1988,7 +2048,6 @@
         swayGroup.add(torso, head);
       });
 
-      // 7. Exterior ski/snowboard quiver racks on both doors
       [-1.28, 1.28].forEach((rx) => {
         const rack = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 1.15), matGalvanized);
         rack.position.set(rx, -4.32, 0);
@@ -1998,10 +2057,9 @@
       return { root, swayGroup };
     }
 
-    // Animated Gondola Fleet (6 uphill + 6 downhill)
     const gondolas = [];
     for (let i = 0; i < 12; i++) {
-      const dir = i < 6 ? 1 : -1; // +1 downhill (-Z), -1 uphill (+Z)
+      const dir = i < 6 ? 1 : -1;
       const gObj = createOmegaVGondola(i);
       scene.add(gObj.root);
       gondolas.push({
@@ -2014,7 +2072,6 @@
       });
     }
 
-    // Continuous dual lift cables mesh updated around player
     const cableGeoL = new THREE.BufferGeometry();
     const cableGeoR = new THREE.BufferGeometry();
     const CABLE_PTS = 48;
@@ -2052,7 +2109,6 @@
         const lx = getLiftX(wz) + gd.laneOffset;
         const cy = getLiftCableY(wz) - Math.abs(Math.sin(wz * (Math.PI / 80))) * 1.15;
         gd.root.position.set(lx, cy, wz);
-        // Smooth damped pendulum sway
         gd.swayGroup.rotation.z = Math.sin(elapsed * 1.45 + gd.swaySeed) * 0.055;
         gd.swayGroup.rotation.x = Math.cos(elapsed * 1.1 + gd.swaySeed) * 0.032;
       }
@@ -2091,8 +2147,6 @@
         localSheaves: []
       };
 
-      // 1. World-Aligned Terrain BufferGeometry
-      const cxMid = getTrailCenterX((zStart + zEnd) * 0.5);
       const vertsX = CHUNK_SEG_X + 1;
       const vertsZ = CHUNK_SEG_Z + 1;
       const positions = new Float32Array(vertsX * vertsZ * 3);
@@ -2126,7 +2180,7 @@
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 3));
       geo.setIndex(indices);
       geo.computeVertexNormals();
 
@@ -2134,7 +2188,6 @@
       terrainMesh.receiveShadow = true;
       group.add(terrainMesh);
 
-      // Spatial reservation list inside this chunk to guarantee ZERO overlaps
       const occupied = [];
       function canPlace(x, z, r) {
         for (let i = 0; i < occupied.length; i++) {
@@ -2149,13 +2202,11 @@
 
       const halfRoad = activeConfig.width * 0.5;
 
-      // 2. Lift Tower on dedicated right-hand lift corridor
       const liftZ = zStart - CHUNK_LEN * 0.5;
       const liftX = getLiftX(liftZ);
       canPlace(liftX, liftZ, 6.5);
       group.add(createLiftTower(liftZ, chunkData));
 
-      // 3. Checkpoints & Finish Archways (for TRAIL / BASE_CAMP)
       let archPlacedZ = null;
       if (Number.isFinite(activeConfig.dist)) {
         const finZ = -activeConfig.dist;
@@ -2177,7 +2228,6 @@
         }
       }
 
-      // 4. Resort Overhead Banners (restored!) every 2 chunks if no checkpoint here
       if (chunkIdx > 0 && chunkIdx % 2 === 0 && archPlacedZ === null) {
         const bZ = zStart - 22;
         const bCx = getTrailCenterX(bZ);
@@ -2186,7 +2236,6 @@
         archPlacedZ = bZ;
       }
 
-      // 5. Inward-Facing Night Floodlight Towers (2 per chunk, alternating sides)
       if (chunkIdx >= 0) {
         [zStart - 18, zStart - 58].forEach((fz, fi) => {
           if (archPlacedZ !== null && Math.abs(fz - archPlacedZ) < 12) return;
@@ -2199,7 +2248,6 @@
         });
       }
 
-      // 6. Grind Rails on the groomed run (away from kickers & checkpoints)
       if (chunkIdx >= 1 && rng() < activeConfig.railFreq) {
         const rz0 = zStart - 26;
         const rz1 = rz0 - 19;
@@ -2215,13 +2263,11 @@
         }
       }
 
-      // 7. Safety Fencing along outer curve edge
       if (chunkIdx >= 1 && chunkIdx % 2 === 1) {
         const side = (chunkIdx % 4 === 1) ? -1 : 1;
         group.add(createSafetyFence(0, zStart - 10, 5, 5.5, side));
       }
 
-      // 8. Slalom Gates along groomed edge
       if (chunkIdx >= 1) {
         for (let si = 0; si < 2; si++) {
           const sz = zStart - 16 - si * 36;
@@ -2237,7 +2283,6 @@
         }
       }
 
-      // 9. Swiss Timber Chalet on left resort shoulder
       if (chunkIdx >= 1 && chunkIdx % 2 === 0) {
         const chZ = zStart - 44;
         const chX = getTrailCenterX(chZ) - (halfRoad + 14.5);
@@ -2247,7 +2292,6 @@
         }
       }
 
-      // 10. Outer Alpine Forest Pines & Snow-Capped Granite Boulders
       const treeCount = activeConfig.obsDens;
       for (let i = 0; i < treeCount; i++) {
         const tz = zStart - rng() * CHUNK_LEN;
@@ -2345,7 +2389,6 @@
     const matSki = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.4 });
     const matScarf = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.7 });
 
-    // Twin-tip skis flush on local y = 0.04
     const skiL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 1.85), matSki);
     skiL.position.set(-0.20, 0.03, 0);
     skiL.castShadow = true;
@@ -2353,7 +2396,6 @@
     skiR.position.set(0.20, 0.03, 0);
     skierBodyPivot.add(skiL, skiR);
 
-    // Legs & Knee Suspension Group
     const hipGroup = new THREE.Group();
     hipGroup.position.y = 0.85;
     skierBodyPivot.add(hipGroup);
@@ -2365,7 +2407,6 @@
     legR.position.set(0.20, -0.40, 0);
     hipGroup.add(legL, legR);
 
-    // Torso, Backpack, Arms, Poles
     const torsoGroup = new THREE.Group();
     hipGroup.add(torsoGroup);
 
@@ -2395,7 +2436,6 @@
     armR.add(armRMesh, poleR);
     torsoGroup.add(armR);
 
-    // Helmet, Goggles, Scarf & Headlamp
     const headGroup = new THREE.Group();
     headGroup.position.y = 0.84;
     torsoGroup.add(headGroup);
@@ -2426,7 +2466,6 @@
     scarfTail.position.set(0.08, 0.68, 0.34);
     torsoGroup.add(scarfTail);
 
-    // Continuous Terrain-Sampled Dual Carved Track Ribbons
     const TRACK_MAX = 140;
     function createTrackRibbon() {
       const geo = new THREE.BufferGeometry();
@@ -2472,7 +2511,6 @@
       const yB = getTerrainHeight(xB, zB) + 0.04;
 
       if (ribbon.broken && ribbon.count > 0) {
-        // Degenerate bridge to prevent stretched ribbon across jumps
         const i = ribbon.count * 6;
         ribbon.pos[i] = xA; ribbon.pos[i + 1] = yA; ribbon.pos[i + 2] = zA;
         ribbon.pos[i + 3] = xA; ribbon.pos[i + 4] = yA; ribbon.pos[i + 5] = zA;
@@ -2552,7 +2590,7 @@
     }
 
     // =========================================================================
-    // 11. INPUT HANDLING (MULTI-TOUCH JOYSTICK + DESKTOP KEYBOARD)
+    // 11. INPUT HANDLING (MULTI-TOUCH JOYSTICK + CUSTOMIZABLE KEYBINDS)
     // =========================================================================
     const input = {
       steerX: 0,
@@ -2566,24 +2604,49 @@
 
     const keys = {};
     window.addEventListener('keydown', (e) => {
-      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+      // Handle active keybind capture inside Settings
+      if (listeningAction) {
+        e.preventDefault();
+        if (e.code !== 'Escape') {
+          for (const act in keybinds) {
+            if (act !== listeningAction && keybinds[act] === e.code) {
+              keybinds[act] = '';
+            }
+          }
+          keybinds[listeningAction] = e.code;
+          saveJSON('apexKeybinds', keybinds);
+        }
+        listeningAction = null;
+        renderKeybindsList();
+        return;
+      }
+
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', keybinds.jump].includes(e.code)) {
+        e.preventDefault();
+      }
       keys[e.code] = true;
-      if (e.code === 'Space') input.jumpHeld = true;
-      if (e.code === 'KeyL') applyLightingPreset(currentPresetIdx + 1);
-      if (e.code === 'KeyC') cycleCameraMode();
-      if (e.code === 'KeyR' && gameMode !== 'HOME') restartCurrentRun();
+
+      if (e.code === keybinds.jump) input.jumpHeld = true;
+      if (e.code === keybinds.lighting) applyLightingPreset(currentPresetIdx + 1);
+      if (e.code === keybinds.camera) cycleCameraMode();
+      if (e.code === keybinds.restart && gameMode !== 'HOME') restartCurrentRun();
       if (e.code === 'Escape') {
-        if (!helpModal.classList.contains('hidden')) closeHelp();
+        if (!settingsModal.classList.contains('hidden')) closeSettings();
+        else if (!collectionModal.classList.contains('hidden')) closeCollectionModal();
         else if (!trailsModal.classList.contains('hidden')) closeTrailsModal();
-        else if (!tricksModal.classList.contains('hidden')) closeTricksModal();
-        else if (!impactsModal.classList.contains('hidden')) closeImpactsModal();
-        else if (gameMode !== 'HOME') returnToHome();
+        else if (!completeModal.classList.contains('hidden')) {
+          completeModal.classList.add('hidden');
+          completeModal.classList.remove('flex');
+          returnToHome();
+        } else if (gameMode !== 'HOME') {
+          returnToHome();
+        }
       }
     });
 
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
-      if (e.code === 'Space') {
+      if (e.code === keybinds.jump) {
         if (input.jumpHeld) input.jumpReleased = true;
         input.jumpHeld = false;
       }
@@ -2646,7 +2709,6 @@
       joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
     }
 
-    // Touch Action Buttons
     const touchState = { jump: false, grab: false, cork: false, brake: false };
     function bindTouchBtn(id, prop, isJump = false) {
       const el = document.getElementById(id);
@@ -2674,18 +2736,30 @@
     bindTouchBtn('tbtn-cork', 'cork');
     bindTouchBtn('tbtn-brake', 'brake');
 
+    function isArrowUnbound(arrowCode) {
+      for (const act in keybinds) {
+        if (keybinds[act] === arrowCode) return false;
+      }
+      return true;
+    }
+
     function pollInput() {
-      const kLeft = (keys['KeyA'] || keys['ArrowLeft']) ? -1 : 0;
-      const kRight = (keys['KeyD'] || keys['ArrowRight']) ? 1 : 0;
-      const kUp = (keys['KeyW'] || keys['ArrowUp']) ? -1 : 0;
-      const kDown = (keys['KeyS'] || keys['ArrowDown']) ? 1 : 0;
+      const leftPressed = Boolean((keybinds.steerLeft && keys[keybinds.steerLeft]) || (isArrowUnbound('ArrowLeft') && keys['ArrowLeft']));
+      const rightPressed = Boolean((keybinds.steerRight && keys[keybinds.steerRight]) || (isArrowUnbound('ArrowRight') && keys['ArrowRight']));
+      const upPressed = Boolean((keybinds.pitchUp && keys[keybinds.pitchUp]) || (isArrowUnbound('ArrowUp') && keys['ArrowUp']));
+      const downPressed = Boolean((keybinds.pitchDown && keys[keybinds.pitchDown]) || (isArrowUnbound('ArrowDown') && keys['ArrowDown']));
+
+      const kLeft = leftPressed ? -1 : 0;
+      const kRight = rightPressed ? 1 : 0;
+      const kUp = upPressed ? -1 : 0;
+      const kDown = downPressed ? 1 : 0;
 
       input.steerX = Math.abs(joyX) > 0.08 ? joyX : (kLeft + kRight);
       input.pitchY = Math.abs(joyY) > 0.08 ? joyY : (kUp + kDown);
-      input.jumpHeld = Boolean(keys['Space'] || touchState.jump);
-      input.grabHeld = Boolean(keys['KeyQ'] || keys['KeyE'] || touchState.grab);
-      input.corkHeld = Boolean(keys['KeyF'] || touchState.cork);
-      input.brakeHeld = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touchState.brake);
+      input.jumpHeld = Boolean((keybinds.jump && keys[keybinds.jump]) || touchState.jump);
+      input.grabHeld = Boolean((keybinds.grab && keys[keybinds.grab]) || (keybinds.grab === 'KeyQ' && keys['KeyE']) || touchState.grab);
+      input.corkHeld = Boolean((keybinds.cork && keys[keybinds.cork]) || touchState.cork);
+      input.brakeHeld = Boolean((keybinds.carve && keys[keybinds.carve]) || (keybinds.carve === 'ShiftLeft' && keys['ShiftRight']) || touchState.brake);
     }
 
     // =========================================================================
@@ -2858,7 +2932,6 @@
       const impactSpeedKmh = player.vel.length() * 3.6;
       recordDiscoveredImpact(impactId, impactSpeedKmh);
 
-      // Persist ended run score BEFORE clearing active score (failed runs still count!)
       const endedRunScore = Math.floor(player.score);
       const isNewRecord = commitRunScoreRecord(endedRunScore);
       updateHomeStatsUI();
@@ -3006,7 +3079,6 @@
       player.activeRail = null;
       player.grounded = false;
 
-      // Step cleanly past the rail end and launch smoothly
       const forwardSpeed = Math.max(16.0, player.vel.length());
       player.pos.addScaledVector(rail.dir, 0.85);
       player.pos.y += 0.45;
@@ -3024,7 +3096,6 @@
       if (player.landingCompression > 0) player.landingCompression = Math.max(0, player.landingCompression - dt * 1.4);
       if (player.camShake > 0) player.camShake = Math.max(0, player.camShake - dt * 1.8);
 
-      // Recovery after wipeout
       if (player.crashed) {
         player.vel.multiplyScalar(Math.pow(0.22, dt));
         const gy = getTerrainHeight(player.pos.x, player.pos.z);
@@ -3046,7 +3117,6 @@
         return;
       }
 
-      // Checkpoints & Finish detection
       if (Number.isFinite(activeConfig.dist)) {
         if (-player.pos.z >= activeConfig.dist) {
           runFinished = true;
@@ -3067,7 +3137,6 @@
         }
       }
 
-      // Active Grind Rail State (with clean end-exit and zero stuck bug)
       if (player.grinding && player.activeRail) {
         const rail = player.activeRail;
         const speed = Math.max(12.5, player.vel.length());
@@ -3075,12 +3144,10 @@
         player.railT += stepT;
         player.grindTime += dt;
 
-        // Place skier smoothly along rail
         player.pos.lerpVectors(rail.p0, rail.p1, Math.min(1, Math.max(0, player.railT)));
         player.pos.y += 0.08;
         player.vel.copy(rail.dir).multiplyScalar(speed);
 
-        // Metallic sparks
         if (Math.random() < 0.65) {
           emitParticles(sparkPool, player.pos, new THREE.Vector3(0, 1.4, 2.5), 2, 3.5, 0.32);
         }
@@ -3102,17 +3169,14 @@
         return;
       }
 
-      // Grounded vs Airborne 120Hz Physics
       const groundY = getTerrainHeight(player.pos.x, player.pos.z);
       const norm = getTerrainNormal(player.pos.x, player.pos.z, _surfaceNorm);
 
-      // Obstacle & Rail Collision Checks in nearby chunks
       const cIdx = Math.floor(-player.pos.z / CHUNK_LEN);
       for (let ci = cIdx - 1; ci <= cIdx + 1; ci++) {
         const cd = activeChunks.get(ci);
         if (!cd) continue;
 
-        // Solid obstacles
         for (let i = 0; i < cd.colliders.length; i++) {
           const c = cd.colliders[i];
           const dx = player.pos.x - c.x;
@@ -3145,7 +3209,6 @@
           }
         }
 
-        // Grind Rails (lock on if above bar, collide if slamming underneath/legs)
         for (let i = 0; i < cd.rails.length; i++) {
           const r = cd.rails[i];
           if (r.id === player.lastRailId && player.railCooldown > 0) continue;
@@ -3157,7 +3220,6 @@
             if (horizDist < 0.92) {
               const dy = player.pos.y - closest.y;
               if (dy >= -0.22 && dy <= 0.85 && player.vel.y <= 3.5) {
-                // Lock onto rail!
                 player.grinding = true;
                 player.activeRail = r;
                 player.railT = t;
@@ -3187,7 +3249,6 @@
       }
 
       if (player.grounded) {
-        // Steering & Heading
         const steerRate = input.brakeHeld ? 2.55 : 1.95;
         player.heading -= input.steerX * steerRate * dt;
         player.heading = THREE.MathUtils.clamp(player.heading, -1.25, 1.25);
@@ -3197,22 +3258,18 @@
           if (tutCarveAccum > 1.25) advanceTutorialStep(0);
         }
 
-        // True 3D Slope-Projected Gravity (naturally decelerates uphill!)
         const gDotN = _gravVec.dot(norm);
         const slopeAccel = _tmpV1.copy(_gravVec).addScaledVector(norm, -gDotN);
         player.vel.addScaledVector(slopeAccel, dt);
 
-        // Carve direction alignment & edge grip
         const fwd = _tmpV2.set(-Math.sin(player.heading), 0, -Math.cos(player.heading));
         fwd.addScaledVector(norm, -fwd.dot(norm)).normalize();
         const right = _tmpV3.crossVectors(fwd, norm).normalize();
 
-        const fwdSpeed = player.vel.dot(fwd);
         const latSpeed = player.vel.dot(right);
         const edgeGrip = input.brakeHeld ? 14.0 : 9.2;
         player.vel.addScaledVector(right, -latSpeed * Math.min(1, edgeGrip * dt));
 
-        // Aerodynamic drag + snow friction + deep powder wall drag
         const cx = getTrailCenterX(player.pos.z);
         const offTrail = Math.max(0, Math.abs(player.pos.x - cx) - activeConfig.width * 0.5);
         const powderDrag = offTrail > 0 ? Math.min(0.45, offTrail * 0.015) : 0;
@@ -3220,7 +3277,6 @@
         const drag = (0.0042 * speed + (input.brakeHeld ? 0.55 : 0.045) + powderDrag) * dt;
         player.vel.multiplyScalar(Math.max(0, 1 - drag));
 
-        // Soft valley containment so you never fly out of bounds
         const maxLat = 78;
         if (Math.abs(player.pos.x - cx) > maxLat) {
           const sgn = Math.sign(player.pos.x - cx);
@@ -3228,7 +3284,6 @@
           player.vel.x = -sgn * Math.max(4, Math.abs(player.vel.x) * 0.5);
         }
 
-        // Jump Preload Charge & Pop
         if (input.jumpHeld) {
           player.jumpCharge = Math.min(1, player.jumpCharge + dt * 2.4);
         } else if (input.jumpReleased) {
@@ -3245,24 +3300,20 @@
           player.jumpCharge = Math.max(0, player.jumpCharge - dt * 4);
         }
 
-        // Integrate position
         player.pos.addScaledVector(player.vel, dt);
         const nextGroundY = getTerrainHeight(player.pos.x, player.pos.z);
         const nextNorm = getTerrainNormal(player.pos.x, player.pos.z, _surfaceNorm);
 
-        // Kicker lip launch detection (if terrain drops away faster than gravity)
         if (player.pos.y > nextGroundY + 0.36 && player.vel.y > 1.2) {
           player.grounded = false;
           breakSkiTracks();
         } else {
           player.pos.y = nextGroundY;
-          // Project velocity onto tangent without artificially inflating speed
           const vDotN = player.vel.dot(nextNorm);
           if (vDotN < 0) player.vel.addScaledVector(nextNorm, -vDotN);
           alignQuatToSlope(_tmpQ, player.heading, nextNorm);
           player.quat.slerp(_tmpQ, Math.min(1, dt * 16));
 
-          // Carve spray & continuous terrain-sampled ski tracks
           const carvingAmt = Math.abs(input.steerX) + (input.brakeHeld ? 0.8 : 0);
           if (speed > 7 && carvingAmt > 0.35 && Math.random() < 0.45) {
             emitParticles(sprayPool, player.pos, new THREE.Vector3(-input.steerX * 2.2, 1.4, 1.2), 2, 1.6, 0.38);
@@ -3275,14 +3326,12 @@
           }
         }
       } else {
-        // Airborne Quaternion Physics
         player.airtime += dt;
         if (player.airtime > savedBestAir) {
           savedBestAir = Number(player.airtime.toFixed(1));
           try { localStorage.setItem('apexBestAir', String(savedBestAir)); } catch (e) {}
         }
 
-        // Tucking (holding Jump in mid-air) boosts angular velocity via conservation of angular momentum
         const tuckMult = input.jumpHeld ? 1.65 : 1.0;
         const targetPitch = input.pitchY * 5.2 * tuckMult;
         const targetYaw = -input.steerX * 6.0 * tuckMult;
@@ -3303,7 +3352,6 @@
         player.totalYaw += dYaw;
         player.totalRoll += dRoll;
 
-        // Mid-air Grabs
         if (input.grabHeld && player.airtime > 0.14) {
           if (!player.grabName) {
             if (input.steerX < -0.25) player.grabName = 'MUTE GRAB';
@@ -3312,7 +3360,6 @@
           }
         }
 
-        // Live in-air pill text
         const liveParts = [];
         const liveSpins = Math.round(Math.abs(player.totalYaw) / Math.PI) * 180;
         if (liveSpins >= 180) liveParts.push(`${liveSpins}`);
@@ -3322,12 +3369,10 @@
         liveTrickPill.textContent = liveParts.length ? liveParts.join(' + ') : 'IN AIR';
         liveTrickPill.style.opacity = '1';
 
-        // Ballistic gravity + air drag
         player.vel.addScaledVector(_gravVec, dt);
         player.vel.multiplyScalar(1 - 0.002 * player.vel.length() * dt);
         player.pos.addScaledVector(player.vel, dt);
 
-        // Landing check
         const newGroundY = getTerrainHeight(player.pos.x, player.pos.z);
         if (player.pos.y <= newGroundY + 0.04 && player.vel.y <= 0) {
           const impactVy = player.vel.y;
@@ -3336,7 +3381,6 @@
           const landNorm = getTerrainNormal(player.pos.x, player.pos.z, _surfaceNorm);
           const vDotN = player.vel.dot(landNorm);
           player.vel.addScaledVector(landNorm, -vDotN);
-          // Sync heading to landed facing direction
           const landedFwd = new THREE.Vector3(0, 0, -1).applyQuaternion(player.quat);
           player.heading = THREE.MathUtils.clamp(Math.atan2(-landedFwd.x, -landedFwd.z), -1.25, 1.25);
           evaluateLanding(landNorm, impactVy);
@@ -3346,7 +3390,7 @@
     }
 
     // =========================================================================
-    // 13. CAMERA MODES & MODALS / UI WIRING
+    // 13. CAMERA MODES, COLLECTION & SETTINGS / KEYBINDS WIRING
     // =========================================================================
     const CAMERA_MODES = ['CHASE', 'WIDE AIR', 'FIRST PERSON'];
     let cameraModeIdx = 0;
@@ -3356,6 +3400,8 @@
     function cycleCameraMode() {
       cameraModeIdx = (cameraModeIdx + 1) % CAMERA_MODES.length;
       document.getElementById('camera-label').textContent = CAMERA_MODES[cameraModeIdx];
+      const setCamVal = document.getElementById('set-cam-val');
+      if (setCamVal) setCamVal.textContent = CAMERA_MODES[cameraModeIdx];
       skierRoot.visible = (cameraModeIdx !== 2);
     }
 
@@ -3363,10 +3409,9 @@
     const hudEl = document.getElementById('hud');
     const touchControlsEl = document.getElementById('touch-controls');
     const trailsModal = document.getElementById('trails-modal');
-    const tricksModal = document.getElementById('tricks-modal');
-    const impactsModal = document.getElementById('impacts-modal');
+    const collectionModal = document.getElementById('collection-modal');
     const completeModal = document.getElementById('complete-modal');
-    const helpModal = document.getElementById('help-modal');
+    const settingsModal = document.getElementById('settings-modal');
 
     function starSVG(filled, size = 14) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : 'none'}" stroke="${filled ? '#f59e0b' : '#475569'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
@@ -3423,13 +3468,16 @@
       });
     }
 
-    function renderTricksGrid() {
-      const grid = document.getElementById('tricks-grid');
-      grid.innerHTML = '';
-      let count = 0;
+    function renderCollectionGrids() {
+      const tricksView = document.getElementById('collection-tricks-view');
+      const impactsView = document.getElementById('collection-impacts-view');
+      tricksView.innerHTML = '';
+      impactsView.innerHTML = '';
+
+      let tCount = 0;
       TRICK_CATALOG.forEach((tr) => {
         const rec = discoveredTricks[tr.id];
-        if (rec) count++;
+        if (rec) tCount++;
         const card = document.createElement('div');
         card.className = rec
           ? 'telemetry-panel p-3.5 flex flex-col justify-between gap-2'
@@ -3460,18 +3508,13 @@
           </div>
           <div class="text-[10px] font-mono-num text-slate-500 pt-2 border-t border-white/10">LAND THIS TRICK TO UNLOCK</div>
         `;
-        grid.appendChild(card);
+        tricksView.appendChild(card);
       });
-      document.getElementById('tricks-modal-count').textContent = `${count} / ${TRICK_CATALOG.length} DISCOVERED`;
-    }
 
-    function renderImpactsGrid() {
-      const grid = document.getElementById('impacts-grid');
-      grid.innerHTML = '';
-      let count = 0;
+      let iCount = 0;
       IMPACT_CATALOG.forEach((imp) => {
         const rec = discoveredImpacts[imp.id];
-        if (rec) count++;
+        if (rec) iCount++;
         const card = document.createElement('div');
         card.className = rec
           ? 'telemetry-panel p-3.5 flex flex-col justify-between gap-2'
@@ -3495,16 +3538,65 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="text-[9px] font-mono-num font-bold px-1.5 py-0.5 rounded-[2px] bg-white/5 text-slate-400 border border-white/10">${imp.cat}</span>
-              <span class="text-[10px] font-mono-num text-slate-500">UNDISCOVERED</span>
+              <span class="text-[10px] font-mono-num text-slate-500">LOCKED</span>
             </div>
             <div class="font-display italic font-extrabold text-xl tracking-wide uppercase text-slate-400 leading-tight mt-1.5">???</div>
             <div class="text-[11px] text-slate-400 mt-1 leading-snug">${imp.desc}</div>
           </div>
           <div class="text-[10px] font-mono-num text-slate-500 pt-2 border-t border-white/10">NO INCIDENTS RECORDED</div>
         `;
-        grid.appendChild(card);
+        impactsView.appendChild(card);
       });
-      document.getElementById('impacts-modal-count').textContent = `${count} / ${IMPACT_CATALOG.length} DISCOVERED`;
+
+      document.getElementById('tab-tricks-count').textContent = `${tCount}/${TRICK_CATALOG.length}`;
+      document.getElementById('tab-impacts-count').textContent = `${iCount}/${IMPACT_CATALOG.length}`;
+    }
+
+    function switchCollectionTab(tab) {
+      const tBtn = document.getElementById('tab-col-tricks');
+      const iBtn = document.getElementById('tab-col-impacts');
+      const tView = document.getElementById('collection-tricks-view');
+      const iView = document.getElementById('collection-impacts-view');
+      if (tab === 'TRICKS') {
+        tBtn.classList.add('active-tricks');
+        iBtn.classList.remove('active-impacts');
+        tView.classList.remove('hidden');
+        iView.classList.add('hidden');
+      } else {
+        iBtn.classList.add('active-impacts');
+        tBtn.classList.remove('active-tricks');
+        iView.classList.remove('hidden');
+        tView.classList.add('hidden');
+      }
+    }
+
+    function renderKeybindsList() {
+      const list = document.getElementById('keybinds-list');
+      list.innerHTML = '';
+      KEYBIND_LABELS.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-3 py-2 bg-white/[0.02] border border-white/10 rounded-[3px]';
+        const isListening = listeningAction === item.action;
+        const keyText = isListening ? 'PRESS KEY...' : formatKeyCode(keybinds[item.action]);
+
+        row.innerHTML = `
+          <span class="text-xs font-mono-num text-slate-200">${item.label}</span>
+          <button data-action="${item.action}" class="keybind-btn ${isListening ? 'listening' : ''} px-3 py-1 min-w-[92px] text-center text-[11px] font-mono-num font-bold uppercase cursor-pointer">
+            ${keyText}
+          </button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          listeningAction = (listeningAction === item.action) ? null : item.action;
+          renderKeybindsList();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function syncSettingsPrefsUI() {
+      document.getElementById('set-audio-val').textContent = audio.muted ? 'MUTED' : 'ON';
+      document.getElementById('set-cam-val').textContent = CAMERA_MODES[cameraModeIdx];
+      document.getElementById('set-light-val').textContent = LIGHTING_PRESETS[currentPresetIdx].name;
     }
 
     function startMode(mode, config) {
@@ -3632,31 +3724,27 @@
       trailsModal.classList.add('hidden');
       trailsModal.classList.remove('flex');
     }
-    function openTricksModal() {
-      renderTricksGrid();
-      tricksModal.classList.remove('hidden');
-      tricksModal.classList.add('flex');
+    function openCollectionModal(defaultTab = 'TRICKS') {
+      renderCollectionGrids();
+      switchCollectionTab(defaultTab);
+      collectionModal.classList.remove('hidden');
+      collectionModal.classList.add('flex');
     }
-    function closeTricksModal() {
-      tricksModal.classList.add('hidden');
-      tricksModal.classList.remove('flex');
+    function closeCollectionModal() {
+      collectionModal.classList.add('hidden');
+      collectionModal.classList.remove('flex');
     }
-    function openImpactsModal() {
-      renderImpactsGrid();
-      impactsModal.classList.remove('hidden');
-      impactsModal.classList.add('flex');
+    function openSettings() {
+      listeningAction = null;
+      syncSettingsPrefsUI();
+      renderKeybindsList();
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
     }
-    function closeImpactsModal() {
-      impactsModal.classList.add('hidden');
-      impactsModal.classList.remove('flex');
-    }
-    function openHelp() {
-      helpModal.classList.remove('hidden');
-      helpModal.classList.add('flex');
-    }
-    function closeHelp() {
-      helpModal.classList.add('hidden');
-      helpModal.classList.remove('flex');
+    function closeSettings() {
+      listeningAction = null;
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
     }
 
     // =========================================================================
@@ -3713,7 +3801,6 @@
         }
         ensureChunksAround(player.pos.z);
 
-        // Update articulated skier mesh & knee suspension
         skierRoot.position.copy(player.pos);
         skierRoot.quaternion.copy(player.quat);
 
@@ -3726,13 +3813,11 @@
         scarfTail.rotation.x = 0.2 + Math.sin(elapsed * 14) * 0.14;
         scarfTail.rotation.y = Math.cos(elapsed * 11) * 0.18;
 
-        // Smooth camera tracking
         const speed = player.vel.length();
         const speedKmh = Math.round(speed * 3.6);
         const fwd = new THREE.Vector3(-Math.sin(player.heading), 0, -Math.cos(player.heading));
 
         if (cameraModeIdx === 2) {
-          // First-Person Helmet Cam
           const fpPos = player.pos.clone().add(new THREE.Vector3(0, 1.52, 0).applyQuaternion(player.quat));
           const fpLook = fpPos.clone().add(new THREE.Vector3(0, -0.25, -14).applyQuaternion(player.quat));
           camera.position.lerp(fpPos, 0.55);
@@ -3762,13 +3847,11 @@
           camera.lookAt(camLook);
         }
 
-        // Dynamic FOV & Speed Vignette
         const targetFov = 60 + Math.min(16, speed * 0.42);
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, rawDt * 5);
         camera.updateProjectionMatrix();
         speedLinesEl.style.opacity = speedKmh > 78 ? String(Math.min(0.85, (speedKmh - 78) / 55)) : '0';
 
-        // Telemetry HUD updates
         hudSpeed.textContent = String(speedKmh);
         hudAirtime.textContent = `${player.airtime.toFixed(1)}S`;
         if (Number.isFinite(activeConfig.dist)) {
@@ -3790,7 +3873,6 @@
 
         audio.update(speed, player.grounded, Math.abs(input.steerX) + (input.brakeHeld ? 0.8 : 0), player.grinding);
       } else {
-        // Live Summit Vista Camera Orbit on Home Screen
         ensureChunksAround(-25);
         const cx = getTrailCenterX(-20);
         const gy = getTerrainHeight(cx, -20);
@@ -3799,7 +3881,6 @@
         audio.update(0, false, 0, false);
       }
 
-      // Sky, Sun Shadow Frustum, Distant Peaks & Lift Animation
       const refPos = gameMode === 'HOME' ? camera.position : player.pos;
       skyDome.position.copy(camera.position);
       peaksGroup.position.set(refPos.x * 0.82, refPos.y - 45, refPos.z);
@@ -3812,7 +3893,6 @@
       updateLiftCablesAndGondolas(refPos.z, elapsed);
       updateFloodlightPool();
 
-      // Chimney smoke puffs
       smokeAccum += rawDt;
       if (smokeAccum > 0.25) {
         smokeAccum = 0;
@@ -3838,11 +3918,34 @@
     document.getElementById('btn-mode-freestyle').addEventListener('click', () => startMode('FREESTYLE', FREESTYLE_CONFIG));
     document.getElementById('btn-close-trails').addEventListener('click', closeTrailsModal);
 
-    document.getElementById('btn-home-tricks').addEventListener('click', openTricksModal);
-    document.getElementById('btn-close-tricks').addEventListener('click', closeTricksModal);
-    document.getElementById('btn-home-impacts').addEventListener('click', openImpactsModal);
-    document.getElementById('btn-close-impacts').addEventListener('click', closeImpactsModal);
-    document.getElementById('btn-home-controls').addEventListener('click', openHelp);
+    document.getElementById('btn-home-collection').addEventListener('click', () => openCollectionModal('TRICKS'));
+    document.getElementById('btn-close-collection').addEventListener('click', closeCollectionModal);
+    document.getElementById('tab-col-tricks').addEventListener('click', () => switchCollectionTab('TRICKS'));
+    document.getElementById('tab-col-impacts').addEventListener('click', () => switchCollectionTab('IMPACTS'));
+
+    document.getElementById('btn-home-settings').addEventListener('click', openSettings);
+    document.getElementById('btn-settings').addEventListener('click', openSettings);
+    document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
+    document.getElementById('btn-done-settings').addEventListener('click', closeSettings);
+
+    document.getElementById('btn-restore-keys').addEventListener('click', () => {
+      listeningAction = null;
+      keybinds = Object.assign({}, DEFAULT_KEYBINDS);
+      saveJSON('apexKeybinds', keybinds);
+      renderKeybindsList();
+    });
+
+    function toggleAudioMute() {
+      audio.init();
+      audio.muted = !audio.muted;
+      document.getElementById('icon-vol-on').classList.toggle('hidden', audio.muted);
+      document.getElementById('icon-vol-off').classList.toggle('hidden', !audio.muted);
+      syncSettingsPrefsUI();
+    }
+
+    document.getElementById('set-toggle-audio').addEventListener('click', toggleAudioMute);
+    document.getElementById('set-cycle-cam').addEventListener('click', cycleCameraMode);
+    document.getElementById('set-cycle-light').addEventListener('click', () => applyLightingPreset(currentPresetIdx + 1));
 
     document.querySelectorAll('#home-conditions .cond-btn').forEach((btn) => {
       btn.addEventListener('click', () => applyLightingPreset(Number(btn.dataset.preset)));
@@ -3850,15 +3953,7 @@
 
     document.getElementById('btn-lighting').addEventListener('click', () => applyLightingPreset(currentPresetIdx + 1));
     document.getElementById('btn-camera').addEventListener('click', cycleCameraMode);
-    document.getElementById('btn-mute').addEventListener('click', () => {
-      audio.init();
-      audio.muted = !audio.muted;
-      document.getElementById('icon-vol-on').classList.toggle('hidden', audio.muted);
-      document.getElementById('icon-vol-off').classList.toggle('hidden', !audio.muted);
-    });
-    document.getElementById('btn-help').addEventListener('click', openHelp);
-    document.getElementById('btn-close-help').addEventListener('click', closeHelp);
-    document.getElementById('btn-close-help-2').addEventListener('click', closeHelp);
+    document.getElementById('btn-mute').addEventListener('click', toggleAudioMute);
     document.getElementById('btn-home').addEventListener('click', returnToHome);
     document.getElementById('btn-reset').addEventListener('click', restartCurrentRun);
 
