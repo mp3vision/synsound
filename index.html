@@ -225,6 +225,28 @@
       border-bottom-color: #f43f5e;
     }
 
+    .col-tab.active-wardrobe {
+      color: #ffffff;
+      border-bottom-color: #38bdf8;
+    }
+
+    .wardrobe-item-card {
+      background: rgba(15, 23, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+
+    .wardrobe-item-card:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(24, 35, 52, 0.88);
+    }
+
+    .wardrobe-item-card.equipped {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.14);
+    }
+
     .keybind-btn {
       background: rgba(10, 15, 24, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -458,9 +480,9 @@
               <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">FREESTYLE</div>
               <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">ENDLESS RUN</div>
             </button>
-            <button id="btn-home-collection" class="px-4 py-2.5 telemetry-panel hover:border-[#f05423] active:scale-[0.99] transition text-left cursor-pointer">
+            <button id="btn-home-collection" class="px-4 py-2.5 telemetry-panel hover:border-[#38bdf8] active:scale-[0.99] transition text-left cursor-pointer">
               <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">COLLECTION</div>
-              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">TRICKS &amp; IMPACTS</div>
+              <div class="text-[9px] font-mono-num tracking-[0.12em] text-slate-400 uppercase mt-1">WARDROBE &amp; LOGS</div>
             </button>
             <button id="btn-home-settings" class="px-4 py-2.5 telemetry-panel hover:border-white/40 active:scale-[0.99] transition text-left cursor-pointer">
               <div class="font-display italic font-extrabold text-lg tracking-[0.08em] uppercase leading-none text-white">SETTINGS</div>
@@ -567,13 +589,13 @@
     </div>
   </div>
 
-  <!-- COLLECTION Modal (Tricks & Impacts Tabs) -->
+  <!-- COLLECTION Modal (Wardrobe, Tricks & Impacts Tabs) -->
   <div id="collection-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-[#0a0e14]/88">
-    <div class="telemetry-panel w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
+    <div class="telemetry-panel w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
       <div class="px-5 pt-4 pb-0 border-b border-white/10 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-3">
           <div>
-            <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#f05423]">VAL D'APEX // LOGBOOK</div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.2em] text-[#f05423]">VAL D'APEX // GEAR &amp; LOGBOOK</div>
             <h2 class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wider uppercase leading-none mt-0.5">COLLECTION</h2>
           </div>
           <button id="btn-close-collection" class="w-9 h-9 border border-white/15 hover:border-white/40 rounded-[3px] flex items-center justify-center text-slate-300 cursor-pointer">
@@ -581,9 +603,12 @@
           </button>
         </div>
 
-        <!-- Tabs: Tricks vs Impacts -->
+        <!-- Tabs: Wardrobe, Tricks, Impacts -->
         <div class="flex items-center gap-6">
-          <button id="tab-col-tricks" class="col-tab active-tricks pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
+          <button id="tab-col-wardrobe" class="col-tab active-wardrobe pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
+            WARDROBE
+          </button>
+          <button id="tab-col-tricks" class="col-tab pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
             TRICKS <span id="tab-tricks-count" class="text-slate-400 ml-1">0/16</span>
           </button>
           <button id="tab-col-impacts" class="col-tab pb-2.5 text-xs font-mono-num font-bold uppercase tracking-[0.14em] cursor-pointer">
@@ -592,7 +617,54 @@
         </div>
       </div>
 
-      <div id="collection-tricks-view" class="trail-scroll overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <!-- Wardrobe View: Live 3D Avatar Preview + Hairstyles, Outfits & Accessories -->
+      <div id="collection-wardrobe-view" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+        <!-- Live 3D Studio Turntable -->
+        <div class="lg:w-[340px] shrink-0 border-b lg:border-b-0 lg:border-r border-white/10 bg-gradient-to-b from-[#111927] to-[#0b1019] p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10px] font-mono-num uppercase tracking-[0.16em] text-slate-400">
+            <span>ATHLETE PREVIEW</span>
+            <span class="text-sky-400">DRAG TO SPIN</span>
+          </div>
+          <div class="relative w-full h-[210px] sm:h-[240px] lg:h-[310px] my-2 rounded-[3px] border border-white/10 overflow-hidden bg-[#0c1320]">
+            <canvas id="wardrobe-preview-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[9px] font-mono-num bg-white/[0.03] border border-white/10 p-2 rounded-[3px]">
+            <div class="truncate">
+              <div class="text-slate-500">HAIR</div>
+              <div id="wardrobe-cur-hair" class="text-white font-bold truncate mt-0.5">SHORT CROP</div>
+            </div>
+            <div class="truncate border-l border-white/10 pl-1.5">
+              <div class="text-slate-500">OUTFIT</div>
+              <div id="wardrobe-cur-outfit" class="text-white font-bold truncate mt-0.5">APEX SIGNAL</div>
+            </div>
+            <div class="truncate border-l border-white/10 pl-1.5">
+              <div class="text-slate-500">GEAR</div>
+              <div id="wardrobe-cur-acc" class="text-white font-bold truncate mt-0.5">PRO HELMET</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customization Selectors -->
+        <div id="wardrobe-selectors" class="trail-scroll flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-5">
+          <div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-sky-400 font-bold mb-2">01 // HAIRSTYLE</div>
+            <div id="wardrobe-hair-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-[#f05423] font-bold mb-2">02 // OUTFIT &amp; SKI KIT</div>
+            <div id="wardrobe-outfit-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-amber-300 font-bold mb-2">03 // HEADGEAR &amp; ACCESSORIES</div>
+            <div id="wardrobe-acc-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tricks View -->
+      <div id="collection-tricks-view" class="trail-scroll hidden overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <!-- Impacts View -->
       <div id="collection-impacts-view" class="trail-scroll hidden overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </div>
   </div>
@@ -668,7 +740,7 @@
     'use strict';
 
     // =========================================================================
-    // 1. 20 PROGRESSIVE ALPINE TRAILS, KEYBINDS & PERSISTENT STORAGE
+    // 1. 20 PROGRESSIVE ALPINE TRAILS, WARDROBE CATALOG, KEYBINDS & STORAGE
     // =========================================================================
     const TRAILS = [
       { id: 1,  name: 'Meadow Ribbon',     diff: 'BEGINNER',     dist: 700,  cps: 3, preset: 1, grade: 0.20,  curve: 10, width: 25,   kickerSp: 120, kickerH: 2.5, railFreq: 0.55, obsDens: 14, targetScore: 1500 },
@@ -711,6 +783,39 @@
       { title: 'PARK RAIL GRIND', desc: 'Jump onto a yellow steel rail to grind across.' },
       { title: 'FINISH RUN',      desc: 'Cross the Finish Archway ahead to complete Base Camp.' }
     ];
+
+    const WARDROBE_HAIRSTYLES = [
+      { id: 'SHORT_CROP',    name: 'SHORT CROP',    style: 'ATHLETIC', color: '#2b1e16', accent: '#4a3527' },
+      { id: 'PONYTAIL',      name: 'HIGH PONYTAIL', style: 'DYNAMIC',  color: '#8c3b1e', accent: '#b85430' },
+      { id: 'FLOWING_LOCKS', name: 'FLOWING LOCKS', style: 'LAYERED',  color: '#d4a359', accent: '#ecc37c' },
+      { id: 'ALPINE_BRAIDS', name: 'TWIN BRAIDS',   style: 'WOVEN',    color: '#1b202b', accent: '#364156' },
+      { id: 'MESSY_CURLS',   name: 'VOLUME CURLS',  style: 'TEXTURED', color: '#4f2d1d', accent: '#754630' },
+      { id: 'FROST_FADE',    name: 'SILVER FADE',   style: 'TAPERED',  color: '#cbd5e1', accent: '#f1f5f9' }
+    ];
+
+    const WARDROBE_OUTFITS = [
+      { id: 'APEX_SIGNAL',  name: 'APEX SIGNAL',  jacket: '#f05423', trim: '#1e293b', pants: '#162235', ski: '#38bdf8', skiTip: '#f05423' },
+      { id: 'GLACIER_PRO',  name: 'GLACIER PRO',  jacket: '#f1f5f9', trim: '#0ea5e9', pants: '#1e293b', ski: '#0ea5e9', skiTip: '#ffffff' },
+      { id: 'NIGHT_VIPER',  name: 'NIGHT VIPER',  jacket: '#18181b', trim: '#e11d48', pants: '#09090b', ski: '#e11d48', skiTip: '#f8fafc' },
+      { id: 'TIMBER_RETRO', name: 'TIMBER RETRO', jacket: '#15803d', trim: '#fef3c7', pants: '#78350f', ski: '#f59e0b', skiTip: '#15803d' },
+      { id: 'SUMMIT_GOLD',  name: 'SUMMIT GOLD',  jacket: '#f59e0b', trim: '#0f172a', pants: '#1e293b', ski: '#facc15', skiTip: '#0f172a' },
+      { id: 'AURORA_DRIFT', name: 'AURORA DRIFT', jacket: '#6d28d9', trim: '#2dd4bf', pants: '#1e1b4b', ski: '#2dd4bf', skiTip: '#a78bfa' }
+    ];
+
+    const WARDROBE_ACCESSORIES = [
+      { id: 'PRO_HELMET',    name: 'PRO HELMET',     tag: 'HELMS + GOGGLES', swatch: '#f4f6f8' },
+      { id: 'KNIT_BEANIE',   name: 'CUFF BEANIE',    tag: 'BEANIE + VISOR',  swatch: '#f05423' },
+      { id: 'SCARF_SHADES',  name: 'ALPINE SCARF',   tag: 'SHADES + SCARF',  swatch: '#facc15' },
+      { id: 'AVALANCHE_PACK',name: 'BACKCOUNTRY PACK',tag: 'PACK + GOGGLES', swatch: '#334155' },
+      { id: 'FLEECE_BAND',   name: 'TRAIL HEADBAND', tag: 'BAND + HEADLAMP', swatch: '#0ea5e9' },
+      { id: 'WINGS_CAPE',    name: 'FREERIDE CAPE',  tag: 'CAPE + MIRROR',   swatch: '#e11d48' }
+    ];
+
+    const DEFAULT_AVATAR = {
+      hair: 'SHORT_CROP',
+      outfit: 'APEX_SIGNAL',
+      accessory: 'PRO_HELMET'
+    };
 
     const TRICK_CATALOG = [
       { id: 'SPIN_180',       name: '180 SPIN',        cat: 'SPIN',    desc: 'Half-rotation aerial spin landed clean.' },
@@ -807,6 +912,7 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
+    let avatarConfig = Object.assign({}, DEFAULT_AVATAR, loadJSON('apexAvatar', {}));
     let keybinds = Object.assign({}, DEFAULT_KEYBINDS, loadJSON('apexKeybinds', {}));
     let listeningAction = null;
 
@@ -1202,9 +1308,7 @@
     ];
 
     let currentPresetIdx = 0;
-    let headlampSpot = null;
-    let headlampTarget = null;
-    let headlampLensMat = null;
+    let skierRig = null;
 
     function applyLightingPreset(idx) {
       currentPresetIdx = ((idx % LIGHTING_PRESETS.length) + LIGHTING_PRESETS.length) % LIGHTING_PRESETS.length;
@@ -1235,8 +1339,7 @@
       if (!isNight) {
         for (let i = 0; i < FLOOD_POOL_SIZE; i++) floodPointLights[i].intensity = 0;
       }
-      if (headlampSpot) headlampSpot.intensity = isNight ? 2.6 : 0;
-      if (headlampLensMat) headlampLensMat.emissiveIntensity = isNight ? 4.5 : 0.1;
+      if (skierRig) skierRig.setNightMode(isNight);
 
       document.getElementById('lighting-label').textContent = p.name;
       const setLightVal = document.getElementById('set-light-val');
@@ -2180,7 +2283,7 @@
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       geo.setIndex(indices);
       geo.computeVertexNormals();
 
@@ -2375,96 +2478,580 @@
     }
 
     // =========================================================================
-    // 9. ARTICULATED 3D SKIER, HELMET HEADLAMP & CARVED TRACK RIBBONS
+    // 9. REFINED ARTICULATED SKIER RIG, WARDROBE SYSTEM & SMOOTH ANIMATION
     // =========================================================================
+    function buildTwinTipSkiMesh(mainMat, tipMat, edgeMat, bindingMat) {
+      const skiGroup = new THREE.Group();
+
+      // Main camber deck
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.026, 1.56), mainMat);
+      deck.position.set(0, 0.022, 0);
+      deck.castShadow = true;
+      skiGroup.add(deck);
+
+      // Steel edge base
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.014, 1.58), edgeMat);
+      base.position.set(0, 0.008, 0);
+      skiGroup.add(base);
+
+      // Center racing graphic stripe
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.006, 1.25), tipMat);
+      stripe.position.set(0, 0.036, 0);
+      skiGroup.add(stripe);
+
+      // Upturned front rocker shovel
+      const frontTip = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.022, 0.24), tipMat);
+      frontTip.position.set(0, 0.052, -0.86);
+      frontTip.rotation.x = 0.34;
+      frontTip.castShadow = true;
+      skiGroup.add(frontTip);
+
+      // Upturned twin-tip tail
+      const backTip = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.022, 0.22), tipMat);
+      backTip.position.set(0, 0.048, 0.85);
+      backTip.rotation.x = -0.30;
+      backTip.castShadow = true;
+      skiGroup.add(backTip);
+
+      // Alpine release bindings (toe + heel housing)
+      const toeBind = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.045, 0.14), bindingMat);
+      toeBind.position.set(0, 0.048, -0.18);
+      const heelBind = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.055, 0.16), bindingMat);
+      heelBind.position.set(0, 0.052, 0.19);
+      skiGroup.add(toeBind, heelBind);
+
+      return skiGroup;
+    }
+
+    function createCharacterRig(initialCfg, withSpotlight = true) {
+      const root = new THREE.Group();
+
+      // Shared character materials updated dynamically by applyConfig
+      const matSkin = new THREE.MeshStandardMaterial({ color: 0xf1c29b, roughness: 0.58 });
+      const matEye = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2 });
+      const matJacket = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.44 });
+      const matTrim = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42 });
+      const matPants = new THREE.MeshStandardMaterial({ color: 0x162235, roughness: 0.62 });
+      const matBootShell = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.2 });
+      const matBootCuff = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35 });
+      const matGlove = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const matSkiMain = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.24, metalness: 0.38 });
+      const matSkiTip = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.26, metalness: 0.32 });
+      const matSkiEdge = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 });
+      const matPole = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.78 });
+
+      // Skis & Boot Anchors (planted cleanly on snow at y = 0)
+      const skiRigL = new THREE.Group();
+      skiRigL.position.set(-0.185, 0, 0);
+      const skiMeshL = buildTwinTipSkiMesh(matSkiMain, matSkiTip, matSkiEdge, matBootCuff);
+      skiRigL.add(skiMeshL);
+
+      const skiRigR = new THREE.Group();
+      skiRigR.position.set(0.185, 0, 0);
+      const skiMeshR = buildTwinTipSkiMesh(matSkiMain, matSkiTip, matSkiEdge, matBootCuff);
+      skiRigR.add(skiMeshR);
+      root.add(skiRigL, skiRigR);
+
+      // Alpine Ski Boots mounted on skis
+      function buildSkiBoot() {
+        const bg = new THREE.Group();
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.055, 0.32), matBootShell);
+        sole.position.set(0, 0.068, -0.01);
+        sole.castShadow = true;
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.068, 0.16, 10), matBootCuff);
+        cuff.position.set(0, 0.155, 0.03);
+        cuff.rotation.x = -0.14;
+        cuff.castShadow = true;
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.126, 0.018, 0.04), matSkiEdge);
+        buckle.position.set(0, 0.145, 0.01);
+        bg.add(sole, cuff, buckle);
+        return bg;
+      }
+      const bootL = buildSkiBoot();
+      const bootR = buildSkiBoot();
+      skiRigL.add(bootL);
+      skiRigR.add(bootR);
+
+      // Pelvis / Hip Pivot
+      const hipGroup = new THREE.Group();
+      hipGroup.position.set(0, 0.88, 0.02);
+      root.add(hipGroup);
+
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.185, 0.18, 12), matPants);
+      pelvis.scale.set(1.12, 1.0, 0.78);
+      pelvis.castShadow = true;
+      hipGroup.add(pelvis);
+
+      // Articulated Legs (Thigh -> Knee Joint -> Shin)
+      function buildArticulatedLeg(sideSign) {
+        const hipJoint = new THREE.Group();
+        hipJoint.position.set(sideSign * 0.145, -0.05, 0);
+
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.072, 0.36, 10), matPants);
+        thigh.position.set(0, -0.17, 0);
+        thigh.castShadow = true;
+        hipJoint.add(thigh);
+
+        const kneeJoint = new THREE.Group();
+        kneeJoint.position.set(0, -0.35, 0);
+        hipJoint.add(kneeJoint);
+
+        const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 8), matTrim);
+        kneeJoint.add(kneeCap);
+
+        const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.062, 0.36, 10), matPants);
+        shin.position.set(0, -0.17, 0);
+        shin.castShadow = true;
+        kneeJoint.add(shin);
+
+        return { hipJoint, kneeJoint };
+      }
+
+      const legRigL = buildArticulatedLeg(-1);
+      const legRigR = buildArticulatedLeg(1);
+      hipGroup.add(legRigL.hipJoint, legRigR.hipJoint);
+
+      // Tapered Athletic Torso & Shell Jacket
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.06, 0);
+      hipGroup.add(torsoGroup);
+
+      const waistSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.215, 0.14, 14), matTrim);
+      waistSkirt.scale.set(1.14, 1.0, 0.76);
+      waistSkirt.position.set(0, 0.05, 0);
+      torsoGroup.add(waistSkirt);
+
+      const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.195, 0.48, 14), matJacket);
+      chest.scale.set(1.16, 1.0, 0.72);
+      chest.position.set(0, 0.33, 0);
+      chest.castShadow = true;
+      torsoGroup.add(chest);
+
+      const shoulderYoke = new THREE.Mesh(new THREE.CylinderGeometry(0.248, 0.232, 0.15, 14), matTrim);
+      shoulderYoke.scale.set(1.17, 1.0, 0.74);
+      shoulderYoke.position.set(0, 0.50, 0);
+      torsoGroup.add(shoulderYoke);
+
+      const frontZip = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.52, 0.025), matTrim);
+      frontZip.position.set(0, 0.31, -0.172);
+      torsoGroup.add(frontZip);
+
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.135, 0.11, 12), matTrim);
+      collar.position.set(0, 0.60, 0);
+      torsoGroup.add(collar);
+
+      // Articulated Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Glove -> Ski Pole)
+      function buildArticulatedArm(sideSign) {
+        const shoulderJoint = new THREE.Group();
+        shoulderJoint.position.set(sideSign * 0.285, 0.51, 0);
+
+        const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.078, 10, 8), matTrim);
+        shoulderJoint.add(shoulderCap);
+
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.058, 0.26, 10), matJacket);
+        upperArm.position.set(0, -0.13, 0);
+        upperArm.castShadow = true;
+        shoulderJoint.add(upperArm);
+
+        const elbowJoint = new THREE.Group();
+        elbowJoint.position.set(0, -0.26, 0);
+        shoulderJoint.add(elbowJoint);
+
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.24, 10), matJacket);
+        forearm.position.set(0, -0.11, 0);
+        forearm.castShadow = true;
+        elbowJoint.add(forearm);
+
+        const glove = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), matGlove);
+        glove.scale.set(0.95, 1.15, 1.1);
+        glove.position.set(0, -0.24, 0);
+        elbowJoint.add(glove);
+
+        // Ergonomic ski pole with grip & snow basket
+        const polePivot = new THREE.Group();
+        polePivot.position.set(0, -0.24, -0.02);
+        polePivot.rotation.x = 0.85;
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.009, 1.08, 6), matPole);
+        shaft.position.set(0, -0.44, 0);
+        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.016, 0.13, 8), matBootCuff);
+        grip.position.set(0, 0.02, 0);
+        const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.012, 10), matTrim);
+        basket.position.set(0, -0.92, 0);
+        polePivot.add(shaft, grip, basket);
+        elbowJoint.add(polePivot);
+
+        return { shoulderJoint, elbowJoint, polePivot };
+      }
+
+      const armRigL = buildArticulatedArm(-1);
+      const armRigR = buildArticulatedArm(1);
+      torsoGroup.add(armRigL.shoulderJoint, armRigR.shoulderJoint);
+
+      // Head, Sculpted Face, Hairstyles & Accessories
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.74, -0.01);
+      torsoGroup.add(headGroup);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.078, 0.11, 10), matSkin);
+      neck.position.set(0, -0.10, 0);
+      headGroup.add(neck);
+
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.155, 16, 14), matSkin);
+      skull.scale.set(0.94, 1.06, 0.98);
+      skull.castShadow = true;
+      headGroup.add(skull);
+
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.048, 6), matSkin);
+      nose.rotation.x = -Math.PI * 0.45;
+      nose.position.set(0, -0.01, -0.158);
+      headGroup.add(nose);
+
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), matEye);
+      eyeL.position.set(-0.048, 0.018, -0.142);
+      const eyeR = eyeL.clone();
+      eyeR.position.set(0.048, 0.018, -0.142);
+      headGroup.add(eyeL, eyeR);
+
+      // Dynamic containers rebuilt on wardrobe selection
+      const hairCrownGroup = new THREE.Group();
+      const hairFlowGroup = new THREE.Group();
+      const headAccGroup = new THREE.Group();
+      const torsoAccGroup = new THREE.Group();
+      headGroup.add(hairCrownGroup, hairFlowGroup, headAccGroup);
+      torsoGroup.add(torsoAccGroup);
+
+      // Optional Night Headlamp Spotlight
+      let headlampSpot = null;
+      let headlampTarget = null;
+      let headlampLensMat = null;
+
+      if (withSpotlight) {
+        headlampLensMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff, emissive: 0xfff3c4, emissiveIntensity: 0.1, roughness: 0.1
+        });
+        const lampHousing = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.048, 0.048), headlampLensMat);
+        lampHousing.position.set(0, 0.095, -0.165);
+        headGroup.add(lampHousing);
+
+        headlampSpot = new THREE.SpotLight(0xfff5de, 0, 58, Math.PI / 5.2, 0.55, 1.3);
+        headlampSpot.position.set(0, 0.10, -0.20);
+        headlampTarget = new THREE.Object3D();
+        headlampTarget.position.set(0, -1.8, -16);
+        headGroup.add(headlampSpot, headlampTarget);
+        headlampSpot.target = headlampTarget;
+      }
+
+      let dynamicFlowNodes = [];
+
+      function clearGroup(grp) {
+        while (grp.children.length > 0) grp.remove(grp.children[0]);
+      }
+
+      function applyConfig(cfg) {
+        const hairSpec = WARDROBE_HAIRSTYLES.find((h) => h.id === cfg.hair) || WARDROBE_HAIRSTYLES[0];
+        const outfitSpec = WARDROBE_OUTFITS.find((o) => o.id === cfg.outfit) || WARDROBE_OUTFITS[0];
+        const accSpec = WARDROBE_ACCESSORIES.find((a) => a.id === cfg.accessory) || WARDROBE_ACCESSORIES[0];
+
+        matJacket.color.set(outfitSpec.jacket);
+        matTrim.color.set(outfitSpec.trim);
+        matPants.color.set(outfitSpec.pants);
+        matSkiMain.color.set(outfitSpec.ski);
+        matSkiTip.color.set(outfitSpec.skiTip);
+
+        clearGroup(hairCrownGroup);
+        clearGroup(hairFlowGroup);
+        clearGroup(headAccGroup);
+        clearGroup(torsoAccGroup);
+        dynamicFlowNodes = [];
+
+        const hairMat = new THREE.MeshStandardMaterial({ color: hairSpec.color, roughness: 0.68 });
+        const hairHiMat = new THREE.MeshStandardMaterial({ color: hairSpec.accent, roughness: 0.62 });
+
+        const coversCrown = (accSpec.id === 'PRO_HELMET' || accSpec.id === 'KNIT_BEANIE');
+        hairCrownGroup.visible = !coversCrown;
+
+        // Build Hairstyle
+        if (hairSpec.id === 'SHORT_CROP' || hairSpec.id === 'FROST_FADE') {
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+          cap.scale.set(0.96, 1.04, 1.02);
+          cap.position.set(0, 0.015, 0.01);
+          const fringe = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.045, 0.08), hairHiMat);
+          fringe.position.set(0, 0.115, -0.11);
+          fringe.rotation.x = 0.25;
+          hairCrownGroup.add(cap, fringe);
+        } else if (hairSpec.id === 'PONYTAIL') {
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.60), hairMat);
+          cap.position.set(0, 0.012, 0.01);
+          hairCrownGroup.add(cap);
+
+          const tie = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.012, 8, 12), matTrim);
+          tie.position.set(0, 0.05, 0.155);
+          const tailPivot = new THREE.Group();
+          tailPivot.position.set(0, 0.05, 0.16);
+          const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.34, 8), hairHiMat);
+          tailMesh.rotation.x = Math.PI * 0.72;
+          tailMesh.position.set(0, -0.10, 0.11);
+          tailPivot.add(tailMesh);
+          hairFlowGroup.add(tie, tailPivot);
+          dynamicFlowNodes.push({ node: tailPivot, baseRotX: 0.12, amp: 0.22, phase: 0 });
+        } else if (hairSpec.id === 'FLOWING_LOCKS') {
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.168, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+          cap.position.set(0, 0.012, 0.01);
+          hairCrownGroup.add(cap);
+
+          [-0.125, 0.125].forEach((sx, idx) => {
+            const lockPivot = new THREE.Group();
+            lockPivot.position.set(sx, 0.02, 0.02);
+            const lock = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.32, 0.12), idx === 0 ? hairMat : hairHiMat);
+            lock.position.set(0, -0.14, 0.02);
+            lockPivot.add(lock);
+            hairFlowGroup.add(lockPivot);
+            dynamicFlowNodes.push({ node: lockPivot, baseRotX: 0.18, amp: 0.18, phase: idx * 1.4 });
+          });
+          const backSheet = new THREE.Group();
+          backSheet.position.set(0, 0.02, 0.13);
+          const backMesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.34, 0.07), hairHiMat);
+          backMesh.position.set(0, -0.15, 0.02);
+          backSheet.add(backMesh);
+          hairFlowGroup.add(backSheet);
+          dynamicFlowNodes.push({ node: backSheet, baseRotX: 0.22, amp: 0.24, phase: 0.7 });
+        } else if (hairSpec.id === 'ALPINE_BRAIDS') {
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.60), hairMat);
+          cap.position.set(0, 0.012, 0.01);
+          hairCrownGroup.add(cap);
+
+          [-0.135, 0.135].forEach((sx, idx) => {
+            const braidPivot = new THREE.Group();
+            braidPivot.position.set(sx, -0.02, 0.03);
+            for (let b = 0; b < 4; b++) {
+              const seg = new THREE.Mesh(new THREE.SphereGeometry(0.034 - b * 0.004, 8, 8), b % 2 === 0 ? hairMat : hairHiMat);
+              seg.scale.set(0.9, 1.35, 0.9);
+              seg.position.set(0, -0.05 - b * 0.068, 0.01 * b);
+              braidPivot.add(seg);
+            }
+            hairFlowGroup.add(braidPivot);
+            dynamicFlowNodes.push({ node: braidPivot, baseRotX: 0.15, amp: 0.20, phase: idx * 2.1 });
+          });
+        } else if (hairSpec.id === 'MESSY_CURLS') {
+          const puffs = [
+            [0, 0.14, 0, 0.11], [-0.09, 0.12, -0.06, 0.085], [0.09, 0.12, -0.06, 0.085],
+            [-0.12, 0.08, 0.05, 0.085], [0.12, 0.08, 0.05, 0.085], [0, 0.10, 0.11, 0.095],
+            [-0.06, 0.14, -0.09, 0.075], [0.06, 0.14, -0.09, 0.075]
+          ];
+          puffs.forEach(([px, py, pz, pr], idx) => {
+            const curl = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 8), idx % 2 === 0 ? hairMat : hairHiMat);
+            curl.position.set(px, py, pz);
+            hairCrownGroup.add(curl);
+          });
+        }
+
+        // Build Accessory
+        const matLensMirror = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.08, metalness: 0.92 });
+        const matLensWarm = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.10, metalness: 0.88 });
+        const matHelmetShell = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.22, metalness: 0.15 });
+        const matBeanie = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.85 });
+        const matScarf = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.72 });
+        const matCape = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.55, side: THREE.DoubleSide });
+
+        if (accSpec.id === 'PRO_HELMET') {
+          const shell = new THREE.Mesh(new THREE.SphereGeometry(0.178, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.64), matHelmetShell);
+          shell.scale.set(0.97, 1.05, 1.04);
+          shell.position.set(0, 0.015, 0.01);
+          shell.castShadow = true;
+          const visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.088, 0.085), matLensMirror);
+          visor.position.set(0, 0.022, -0.148);
+          const strap = new THREE.Mesh(new THREE.CylinderGeometry(0.179, 0.179, 0.042, 16, 1, true), matTrim);
+          strap.position.set(0, 0.022, 0.01);
+          headAccGroup.add(shell, visor, strap);
+        } else if (accSpec.id === 'KNIT_BEANIE') {
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(0.172, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), matBeanie);
+          dome.position.set(0, 0.025, 0.01);
+          const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.174, 0.176, 0.065, 16), matTrim);
+          cuff.position.set(0, 0.065, 0.01);
+          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), matHelmetShell);
+          pom.position.set(0, 0.215, 0.03);
+          const gog = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.082, 0.08), matLensWarm);
+          gog.position.set(0, 0.018, -0.148);
+          headAccGroup.add(dome, cuff, pom, gog);
+        } else if (accSpec.id === 'SCARF_SHADES') {
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.052, 0.05), matTrim);
+          frame.position.set(0, 0.020, -0.152);
+          const lens = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.040, 0.054), matLensWarm);
+          lens.position.set(0, 0.020, -0.154);
+          headAccGroup.add(frame, lens);
+
+          const neckWrap = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.042, 10, 16), matScarf);
+          neckWrap.rotation.x = Math.PI * 0.52;
+          neckWrap.position.set(0, 0.60, 0);
+          const scarfPivot = new THREE.Group();
+          scarfPivot.position.set(0.08, 0.58, 0.14);
+          const tail = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.035, 0.58), matScarf);
+          tail.position.set(0, -0.04, 0.26);
+          scarfPivot.add(tail);
+          torsoAccGroup.add(neckWrap, scarfPivot);
+          dynamicFlowNodes.push({ node: scarfPivot, baseRotX: -0.18, amp: 0.26, phase: 0.4 });
+        } else if (accSpec.id === 'AVALANCHE_PACK') {
+          const gog = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.08, 0.08), matLensMirror);
+          gog.position.set(0, 0.020, -0.148);
+          headAccGroup.add(gog);
+
+          const packBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.16), matTrim);
+          packBody.position.set(0, 0.34, 0.20);
+          packBody.castShadow = true;
+          const packStripe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.17), matJacket);
+          packStripe.position.set(0, 0.44, 0.205);
+          const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.26, 6), matSkiEdge);
+          antenna.position.set(-0.11, 0.64, 0.22);
+          torsoAccGroup.add(packBody, packStripe, antenna);
+        } else if (accSpec.id === 'FLEECE_BAND') {
+          const band = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.055, 16, 1, true), matSkiMain);
+          band.position.set(0, 0.055, 0);
+          const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.045, 0.045), matHelmetShell);
+          lamp.position.set(0, 0.06, -0.165);
+          headAccGroup.add(band, lamp);
+        } else if (accSpec.id === 'WINGS_CAPE') {
+          const gog = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.082, 0.08), matLensMirror);
+          gog.position.set(0, 0.020, -0.148);
+          headAccGroup.add(gog);
+
+          const claspL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), matSkiEdge);
+          claspL.position.set(-0.22, 0.56, -0.05);
+          const claspR = claspL.clone();
+          claspR.position.set(0.22, 0.56, -0.05);
+
+          const capePivot = new THREE.Group();
+          capePivot.position.set(0, 0.56, 0.14);
+          const capeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.78, 4, 4), matCape);
+          capeMesh.position.set(0, -0.38, 0.06);
+          capeMesh.rotation.x = 0.22;
+          capePivot.add(capeMesh);
+          torsoAccGroup.add(claspL, claspR, capePivot);
+          dynamicFlowNodes.push({ node: capePivot, baseRotX: 0.24, amp: 0.28, phase: 0.2 });
+        }
+      }
+
+      // Smoothed animation state
+      const anim = {
+        crouch: 0,
+        carveLean: 0,
+        armPitchL: 0.2,
+        armPitchR: 0.2,
+        armRollL: -0.16,
+        armRollR: 0.16,
+        elbowBendL: -0.45,
+        elbowBendR: -0.45,
+        headPitch: 0,
+        headYaw: 0
+      };
+
+      function updateAnimation(dt, elapsed, state) {
+        const smooth = 1 - Math.exp(-14 * dt);
+        const speedNorm = Math.min(1, (state.speed || 0) / 30);
+
+        const targetCrouch = state.crashed
+          ? 0.34
+          : Math.min(0.42, (state.jumpCharge || 0) * 0.24 + (state.landingCompression || 0) + (state.grabbing ? 0.28 : 0) + speedNorm * 0.08);
+        anim.crouch += (targetCrouch - anim.crouch) * smooth;
+
+        // Keep ski boots locked to skis while hips drop & knees flex smoothly
+        const hipBaseY = 0.88;
+        hipGroup.position.y = hipBaseY - anim.crouch + Math.sin(elapsed * 3.0) * (state.idle ? 0.012 : 0.004);
+        hipGroup.position.z = 0.02 + anim.crouch * 0.18;
+
+        const kneeAngle = anim.crouch * 2.15;
+        legRigL.hipJoint.rotation.x = kneeAngle * 0.56;
+        legRigR.hipJoint.rotation.x = kneeAngle * 0.56;
+        legRigL.kneeJoint.rotation.x = -kneeAngle;
+        legRigR.kneeJoint.rotation.x = -kneeAngle;
+
+        // Carving angulation (counter-lean torso into turns)
+        const targetLean = state.crashed ? 0.45 : -(state.steerX || 0) * 0.28;
+        anim.carveLean += (targetLean - anim.carveLean) * smooth;
+        torsoGroup.rotation.z = anim.carveLean;
+        torsoGroup.rotation.x = -0.14 - anim.crouch * 0.82 - speedNorm * 0.16;
+
+        // Subtle ski edge tilt during carving
+        const skiEdge = state.grounded ? -(state.steerX || 0) * 0.18 : 0;
+        skiRigL.rotation.z = THREE.MathUtils.lerp(skiRigL.rotation.z, skiEdge, smooth);
+        skiRigR.rotation.z = THREE.MathUtils.lerp(skiRigR.rotation.z, skiEdge, smooth);
+
+        // Smooth arm kinematics (tuck, grab reach, balance)
+        let tArmPL = 0.18 + speedNorm * 0.35;
+        let tArmPR = 0.18 + speedNorm * 0.35;
+        let tArmRL = -0.22 - (state.steerX || 0) * 0.14;
+        let tArmRR = 0.22 - (state.steerX || 0) * 0.14;
+        let tElbL = -0.55 - speedNorm * 0.35;
+        let tElbR = -0.55 - speedNorm * 0.35;
+
+        if (state.grabbing) {
+          if (state.grabName === 'MUTE GRAB') {
+            tArmPL = -1.15; tArmRL = 0.28; tElbL = -0.35;
+            tArmPR = 0.45;  tArmRR = 0.48; tElbR = -0.75;
+          } else if (state.grabName === 'INDY GRAB') {
+            tArmPR = -1.15; tArmRR = -0.28; tElbR = -0.35;
+            tArmPL = 0.45;  tArmRL = -0.48; tElbL = -0.75;
+          } else {
+            tArmPL = 0.85; tArmPR = 0.85;
+            tArmRL = -0.12; tArmRR = 0.12;
+            tElbL = -0.40; tElbR = -0.40;
+          }
+        } else if (!state.grounded) {
+          tArmRL = -0.52 + Math.sin(elapsed * 7) * 0.08;
+          tArmRR = 0.52 - Math.sin(elapsed * 7) * 0.08;
+          tElbL = -0.32;
+          tElbR = -0.32;
+        }
+
+        anim.armPitchL += (tArmPL - anim.armPitchL) * smooth;
+        anim.armPitchR += (tArmPR - anim.armPitchR) * smooth;
+        anim.armRollL += (tArmRL - anim.armRollL) * smooth;
+        anim.armRollR += (tArmRR - anim.armRollR) * smooth;
+        anim.elbowBendL += (tElbL - anim.elbowBendL) * smooth;
+        anim.elbowBendR += (tElbR - anim.elbowBendR) * smooth;
+
+        armRigL.shoulderJoint.rotation.x = anim.armPitchL;
+        armRigR.shoulderJoint.rotation.x = anim.armPitchR;
+        armRigL.shoulderJoint.rotation.z = anim.armRollL;
+        armRigR.shoulderJoint.rotation.z = anim.armRollR;
+        armRigL.elbowJoint.rotation.x = anim.elbowBendL;
+        armRigR.elbowJoint.rotation.x = anim.elbowBendR;
+
+        // Head look-into-turn stabilization
+        const targetHeadPitch = -torsoGroup.rotation.x * 0.68;
+        const targetHeadYaw = -(state.steerX || 0) * 0.24;
+        anim.headPitch += (targetHeadPitch - anim.headPitch) * smooth;
+        anim.headYaw += (targetHeadYaw - anim.headYaw) * smooth;
+        headGroup.rotation.x = anim.headPitch;
+        headGroup.rotation.y = anim.headYaw;
+
+        // Secondary wind animation for hair, scarf & cape
+        const windLift = 0.10 + speedNorm * 0.55;
+        for (let i = 0; i < dynamicFlowNodes.length; i++) {
+          const item = dynamicFlowNodes[i];
+          item.node.rotation.x = item.baseRotX + windLift + Math.sin(elapsed * (9 + speedNorm * 8) + item.phase) * item.amp * (0.35 + speedNorm * 0.65);
+          item.node.rotation.y = Math.cos(elapsed * (7 + speedNorm * 6) + item.phase) * 0.14;
+        }
+      }
+
+      function setNightMode(isNight) {
+        if (headlampSpot) headlampSpot.intensity = isNight ? 2.6 : 0;
+        if (headlampLensMat) headlampLensMat.emissiveIntensity = isNight ? 4.5 : 0.1;
+      }
+
+      applyConfig(initialCfg);
+
+      return {
+        root,
+        applyConfig,
+        updateAnimation,
+        setNightMode
+      };
+    }
+
     const skierRoot = new THREE.Group();
-    const skierBodyPivot = new THREE.Group();
-    skierRoot.add(skierBodyPivot);
+    skierRig = createCharacterRig(avatarConfig, true);
+    skierRoot.add(skierRig.root);
     scene.add(skierRoot);
-
-    const matJacket = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.45 });
-    const matPants = new THREE.MeshStandardMaterial({ color: 0x162235, roughness: 0.65 });
-    const matHelmet = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.22, metalness: 0.15 });
-    const matGoggles = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.1, metalness: 0.9 });
-    const matSki = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.4 });
-    const matScarf = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.7 });
-
-    const skiL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 1.85), matSki);
-    skiL.position.set(-0.20, 0.03, 0);
-    skiL.castShadow = true;
-    const skiR = skiL.clone();
-    skiR.position.set(0.20, 0.03, 0);
-    skierBodyPivot.add(skiL, skiR);
-
-    const hipGroup = new THREE.Group();
-    hipGroup.position.y = 0.85;
-    skierBodyPivot.add(hipGroup);
-
-    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.82, 0.20), matPants);
-    legL.position.set(-0.20, -0.40, 0);
-    legL.castShadow = true;
-    const legR = legL.clone();
-    legR.position.set(0.20, -0.40, 0);
-    hipGroup.add(legL, legR);
-
-    const torsoGroup = new THREE.Group();
-    hipGroup.add(torsoGroup);
-
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.68, 0.30), matJacket);
-    torso.position.y = 0.34;
-    torso.castShadow = true;
-    torsoGroup.add(torso);
-
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.48, 0.18), matSteel);
-    pack.position.set(0, 0.36, 0.22);
-    torsoGroup.add(pack);
-
-    const armL = new THREE.Group();
-    armL.position.set(-0.34, 0.56, 0);
-    const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.56, 0.15), matJacket);
-    armLMesh.position.y = -0.24;
-    const poleL = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.15, 5), matSteel);
-    poleL.position.set(0, -0.52, 0.38);
-    poleL.rotation.x = 0.72;
-    armL.add(armLMesh, poleL);
-    torsoGroup.add(armL);
-
-    const armR = new THREE.Group();
-    armR.position.set(0.34, 0.56, 0);
-    const armRMesh = armLMesh.clone();
-    const poleR = poleL.clone();
-    armR.add(armRMesh, poleR);
-    torsoGroup.add(armR);
-
-    const headGroup = new THREE.Group();
-    headGroup.position.y = 0.84;
-    torsoGroup.add(headGroup);
-
-    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), matHelmet);
-    helmet.castShadow = true;
-    headGroup.add(helmet);
-
-    const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.10, 0.10), matGoggles);
-    goggles.position.set(0, 0.02, -0.17);
-    headGroup.add(goggles);
-
-    headlampLensMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff, emissive: 0xfff3c4, emissiveIntensity: 0.1, roughness: 0.1
-    });
-    const headlampBezel = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 0.06), headlampLensMat);
-    headlampBezel.position.set(0, 0.12, -0.18);
-    headGroup.add(headlampBezel);
-
-    headlampSpot = new THREE.SpotLight(0xfff5de, 0, 58, Math.PI / 5.2, 0.55, 1.3);
-    headlampSpot.position.set(0, 0.12, -0.22);
-    headlampTarget = new THREE.Object3D();
-    headlampTarget.position.set(0, -1.8, -16);
-    headGroup.add(headlampSpot, headlampTarget);
-    headlampSpot.target = headlampTarget;
-
-    const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.62), matScarf);
-    scarfTail.position.set(0.08, 0.68, 0.34);
-    torsoGroup.add(scarfTail);
 
     const TRACK_MAX = 140;
     function createTrackRibbon() {
@@ -2604,7 +3191,6 @@
 
     const keys = {};
     window.addEventListener('keydown', (e) => {
-      // Handle active keybind capture inside Settings
       if (listeningAction) {
         e.preventDefault();
         if (e.code !== 'Escape') {
@@ -2652,7 +3238,6 @@
       }
     });
 
-    // Multi-touch Virtual Joystick
     const joyZone = document.getElementById('joystick-zone');
     const joyBase = document.getElementById('joystick-base');
     const joyKnob = document.getElementById('joystick-knob');
@@ -3320,8 +3905,8 @@
           }
           if (player.pos.distanceToSquared(lastTrackPos) > 0.32) {
             const trRight = _tmpV3.set(Math.cos(player.heading), 0, -Math.sin(player.heading));
-            pushTrackPoint(trackL, player.pos.x - trRight.x * 0.21, player.pos.z - trRight.z * 0.21, trRight.x, trRight.z, 0.085);
-            pushTrackPoint(trackR, player.pos.x + trRight.x * 0.21, player.pos.z + trRight.z * 0.21, trRight.x, trRight.z, 0.085);
+            pushTrackPoint(trackL, player.pos.x - trRight.x * 0.19, player.pos.z - trRight.z * 0.19, trRight.x, trRight.z, 0.08);
+            pushTrackPoint(trackR, player.pos.x + trRight.x * 0.19, player.pos.z + trRight.z * 0.19, trRight.x, trRight.z, 0.08);
             lastTrackPos.copy(player.pos);
           }
         }
@@ -3390,8 +3975,195 @@
     }
 
     // =========================================================================
-    // 13. CAMERA MODES, COLLECTION & SETTINGS / KEYBINDS WIRING
+    // 13. WARDROBE 3D TURNTABLE PREVIEW, CAMERA MODES, COLLECTION & SETTINGS
     // =========================================================================
+    let wardrobePreview = null;
+
+    function initWardrobePreview() {
+      if (wardrobePreview) return;
+      const pCanvas = document.getElementById('wardrobe-preview-canvas');
+      const pRenderer = new THREE.WebGLRenderer({ canvas: pCanvas, antialias: true, alpha: true });
+      pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      pRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      pRenderer.toneMappingExposure = 1.12;
+
+      const pScene = new THREE.Scene();
+      const pCamera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+      pCamera.position.set(0, 1.25, 3.35);
+      pCamera.lookAt(0, 0.92, 0);
+
+      const keyL = new THREE.DirectionalLight(0xfff1dc, 1.85);
+      keyL.position.set(2.5, 4.0, 3.2);
+      const rimL = new THREE.DirectionalLight(0x38bdf8, 1.15);
+      rimL.position.set(-2.8, 2.4, -2.5);
+      const ambL = new THREE.HemisphereLight(0xdceeff, 0x1e293b, 0.95);
+      pScene.add(keyL, rimL, ambL);
+
+      const pedDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.95, 1.05, 0.08, 32),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.4 })
+      );
+      pedDisc.position.y = -0.04;
+      const pedRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.96, 0.015, 8, 48),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      );
+      pedRing.rotation.x = Math.PI * 0.5;
+      pedRing.position.y = 0.005;
+      pScene.add(pedDisc, pedRing);
+
+      const rig = createCharacterRig(avatarConfig, false);
+      rig.root.rotation.y = Math.PI + 0.35;
+      pScene.add(rig.root);
+
+      let dragging = false;
+      let lastX = 0;
+      let userYaw = Math.PI + 0.35;
+      let lastInteract = 0;
+
+      const onDown = (clientX) => {
+        dragging = true;
+        lastX = clientX;
+        lastInteract = performance.now();
+      };
+      const onMove = (clientX) => {
+        if (!dragging) return;
+        const dx = clientX - lastX;
+        lastX = clientX;
+        userYaw += dx * 0.014;
+        lastInteract = performance.now();
+      };
+      const onUp = () => { dragging = false; };
+
+      pCanvas.addEventListener('mousedown', (e) => onDown(e.clientX));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onUp);
+
+      pCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) onDown(e.touches[0].clientX);
+      }, { passive: true });
+      pCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) onMove(e.touches[0].clientX);
+      }, { passive: true });
+      pCanvas.addEventListener('touchend', onUp, { passive: true });
+
+      wardrobePreview = {
+        canvas: pCanvas,
+        renderer: pRenderer,
+        scene: pScene,
+        camera: pCamera,
+        rig,
+        getYaw: () => userYaw,
+        setYaw: (y) => { userYaw = y; },
+        isDragging: () => dragging,
+        lastInteract: () => lastInteract
+      };
+    }
+
+    function renderWardrobePreviewFrame(dt, elapsed) {
+      if (!wardrobePreview) return;
+      const wp = wardrobePreview;
+      const rect = wp.canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+        if (wp.canvas.width !== w || wp.canvas.height !== h) {
+          wp.renderer.setSize(w, h, false);
+          wp.camera.aspect = w / h;
+          wp.camera.updateProjectionMatrix();
+        }
+      }
+      if (!wp.isDragging() && performance.now() - wp.lastInteract() > 1400) {
+        wp.setYaw(wp.getYaw() + dt * 0.55);
+      }
+      wp.rig.root.rotation.y = wp.getYaw();
+      wp.rig.updateAnimation(dt, elapsed, {
+        speed: 4.5,
+        steerX: Math.sin(elapsed * 0.9) * 0.18,
+        grounded: true,
+        idle: true
+      });
+      wp.renderer.render(wp.scene, wp.camera);
+    }
+
+    function updateAvatarGear(partial) {
+      Object.assign(avatarConfig, partial);
+      saveJSON('apexAvatar', avatarConfig);
+      if (skierRig) skierRig.applyConfig(avatarConfig);
+      if (wardrobePreview) wardrobePreview.rig.applyConfig(avatarConfig);
+      renderWardrobeGrid();
+    }
+
+    function renderWardrobeGrid() {
+      const hairGrid = document.getElementById('wardrobe-hair-grid');
+      const outfitGrid = document.getElementById('wardrobe-outfit-grid');
+      const accGrid = document.getElementById('wardrobe-acc-grid');
+      if (!hairGrid || !outfitGrid || !accGrid) return;
+
+      const curHairObj = WARDROBE_HAIRSTYLES.find((h) => h.id === avatarConfig.hair) || WARDROBE_HAIRSTYLES[0];
+      const curOutfitObj = WARDROBE_OUTFITS.find((o) => o.id === avatarConfig.outfit) || WARDROBE_OUTFITS[0];
+      const curAccObj = WARDROBE_ACCESSORIES.find((a) => a.id === avatarConfig.accessory) || WARDROBE_ACCESSORIES[0];
+
+      document.getElementById('wardrobe-cur-hair').textContent = curHairObj.name;
+      document.getElementById('wardrobe-cur-outfit').textContent = curOutfitObj.name;
+      document.getElementById('wardrobe-cur-acc').textContent = curAccObj.name;
+
+      hairGrid.innerHTML = '';
+      WARDROBE_HAIRSTYLES.forEach((item) => {
+        const eq = avatarConfig.hair === item.id;
+        const btn = document.createElement('button');
+        btn.className = `wardrobe-item-card ${eq ? 'equipped' : ''} p-2.5 text-left cursor-pointer flex flex-col justify-between gap-2`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.color}"></span>
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.accent}"></span>
+            </div>
+            ${eq ? '<span class="text-[9px] font-mono-num font-bold text-sky-400">EQUIPPED</span>' : `<span class="text-[9px] font-mono-num text-slate-500">${item.style}</span>`}
+          </div>
+          <div class="font-display italic font-bold text-base tracking-wide uppercase text-white leading-tight">${item.name}</div>
+        `;
+        btn.addEventListener('click', () => updateAvatarGear({ hair: item.id }));
+        hairGrid.appendChild(btn);
+      });
+
+      outfitGrid.innerHTML = '';
+      WARDROBE_OUTFITS.forEach((item) => {
+        const eq = avatarConfig.outfit === item.id;
+        const btn = document.createElement('button');
+        btn.className = `wardrobe-item-card ${eq ? 'equipped' : ''} p-2.5 text-left cursor-pointer flex flex-col justify-between gap-2`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.jacket}"></span>
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.pants}"></span>
+              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.ski}"></span>
+            </div>
+            ${eq ? '<span class="text-[9px] font-mono-num font-bold text-sky-400">EQUIPPED</span>' : ''}
+          </div>
+          <div class="font-display italic font-bold text-base tracking-wide uppercase text-white leading-tight">${item.name}</div>
+        `;
+        btn.addEventListener('click', () => updateAvatarGear({ outfit: item.id }));
+        outfitGrid.appendChild(btn);
+      });
+
+      accGrid.innerHTML = '';
+      WARDROBE_ACCESSORIES.forEach((item) => {
+        const eq = avatarConfig.accessory === item.id;
+        const btn = document.createElement('button');
+        btn.className = `wardrobe-item-card ${eq ? 'equipped' : ''} p-2.5 text-left cursor-pointer flex flex-col justify-between gap-2`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.swatch}"></span>
+            ${eq ? '<span class="text-[9px] font-mono-num font-bold text-sky-400">EQUIPPED</span>' : `<span class="text-[9px] font-mono-num text-slate-500">${item.tag}</span>`}
+          </div>
+          <div class="font-display italic font-bold text-base tracking-wide uppercase text-white leading-tight">${item.name}</div>
+        `;
+        btn.addEventListener('click', () => updateAvatarGear({ accessory: item.id }));
+        accGrid.appendChild(btn);
+      });
+    }
+
     const CAMERA_MODES = ['CHASE', 'WIDE AIR', 'FIRST PERSON'];
     let cameraModeIdx = 0;
     const camPos = new THREE.Vector3(0, 8, 12);
@@ -3412,6 +4184,7 @@
     const collectionModal = document.getElementById('collection-modal');
     const completeModal = document.getElementById('complete-modal');
     const settingsModal = document.getElementById('settings-modal');
+    let activeCollectionTab = 'WARDROBE';
 
     function starSVG(filled, size = 14) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : 'none'}" stroke="${filled ? '#f59e0b' : '#475569'}" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
@@ -3469,6 +4242,7 @@
     }
 
     function renderCollectionGrids() {
+      renderWardrobeGrid();
       const tricksView = document.getElementById('collection-tricks-view');
       const impactsView = document.getElementById('collection-impacts-view');
       tricksView.innerHTML = '';
@@ -3553,20 +4327,31 @@
     }
 
     function switchCollectionTab(tab) {
+      activeCollectionTab = tab;
+      const wBtn = document.getElementById('tab-col-wardrobe');
       const tBtn = document.getElementById('tab-col-tricks');
       const iBtn = document.getElementById('tab-col-impacts');
+      const wView = document.getElementById('collection-wardrobe-view');
       const tView = document.getElementById('collection-tricks-view');
       const iView = document.getElementById('collection-impacts-view');
-      if (tab === 'TRICKS') {
+
+      wBtn.classList.remove('active-wardrobe');
+      tBtn.classList.remove('active-tricks');
+      iBtn.classList.remove('active-impacts');
+      wView.classList.add('hidden');
+      tView.classList.add('hidden');
+      iView.classList.add('hidden');
+
+      if (tab === 'WARDROBE') {
+        wBtn.classList.add('active-wardrobe');
+        wView.classList.remove('hidden');
+        initWardrobePreview();
+      } else if (tab === 'TRICKS') {
         tBtn.classList.add('active-tricks');
-        iBtn.classList.remove('active-impacts');
         tView.classList.remove('hidden');
-        iView.classList.add('hidden');
       } else {
         iBtn.classList.add('active-impacts');
-        tBtn.classList.remove('active-tricks');
         iView.classList.remove('hidden');
-        tView.classList.add('hidden');
       }
     }
 
@@ -3603,6 +4388,7 @@
       audio.init();
       gameMode = mode;
       activeConfig = config;
+      skierRoot.visible = (cameraModeIdx !== 2);
       clearAllChunks();
       applyLightingPreset(config.preset);
       spawnAtZ(0, false);
@@ -3655,6 +4441,7 @@
       commitRunScoreRecord(player.score);
       gameMode = 'HOME';
       activeConfig = FREESTYLE_CONFIG;
+      skierRoot.visible = true;
       completeModal.classList.add('hidden');
       completeModal.classList.remove('flex');
       hudEl.classList.add('opacity-0');
@@ -3724,11 +4511,11 @@
       trailsModal.classList.add('hidden');
       trailsModal.classList.remove('flex');
     }
-    function openCollectionModal(defaultTab = 'TRICKS') {
+    function openCollectionModal(defaultTab = 'WARDROBE') {
       renderCollectionGrids();
-      switchCollectionTab(defaultTab);
       collectionModal.classList.remove('hidden');
       collectionModal.classList.add('flex');
+      switchCollectionTab(defaultTab);
     }
     function closeCollectionModal() {
       collectionModal.classList.add('hidden');
@@ -3804,16 +4591,19 @@
         skierRoot.position.copy(player.pos);
         skierRoot.quaternion.copy(player.quat);
 
-        const crouch = player.jumpCharge * 0.24 + player.landingCompression + (input.grabHeld && !player.grounded ? 0.26 : 0);
-        hipGroup.position.y = 0.85 - crouch;
-        torsoGroup.rotation.x = -0.18 - crouch * 0.85;
-        torsoGroup.rotation.z = THREE.MathUtils.lerp(torsoGroup.rotation.z, -input.steerX * 0.26, Math.min(1, rawDt * 12));
-        armL.rotation.x = input.grabHeld && !player.grounded ? -1.1 : 0.15;
-        armR.rotation.x = input.grabHeld && !player.grounded ? -1.1 : 0.15;
-        scarfTail.rotation.x = 0.2 + Math.sin(elapsed * 14) * 0.14;
-        scarfTail.rotation.y = Math.cos(elapsed * 11) * 0.18;
-
         const speed = player.vel.length();
+        skierRig.updateAnimation(rawDt, elapsed, {
+          speed,
+          steerX: input.steerX,
+          grounded: player.grounded,
+          crashed: player.crashed,
+          jumpCharge: player.jumpCharge,
+          landingCompression: player.landingCompression,
+          grabbing: input.grabHeld && !player.grounded,
+          grabName: player.grabName,
+          idle: false
+        });
+
         const speedKmh = Math.round(speed * 3.6);
         const fwd = new THREE.Vector3(-Math.sin(player.heading), 0, -Math.cos(player.heading));
 
@@ -3874,11 +4664,29 @@
         audio.update(speed, player.grounded, Math.abs(input.steerX) + (input.brakeHeld ? 0.8 : 0), player.grinding);
       } else {
         ensureChunksAround(-25);
+        const homeZ = -18;
+        const hCx = getTrailCenterX(homeZ) + 2.6;
+        const hGy = getTerrainHeight(hCx, homeZ);
+        const hNorm = getTerrainNormal(hCx, homeZ, _surfaceNorm);
+        skierRoot.position.set(hCx, hGy, homeZ);
+        alignQuatToSlope(skierRoot.quaternion, -0.35, hNorm);
+        skierRig.updateAnimation(rawDt, elapsed, {
+          speed: 3.0,
+          steerX: Math.sin(elapsed * 0.7) * 0.15,
+          grounded: true,
+          idle: true
+        });
+
         const cx = getTrailCenterX(-20);
         const gy = getTerrainHeight(cx, -20);
-        camera.position.set(cx + Math.sin(elapsed * 0.14) * 14, gy + 12.5, -4);
-        camera.lookAt(cx + 6, gy - 6, -110);
+        camera.position.set(cx + 5.2 + Math.sin(elapsed * 0.25) * 1.4, gy + 2.4, -12.5);
+        camera.lookAt(hCx - 0.8, hGy + 0.9, -20);
         audio.update(0, false, 0, false);
+      }
+
+      // Update live 3D Wardrobe turntable preview when visible
+      if (!collectionModal.classList.contains('hidden') && activeCollectionTab === 'WARDROBE') {
+        renderWardrobePreviewFrame(rawDt, elapsed);
       }
 
       const refPos = gameMode === 'HOME' ? camera.position : player.pos;
@@ -3918,8 +4726,9 @@
     document.getElementById('btn-mode-freestyle').addEventListener('click', () => startMode('FREESTYLE', FREESTYLE_CONFIG));
     document.getElementById('btn-close-trails').addEventListener('click', closeTrailsModal);
 
-    document.getElementById('btn-home-collection').addEventListener('click', () => openCollectionModal('TRICKS'));
+    document.getElementById('btn-home-collection').addEventListener('click', () => openCollectionModal('WARDROBE'));
     document.getElementById('btn-close-collection').addEventListener('click', closeCollectionModal);
+    document.getElementById('tab-col-wardrobe').addEventListener('click', () => switchCollectionTab('WARDROBE'));
     document.getElementById('tab-col-tricks').addEventListener('click', () => switchCollectionTab('TRICKS'));
     document.getElementById('tab-col-impacts').addEventListener('click', () => switchCollectionTab('IMPACTS'));
 
