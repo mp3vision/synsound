@@ -628,16 +628,12 @@
           <div class="relative w-full h-[210px] sm:h-[240px] lg:h-[310px] my-2 rounded-[3px] border border-white/10 overflow-hidden bg-[#0c1320]">
             <canvas id="wardrobe-preview-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-[9px] font-mono-num bg-white/[0.03] border border-white/10 p-2 rounded-[3px]">
+          <div class="grid grid-cols-2 gap-1.5 text-[9px] font-mono-num bg-white/[0.03] border border-white/10 p-2 rounded-[3px]">
             <div class="truncate">
-              <div class="text-slate-500">HAIR</div>
-              <div id="wardrobe-cur-hair" class="text-white font-bold truncate mt-0.5">SHORT CROP</div>
-            </div>
-            <div class="truncate border-l border-white/10 pl-1.5">
               <div class="text-slate-500">OUTFIT</div>
               <div id="wardrobe-cur-outfit" class="text-white font-bold truncate mt-0.5">APEX SIGNAL</div>
             </div>
-            <div class="truncate border-l border-white/10 pl-1.5">
+            <div class="truncate border-l border-white/10 pl-2">
               <div class="text-slate-500">GEAR</div>
               <div id="wardrobe-cur-acc" class="text-white font-bold truncate mt-0.5">PRO HELMET</div>
             </div>
@@ -647,16 +643,12 @@
         <!-- Customization Selectors -->
         <div id="wardrobe-selectors" class="trail-scroll flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-5">
           <div>
-            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-sky-400 font-bold mb-2">01 // HAIRSTYLE</div>
-            <div id="wardrobe-hair-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
-          <div>
-            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-[#f05423] font-bold mb-2">02 // OUTFIT &amp; SKI KIT</div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-[#f05423] font-bold mb-2">01 // OUTFIT &amp; SKI KIT</div>
             <div id="wardrobe-outfit-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
           </div>
           <div>
-            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-amber-300 font-bold mb-2">03 // HEADGEAR &amp; ACCESSORIES</div>
-            <div id="wardrobe-acc-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <div class="text-[10px] font-mono-num uppercase tracking-[0.18em] text-amber-300 font-bold mb-2">02 // HEADGEAR &amp; ACCESSORIES</div>
+            <div id="wardrobe-acc-grid" class="grid grid-cols-2 sm:grid-cols-2 gap-2"></div>
           </div>
         </div>
       </div>
@@ -784,15 +776,6 @@
       { title: 'FINISH RUN',      desc: 'Cross the Finish Archway ahead to complete Base Camp.' }
     ];
 
-    const WARDROBE_HAIRSTYLES = [
-      { id: 'SHORT_CROP',    name: 'SHORT CROP',    style: 'ATHLETIC', color: '#2b1e16', accent: '#4a3527' },
-      { id: 'PONYTAIL',      name: 'HIGH PONYTAIL', style: 'DYNAMIC',  color: '#8c3b1e', accent: '#b85430' },
-      { id: 'FLOWING_LOCKS', name: 'FLOWING LOCKS', style: 'LAYERED',  color: '#d4a359', accent: '#ecc37c' },
-      { id: 'ALPINE_BRAIDS', name: 'TWIN BRAIDS',   style: 'WOVEN',    color: '#1b202b', accent: '#364156' },
-      { id: 'MESSY_CURLS',   name: 'VOLUME CURLS',  style: 'TEXTURED', color: '#4f2d1d', accent: '#754630' },
-      { id: 'FROST_FADE',    name: 'SILVER FADE',   style: 'TAPERED',  color: '#cbd5e1', accent: '#f1f5f9' }
-    ];
-
     const WARDROBE_OUTFITS = [
       { id: 'APEX_SIGNAL',  name: 'APEX SIGNAL',  jacket: '#f05423', trim: '#1e293b', pants: '#162235', ski: '#38bdf8', skiTip: '#f05423' },
       { id: 'GLACIER_PRO',  name: 'GLACIER PRO',  jacket: '#f1f5f9', trim: '#0ea5e9', pants: '#1e293b', ski: '#0ea5e9', skiTip: '#ffffff' },
@@ -803,16 +786,13 @@
     ];
 
     const WARDROBE_ACCESSORIES = [
-      { id: 'PRO_HELMET',    name: 'PRO HELMET',     tag: 'HELMS + GOGGLES', swatch: '#f4f6f8' },
-      { id: 'KNIT_BEANIE',   name: 'CUFF BEANIE',    tag: 'BEANIE + VISOR',  swatch: '#f05423' },
-      { id: 'SCARF_SHADES',  name: 'ALPINE SCARF',   tag: 'SHADES + SCARF',  swatch: '#facc15' },
-      { id: 'AVALANCHE_PACK',name: 'BACKCOUNTRY PACK',tag: 'PACK + GOGGLES', swatch: '#334155' },
-      { id: 'FLEECE_BAND',   name: 'TRAIL HEADBAND', tag: 'BAND + HEADLAMP', swatch: '#0ea5e9' },
-      { id: 'WINGS_CAPE',    name: 'FREERIDE CAPE',  tag: 'CAPE + MIRROR',   swatch: '#e11d48' }
+      { id: 'PRO_HELMET',    name: 'PRO HELMET',     tag: 'HELMET + GOGGLES', swatch: '#f4f6f8' },
+      { id: 'KNIT_BEANIE',   name: 'CUFF BEANIE',    tag: 'BEANIE + VISOR',   swatch: '#f05423' },
+      { id: 'SCARF_SHADES',  name: 'ALPINE SCARF',   tag: 'SHADES + SCARF',   swatch: '#facc15' },
+      { id: 'AVALANCHE_PACK',name: 'BACKCOUNTRY PACK',tag: 'PACK + GOGGLES',  swatch: '#334155' }
     ];
 
     const DEFAULT_AVATAR = {
-      hair: 'SHORT_CROP',
       outfit: 'APEX_SIGNAL',
       accessory: 'PRO_HELMET'
     };
@@ -913,6 +893,8 @@
     }
 
     let avatarConfig = Object.assign({}, DEFAULT_AVATAR, loadJSON('apexAvatar', {}));
+    if (!WARDROBE_OUTFITS.some((o) => o.id === avatarConfig.outfit)) avatarConfig.outfit = DEFAULT_AVATAR.outfit;
+    if (!WARDROBE_ACCESSORIES.some((a) => a.id === avatarConfig.accessory)) avatarConfig.accessory = DEFAULT_AVATAR.accessory;
     let keybinds = Object.assign({}, DEFAULT_KEYBINDS, loadJSON('apexKeybinds', {}));
     let listeningAction = null;
 
@@ -2713,11 +2695,9 @@
       headGroup.add(eyeL, eyeR);
 
       // Dynamic containers rebuilt on wardrobe selection
-      const hairCrownGroup = new THREE.Group();
-      const hairFlowGroup = new THREE.Group();
       const headAccGroup = new THREE.Group();
       const torsoAccGroup = new THREE.Group();
-      headGroup.add(hairCrownGroup, hairFlowGroup, headAccGroup);
+      headGroup.add(headAccGroup);
       torsoGroup.add(torsoAccGroup);
 
       // Optional Night Headlamp Spotlight
@@ -2748,7 +2728,6 @@
       }
 
       function applyConfig(cfg) {
-        const hairSpec = WARDROBE_HAIRSTYLES.find((h) => h.id === cfg.hair) || WARDROBE_HAIRSTYLES[0];
         const outfitSpec = WARDROBE_OUTFITS.find((o) => o.id === cfg.outfit) || WARDROBE_OUTFITS[0];
         const accSpec = WARDROBE_ACCESSORIES.find((a) => a.id === cfg.accessory) || WARDROBE_ACCESSORIES[0];
 
@@ -2758,92 +2737,9 @@
         matSkiMain.color.set(outfitSpec.ski);
         matSkiTip.color.set(outfitSpec.skiTip);
 
-        clearGroup(hairCrownGroup);
-        clearGroup(hairFlowGroup);
         clearGroup(headAccGroup);
         clearGroup(torsoAccGroup);
         dynamicFlowNodes = [];
-
-        const hairMat = new THREE.MeshStandardMaterial({ color: hairSpec.color, roughness: 0.68 });
-        const hairHiMat = new THREE.MeshStandardMaterial({ color: hairSpec.accent, roughness: 0.62 });
-
-        const coversCrown = (accSpec.id === 'PRO_HELMET' || accSpec.id === 'KNIT_BEANIE');
-        hairCrownGroup.visible = !coversCrown;
-
-        // Build Hairstyle
-        if (hairSpec.id === 'SHORT_CROP' || hairSpec.id === 'FROST_FADE') {
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-          cap.scale.set(0.96, 1.04, 1.02);
-          cap.position.set(0, 0.015, 0.01);
-          const fringe = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.045, 0.08), hairHiMat);
-          fringe.position.set(0, 0.115, -0.11);
-          fringe.rotation.x = 0.25;
-          hairCrownGroup.add(cap, fringe);
-        } else if (hairSpec.id === 'PONYTAIL') {
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.60), hairMat);
-          cap.position.set(0, 0.012, 0.01);
-          hairCrownGroup.add(cap);
-
-          const tie = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.012, 8, 12), matTrim);
-          tie.position.set(0, 0.05, 0.155);
-          const tailPivot = new THREE.Group();
-          tailPivot.position.set(0, 0.05, 0.16);
-          const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.34, 8), hairHiMat);
-          tailMesh.rotation.x = Math.PI * 0.72;
-          tailMesh.position.set(0, -0.10, 0.11);
-          tailPivot.add(tailMesh);
-          hairFlowGroup.add(tie, tailPivot);
-          dynamicFlowNodes.push({ node: tailPivot, baseRotX: 0.12, amp: 0.22, phase: 0 });
-        } else if (hairSpec.id === 'FLOWING_LOCKS') {
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.168, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
-          cap.position.set(0, 0.012, 0.01);
-          hairCrownGroup.add(cap);
-
-          [-0.125, 0.125].forEach((sx, idx) => {
-            const lockPivot = new THREE.Group();
-            lockPivot.position.set(sx, 0.02, 0.02);
-            const lock = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.32, 0.12), idx === 0 ? hairMat : hairHiMat);
-            lock.position.set(0, -0.14, 0.02);
-            lockPivot.add(lock);
-            hairFlowGroup.add(lockPivot);
-            dynamicFlowNodes.push({ node: lockPivot, baseRotX: 0.18, amp: 0.18, phase: idx * 1.4 });
-          });
-          const backSheet = new THREE.Group();
-          backSheet.position.set(0, 0.02, 0.13);
-          const backMesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.34, 0.07), hairHiMat);
-          backMesh.position.set(0, -0.15, 0.02);
-          backSheet.add(backMesh);
-          hairFlowGroup.add(backSheet);
-          dynamicFlowNodes.push({ node: backSheet, baseRotX: 0.22, amp: 0.24, phase: 0.7 });
-        } else if (hairSpec.id === 'ALPINE_BRAIDS') {
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.166, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.60), hairMat);
-          cap.position.set(0, 0.012, 0.01);
-          hairCrownGroup.add(cap);
-
-          [-0.135, 0.135].forEach((sx, idx) => {
-            const braidPivot = new THREE.Group();
-            braidPivot.position.set(sx, -0.02, 0.03);
-            for (let b = 0; b < 4; b++) {
-              const seg = new THREE.Mesh(new THREE.SphereGeometry(0.034 - b * 0.004, 8, 8), b % 2 === 0 ? hairMat : hairHiMat);
-              seg.scale.set(0.9, 1.35, 0.9);
-              seg.position.set(0, -0.05 - b * 0.068, 0.01 * b);
-              braidPivot.add(seg);
-            }
-            hairFlowGroup.add(braidPivot);
-            dynamicFlowNodes.push({ node: braidPivot, baseRotX: 0.15, amp: 0.20, phase: idx * 2.1 });
-          });
-        } else if (hairSpec.id === 'MESSY_CURLS') {
-          const puffs = [
-            [0, 0.14, 0, 0.11], [-0.09, 0.12, -0.06, 0.085], [0.09, 0.12, -0.06, 0.085],
-            [-0.12, 0.08, 0.05, 0.085], [0.12, 0.08, 0.05, 0.085], [0, 0.10, 0.11, 0.095],
-            [-0.06, 0.14, -0.09, 0.075], [0.06, 0.14, -0.09, 0.075]
-          ];
-          puffs.forEach(([px, py, pz, pr], idx) => {
-            const curl = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 8), idx % 2 === 0 ? hairMat : hairHiMat);
-            curl.position.set(px, py, pz);
-            hairCrownGroup.add(curl);
-          });
-        }
 
         // Build Accessory
         const matLensMirror = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.08, metalness: 0.92 });
@@ -2851,7 +2747,6 @@
         const matHelmetShell = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.22, metalness: 0.15 });
         const matBeanie = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.85 });
         const matScarf = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.72 });
-        const matCape = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.55, side: THREE.DoubleSide });
 
         if (accSpec.id === 'PRO_HELMET') {
           const shell = new THREE.Mesh(new THREE.SphereGeometry(0.178, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.64), matHelmetShell);
@@ -2903,30 +2798,6 @@
           const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.26, 6), matSkiEdge);
           antenna.position.set(-0.11, 0.64, 0.22);
           torsoAccGroup.add(packBody, packStripe, antenna);
-        } else if (accSpec.id === 'FLEECE_BAND') {
-          const band = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.055, 16, 1, true), matSkiMain);
-          band.position.set(0, 0.055, 0);
-          const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.045, 0.045), matHelmetShell);
-          lamp.position.set(0, 0.06, -0.165);
-          headAccGroup.add(band, lamp);
-        } else if (accSpec.id === 'WINGS_CAPE') {
-          const gog = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.082, 0.08), matLensMirror);
-          gog.position.set(0, 0.020, -0.148);
-          headAccGroup.add(gog);
-
-          const claspL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), matSkiEdge);
-          claspL.position.set(-0.22, 0.56, -0.05);
-          const claspR = claspL.clone();
-          claspR.position.set(0.22, 0.56, -0.05);
-
-          const capePivot = new THREE.Group();
-          capePivot.position.set(0, 0.56, 0.14);
-          const capeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.78, 4, 4), matCape);
-          capeMesh.position.set(0, -0.38, 0.06);
-          capeMesh.rotation.x = 0.22;
-          capePivot.add(capeMesh);
-          torsoAccGroup.add(claspL, claspR, capePivot);
-          dynamicFlowNodes.push({ node: capePivot, baseRotX: 0.24, amp: 0.28, phase: 0.2 });
         }
       }
 
@@ -3988,9 +3859,9 @@
       pRenderer.toneMappingExposure = 1.12;
 
       const pScene = new THREE.Scene();
-      const pCamera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-      pCamera.position.set(0, 1.25, 3.35);
-      pCamera.lookAt(0, 0.92, 0);
+      const pCamera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+      pCamera.position.set(0, 1.52, 4.55);
+      pCamera.lookAt(0, 0.78, 0);
 
       const keyL = new THREE.DirectionalLight(0xfff1dc, 1.85);
       keyL.position.set(2.5, 4.0, 3.2);
@@ -4000,7 +3871,7 @@
       pScene.add(keyL, rimL, ambL);
 
       const pedDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95, 1.05, 0.08, 32),
+        new THREE.CylinderGeometry(0.95, 1.02, 0.08, 36),
         new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.4 })
       );
       pedDisc.position.y = -0.04;
@@ -4069,7 +3940,12 @@
         const h = Math.floor(rect.height);
         if (wp.canvas.width !== w || wp.canvas.height !== h) {
           wp.renderer.setSize(w, h, false);
-          wp.camera.aspect = w / h;
+          const aspect = w / h;
+          wp.camera.aspect = aspect;
+          // Ensure full circular platform & skis stay inside frame on any aspect ratio
+          const distScale = aspect < 1.0 ? (1.0 / aspect) * 0.96 : 1.0;
+          wp.camera.position.set(0, 1.52 * distScale, 4.55 * distScale);
+          wp.camera.lookAt(0, 0.78, 0);
           wp.camera.updateProjectionMatrix();
         }
       }
@@ -4095,37 +3971,15 @@
     }
 
     function renderWardrobeGrid() {
-      const hairGrid = document.getElementById('wardrobe-hair-grid');
       const outfitGrid = document.getElementById('wardrobe-outfit-grid');
       const accGrid = document.getElementById('wardrobe-acc-grid');
-      if (!hairGrid || !outfitGrid || !accGrid) return;
+      if (!outfitGrid || !accGrid) return;
 
-      const curHairObj = WARDROBE_HAIRSTYLES.find((h) => h.id === avatarConfig.hair) || WARDROBE_HAIRSTYLES[0];
       const curOutfitObj = WARDROBE_OUTFITS.find((o) => o.id === avatarConfig.outfit) || WARDROBE_OUTFITS[0];
       const curAccObj = WARDROBE_ACCESSORIES.find((a) => a.id === avatarConfig.accessory) || WARDROBE_ACCESSORIES[0];
 
-      document.getElementById('wardrobe-cur-hair').textContent = curHairObj.name;
       document.getElementById('wardrobe-cur-outfit').textContent = curOutfitObj.name;
       document.getElementById('wardrobe-cur-acc').textContent = curAccObj.name;
-
-      hairGrid.innerHTML = '';
-      WARDROBE_HAIRSTYLES.forEach((item) => {
-        const eq = avatarConfig.hair === item.id;
-        const btn = document.createElement('button');
-        btn.className = `wardrobe-item-card ${eq ? 'equipped' : ''} p-2.5 text-left cursor-pointer flex flex-col justify-between gap-2`;
-        btn.innerHTML = `
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="flex items-center gap-1">
-              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.color}"></span>
-              <span class="w-3.5 h-3.5 rounded-[2px] border border-white/25 inline-block" style="background:${item.accent}"></span>
-            </div>
-            ${eq ? '<span class="text-[9px] font-mono-num font-bold text-sky-400">EQUIPPED</span>' : `<span class="text-[9px] font-mono-num text-slate-500">${item.style}</span>`}
-          </div>
-          <div class="font-display italic font-bold text-base tracking-wide uppercase text-white leading-tight">${item.name}</div>
-        `;
-        btn.addEventListener('click', () => updateAvatarGear({ hair: item.id }));
-        hairGrid.appendChild(btn);
-      });
 
       outfitGrid.innerHTML = '';
       WARDROBE_OUTFITS.forEach((item) => {
